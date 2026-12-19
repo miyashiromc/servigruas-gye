@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Royal Navy + Electric Cobalt + Signal Gold — SERVIGRUAS Luxury Identity */
+  --color-navy-abyss: #040E22;
+  --color-navy-deep: #07193B;
+  --color-navy-royal: #0B2559;
+  --color-cobalt: #0D4EDB;
+  --color-cobalt-bright: #1D68FF;
+  --color-gold-signal: #F5B82E;
+  --color-gold-bright: #FFD966;
+  --color-gold-deep: #D49310;
+  --color-alabaster: #F6F8FC;
+  --color-ivory: #F7F9FC;
+  --color-steel: #A8B8D8;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE5B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-navy-abyss);
+    color: var(--color-ivory);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-navy-abyss);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-signal);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Luxury metallic gold button with smooth light-sheen sweep */
+.btn-signal-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FFE07D 0%, #F5B82E 52%, #D8940D 100%);
+  color: #06132B;
+  box-shadow:
+    0 14px 34px -10px rgba(245, 184, 46, 0.58),
+    inset 0 1px 0 rgba(255, 250, 224, 0.85);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, filter 240ms ease;
+}
+
+.btn-signal-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-signal-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 20px 42px -10px rgba(245, 184, 46, 0.72),
+    inset 0 1px 0 rgba(255, 252, 240, 0.95);
+}
+
+.btn-signal-gold:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+.btn-signal-gold:active {
+  transform: scale(0.98);
+}
+
+/* Luxury emerald WhatsApp CTA */
+.btn-whatsapp-luxury {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3BE27A 0%, #25D366 55%, #16AD50 100%);
+  color: #041A0C;
+  box-shadow:
+    0 14px 32px -10px rgba(37, 211, 102, 0.5),
+    inset 0 1px 0 rgba(210, 255, 228, 0.75);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, filter 240ms ease;
+}
+
+.btn-whatsapp-luxury:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 20px 40px -10px rgba(37, 211, 102, 0.65),
+    inset 0 1px 0 rgba(235, 255, 243, 0.9);
+}
+
+.btn-whatsapp-luxury:active {
+  transform: scale(0.98);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF0B3 0%, #FFD55E 48%, #ECA412 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Royal Navy architectural mesh */
+.bg-royal-grid {
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Luxury glass surface on Royal Navy */
+.surface-royal-glass {
+  background: linear-gradient(165deg, rgba(13, 42, 97, 0.72) 0%, rgba(5, 16, 40, 0.86) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(147, 197, 253, 0.16);
+  box-shadow: 0 30px 70px -28px rgba(2, 8, 23, 0.85);
+}
+
+/* Custom precision gold range slider */
+input[type='range'].gauge-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].gauge-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type='range'].gauge-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #F5B82E;
+  border: 3px solid #040E22;
+  box-shadow: 0 0 0 1px rgba(245, 184, 46, 0.85), 0 4px 14px rgba(245, 184, 46, 0.55);
+  margin-top: -8px;
+  transition: transform 160ms ease;
+}
+
+input[type='range'].gauge-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range'].gauge-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #F5B82E;
+  border: 3px solid #040E22;
+  box-shadow: 0 0 0 1px rgba(245, 184, 46, 0.85), 0 4px 14px rgba(245, 184, 46, 0.55);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SERVIGRUAS — Grúas y Auxilio Vial 24/7 en Guayaquil",
+  "description": "Servicio inmediato de grúas de plataforma, auxilio vial rápido, rescate y traslados provinciales en Guayaquil y todo Ecuador. Llegamos en 20 minutos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
