@@ -1,5 +1,11 @@
-import type { ReactNode } from 'react';
-import { motion, useScroll, useSpring } from 'motion/react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import {
+  animate,
+  motion,
+  useInView,
+  useScroll,
+  useSpring,
+} from 'motion/react';
 
 export const EASE_LUXURY = [0.22, 1, 0.36, 1] as const;
 
@@ -24,7 +30,6 @@ const OFFSETS: Record<RevealDirection, { x?: number; y?: number; scale?: number 
 
 /**
  * Reusable 60fps GPU-only scroll reveal (transform + opacity only).
- * Uses low viewport threshold so nothing ever stalls at opacity: 0.
  */
 export function ScrollReveal({
   children,
@@ -46,6 +51,162 @@ export function ScrollReveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+/**
+ * Cinema-grade clip-path curtain mask reveal on scroll (for headlines, images & panels).
+ */
+interface MaskRevealProps {
+  children: ReactNode;
+  from?: 'bottom' | 'left' | 'right' | 'top';
+  delay?: number;
+  duration?: number;
+  className?: string;
+  immediate?: boolean;
+}
+
+const MASK_INITIAL: Record<NonNullable<MaskRevealProps['from']>, { clipPath: string; y?: number; x?: number }> = {
+  bottom: { clipPath: 'inset(0% 0% 100% 0%)', y: 18 },
+  top: { clipPath: 'inset(100% 0% 0% 0%)', y: -18 },
+  left: { clipPath: 'inset(0% 100% 0% 0%)', x: -18 },
+  right: { clipPath: 'inset(0% 0% 0% 100%)', x: 18 },
+};
+
+export function MaskReveal({
+  children,
+  from = 'bottom',
+  delay = 0,
+  duration = 0.62,
+  className = '',
+  immediate = false,
+}: MaskRevealProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  // Observe the UNCLIPPED outer box so IntersectionObserver always triggers reliably!
+  const inView = useInView(wrapperRef, { once: true, amount: 0.08 });
+  const start = MASK_INITIAL[from];
+  const target = { clipPath: 'inset(0% 0% 0% 0%)', x: 0, y: 0 };
+
+  if (immediate) {
+    return (
+      <div ref={wrapperRef} className={className}>
+        <motion.div
+          initial={{ y: start.y ?? 0, x: start.x ?? 0, opacity: 0.01 }}
+          animate={{ x: 0, y: 0, opacity: 1 }}
+          transition={{ duration: Math.min(duration, 0.52), delay: Math.min(delay, 0.16), ease: EASE_LUXURY }}
+          className="h-full w-full"
+          style={{ willChange: 'transform, opacity' }}
+        >
+          {children}
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div ref={wrapperRef} className={className}>
+      <motion.div
+        initial={{ ...start, opacity: 0.9 }}
+        animate={inView ? { ...target, opacity: 1 } : { ...start, opacity: 0.9 }}
+        transition={{ duration, delay, ease: EASE_LUXURY }}
+        className="h-full w-full"
+        style={{ willChange: 'clip-path, transform' }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Smooth scroll-triggered numeric counter (tabular-nums, zero layout jump).
+ */
+interface KineticCounterProps {
+  value: number;
+  suffix?: string;
+  prefix?: string;
+  duration?: number;
+  className?: string;
+}
+
+export function KineticCounter({
+  value,
+  suffix = '',
+  prefix = '',
+  duration = 1.25,
+  className = '',
+}: KineticCounterProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, value, {
+      duration,
+      ease: EASE_LUXURY,
+      onUpdate: (latest) => setDisplay(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [inView, value, duration]);
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className}`}>
+      {prefix}
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
+/**
+ * Luxury mouse-tracking radial spotlight card (zero heavy JS loops).
+ */
+interface SpotlightCardProps {
+  children: ReactNode;
+  className?: string;
+  glowColor?: string;
+}
+
+export function SpotlightCard({
+  children,
+  className = '',
+  glowColor = 'rgba(245, 184, 46, 0.16)',
+}: SpotlightCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ x: number; y: number; active: boolean }>({
+    x: 50,
+    y: 50,
+    active: false,
+  });
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setPos({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true,
+    });
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseMove={handleMove}
+      onMouseLeave={() => setPos((prev) => ({ ...prev, active: false }))}
+      className={`relative overflow-hidden ${className}`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-500"
+        style={{
+          opacity: pos.active ? 1 : 0,
+          background: `radial-gradient(420px circle at ${pos.x}% ${pos.y}%, ${glowColor}, transparent 68%)`,
+        }}
+      />
+      {children}
+    </div>
   );
 }
 
