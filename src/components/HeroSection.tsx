@@ -1,28 +1,8 @@
 import { motion } from 'motion/react';
-import {
-  ArrowRight,
-  Clock,
-  MapPin,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import { EASE_LUXURY } from './MotionPrimitives';
-
-const QUICK_SCENARIOS = [
-  { label: 'Auto varado', msg: 'Hola SERVIGRUAS, mi vehículo se quedó varado y necesito grúa de plataforma.' },
-  { label: 'Sin batería', msg: 'Hola SERVIGRUAS, necesito paso de corriente / auxilio de batería en Guayaquil.' },
-  { label: 'Accidente / rescate', msg: 'Hola SERVIGRUAS, necesito unidad de rescate urgente en vía.' },
-  { label: 'Ruta provincial', msg: 'Hola SERVIGRUAS, deseo cotizar un traslado provincial desde Guayaquil.' },
-] as const;
-
-const TRUST_ITEMS = [
-  { icon: Clock, text: 'Atención 24/7 incl. feriados' },
-  { icon: MapPin, text: 'Guayaquil & todo Ecuador' },
-  { icon: ShieldCheck, text: 'Anclaje seguro sin arrastre' },
-] as const;
 
 interface HeroSectionProps {
   onNavigateTarifas: () => void;
@@ -104,21 +84,20 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.14, ease: EASE_LUXURY }}
-            className="mt-4 max-w-xl text-[15.5px] leading-[1.64] text-[#DCE6F9] sm:mt-5 sm:text-[17.5px]"
+            transition={{ duration: 0.48, delay: 0.12, ease: EASE_LUXURY }}
+            className="mt-4 max-w-md text-[16px] leading-relaxed text-[#E2EBFC] sm:text-[18px]"
           >
-            Grúas de plataforma hidráulica sin arrastre, rescate en carretera y asistencia
-            ligera en Guayaquil, Samborondón, Daule, Durán y todo el Ecuador.
+            Grúas de plataforma 24/7 en Guayaquil y todo Ecuador.
           </motion.p>
 
-          {/* Primary Luxury CTAs */}
+          {/* Primary Clean CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.22, ease: EASE_LUXURY }}
-            className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center sm:gap-3.5"
+            transition={{ duration: 0.46, delay: 0.2, ease: EASE_LUXURY }}
+            className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5"
           >
             <a
               href={emergencyWhatsAppUrl}
@@ -127,7 +106,7 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
               className="btn-signal-gold group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 text-[14.5px] font-extrabold whitespace-nowrap"
             >
               <MessageCircle className="h-4.5 w-4.5 stroke-[2.3]" aria-hidden="true" />
-              <span>Solicitar Grúa por WhatsApp</span>
+              <span>Solicitar Grúa</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
@@ -142,46 +121,6 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
               <Phone className="h-4 w-4 text-[#FFD966]" aria-hidden="true" />
               <span>Cotizar traslado</span>
             </button>
-          </motion.div>
-
-          {/* Interactive 1-tap scenario pills */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.46, delay: 0.3, ease: EASE_LUXURY }}
-            className="mt-6"
-          >
-            <p className="mb-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#CBD9F2] [text-shadow:_0_1px_10px_rgba(4,12,32,0.85)]">
-              ¿Qué necesitas ahora? Respuesta directa:
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {QUICK_SCENARIOS.map((item) => (
-                <a
-                  key={item.label}
-                  href={buildWhatsAppUrl(item.msg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-white/20 bg-[#041029]/60 px-3.5 py-1.5 text-[12px] font-medium text-[#EFF4FD] backdrop-blur-md transition-all duration-200 hover:border-[#F5B82E]/70 hover:bg-[#F5B82E]/22 hover:text-[#FFE99E]"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Subtle trust row */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.38 }}
-            className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/22 pt-4 text-[12.5px] font-medium text-[#E6EEFC]"
-          >
-            {TRUST_ITEMS.map(({ icon: Icon, text }) => (
-              <span key={text} className="inline-flex items-center gap-2">
-                <Icon className="h-4 w-4 shrink-0 text-[#FFD966]" aria-hidden="true" />
-                <span>{text}</span>
-              </span>
-            ))}
           </motion.div>
         </div>
       </motion.div>

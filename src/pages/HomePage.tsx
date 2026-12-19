@@ -358,49 +358,44 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Top-left clean minimal index */}
-              <div className="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white/95 drop-shadow sm:left-7 sm:top-6">
-                <span className="text-[#FFE07D]">0{activeIndex + 1}</span>
-                <span className="h-[1px] w-5 bg-white/50" />
-                <span>0{SERVICES.length}</span>
-              </div>
+              {/* Clean top-left index removed — photo stays 100% unobstructed */}
 
-              {/* Bottom editorial overlay — zero clipping, crisp glass CTAs */}
-              <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-7 lg:p-8">
+              {/* Slim frosted bottom bar: short title + price + CTAs (zero giant text covering truck!) */}
+              <div className="absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-t from-[#030B1D]/88 via-[#030B1D]/55 to-transparent px-5 pb-4 pt-10 sm:px-7 sm:pb-5">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.id}
-                    initial={{ opacity: 0, y: 14 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3, ease: EASE_LUXURY }}
-                    className="max-w-md"
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.26, ease: EASE_LUXURY }}
+                    className="flex items-baseline gap-3"
                   >
-                    <span className="inline-block rounded-full border border-[#FFE07D]/45 bg-[#06183A]/60 px-3 py-1 font-mono text-[11px] font-bold text-[#FFE07D] backdrop-blur-md">
+                    <h3 className="font-display text-xl font-extrabold leading-none tracking-[-0.02em] text-white drop-shadow sm:text-2xl">
+                      {activeService.shortTitle}
+                    </h3>
+                    <span className="font-mono text-[11px] font-bold text-[#FFE07D]">
                       {activeService.referenceLabel}
                     </span>
-                    <h3 className="mt-2 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.025em] text-white drop-shadow sm:text-3xl lg:text-[34px]">
-                      {activeService.title}
-                    </h3>
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+                <div className="flex shrink-0 items-center gap-2">
                   <a
                     href={buildWhatsAppUrl(
                       `Hola SERVIGRUAS, necesito el servicio de: ${activeService.title}.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-whatsapp-luxury inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-extrabold whitespace-nowrap shadow-lg"
+                    className="btn-whatsapp-luxury inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-extrabold whitespace-nowrap shadow-md"
                   >
-                    <MessageCircle className="h-4 w-4 stroke-[2.3]" aria-hidden="true" />
+                    <MessageCircle className="h-3.5 w-3.5 stroke-[2.3]" aria-hidden="true" />
                     Solicitar
                   </a>
                   <button
                     type="button"
                     onClick={() => onSelectService(activeService.id)}
-                    className="rounded-full border border-white/30 bg-white/15 px-5 py-2.5 text-[13.5px] font-bold text-white backdrop-blur-md transition-all duration-200 hover:border-white hover:bg-white hover:text-[#07193B]"
+                    className="rounded-full border border-white/30 bg-white/15 px-4 py-2 text-[12.5px] font-bold text-white backdrop-blur-md transition-all duration-200 hover:border-white hover:bg-white hover:text-[#07193B]"
                   >
                     Tarifa
                   </button>
