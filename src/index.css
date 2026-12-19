@@ -192,6 +192,27 @@ input[type='range'].gauge-slider::-moz-range-thumb {
   scrollbar-width: none;
 }
 
+@keyframes kindev-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-kindev-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: kindev-marquee 38s linear infinite;
+}
+
+.animate-kindev-marquee:hover,
+.animate-kindev-marquee:focus-within {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
