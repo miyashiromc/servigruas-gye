@@ -17,7 +17,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -31,8 +31,8 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
     <header
       className={`fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] transition-all duration-300 ease-out ${
         scrolled
-          ? 'border-b border-blue-200/22 bg-[#06183A]/95 shadow-[0_14px_38px_-16px_rgba(2,8,23,0.95)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-gradient-to-b from-[#040E22]/75 to-transparent'
+          ? 'border-b border-blue-200/18 bg-[#06183A]/94 shadow-[0_14px_38px_-16px_rgba(2,8,23,0.92)] backdrop-blur-xl'
+          : 'border-0 bg-transparent shadow-none'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">

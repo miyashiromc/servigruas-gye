@@ -73,7 +73,11 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#041029] via-transparent to-[#041029]/65"
+          className="absolute inset-0 bg-gradient-to-t from-[#041029] via-transparent to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#041029]/60 via-[#041029]/22 to-transparent"
         />
         {/* Mobile readability reinforcement */}
         <div
