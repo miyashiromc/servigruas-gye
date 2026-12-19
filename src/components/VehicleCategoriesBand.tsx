@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import { EASE_LUXURY } from './MotionPrimitives';
@@ -93,23 +93,11 @@ const CATEGORIES: VehicleCategory[] = [
 ];
 
 export function VehicleCategoriesBand() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string>(CATEGORIES[0].id);
   const active = CATEGORIES.find((item) => item.id === activeId) ?? CATEGORIES[0];
 
-  // Continuous scroll-linked drive-in parallax
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const truckGlideX = useTransform(scrollYProgress, [0, 0.5, 1], [65, 0, -24]);
-  const truckGlideY = useTransform(scrollYProgress, [0, 1], [18, -18]);
-  const slashSlideX = useTransform(scrollYProgress, [0, 0.6], [42, 0]);
-  const wedgeSlideX = useTransform(scrollYProgress, [0, 0.65], [-36, 0]);
-
   return (
     <section
-      ref={sectionRef}
       data-no-reveal
       aria-label="Tipos de vehículos que trasladamos"
       className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-0"
@@ -193,46 +181,45 @@ export function VehicleCategoriesBand() {
 
         {/* RIGHT (7 cols): Dramatic Diagonal Color Slash + Dark Floor Wedge + Breakout Cutout Truck */}
         <div className="relative mt-10 flex min-h-[300px] items-center justify-center sm:min-h-[360px] lg:col-span-7 lg:mt-0 lg:min-h-[500px]">
-          {/* Diagonal Brand Color Slash (slides in with scroll + shifts per category) */}
+          {/* Diagonal Brand Color Slash (position-triggered entrance + shifts per category) */}
           <motion.div
             key={active.id}
-            style={{
-              clipPath: 'polygon(18% 0%, 100% 0%, 100% 100%, 4% 100%)',
-              x: slashSlideX,
-            }}
-            initial={{ opacity: 0.85 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.35 }}
+            style={{ clipPath: 'polygon(18% 0%, 100% 0%, 100% 100%, 4% 100%)' }}
+            initial={{ opacity: 0.6, x: 32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.55, ease: EASE_LUXURY }}
             className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${active.slashGradient}`}
           />
 
           {/* Subtle Diagonal Gold Highlight Stripe */}
           <motion.div
             aria-hidden="true"
-            style={{
-              clipPath: 'polygon(17.2% 0%, 18.6% 0%, 4.6% 100%, 3.2% 100%)',
-              x: slashSlideX,
-            }}
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FFE07D] via-[#F5B82E] to-transparent opacity-85"
+            style={{ clipPath: 'polygon(17.2% 0%, 18.6% 0%, 4.6% 100%, 3.2% 100%)' }}
+            initial={{ opacity: 0, x: 32 }}
+            whileInView={{ opacity: 0.85, x: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.6, ease: EASE_LUXURY }}
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FFE07D] via-[#F5B82E] to-transparent"
           />
 
-          {/* Dark Navy Angled Floor Wedge (counter-parallax on scroll) */}
+          {/* Dark Navy Angled Floor Wedge */}
           <motion.div
             aria-hidden="true"
-            style={{
-              clipPath: 'polygon(0% 72%, 100% 80%, 100% 100%, 12% 100%)',
-              x: wedgeSlideX,
-            }}
+            style={{ clipPath: 'polygon(0% 72%, 100% 80%, 100% 100%, 12% 100%)' }}
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.6, ease: EASE_LUXURY }}
             className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[#040E22]"
           />
 
-          {/* Cutout Tow Truck driving in smoothly on scroll across the white/color seam */}
+          {/* Cutout Tow Truck — clean position-triggered entrance */}
           <motion.div
-            style={{ x: truckGlideX, y: truckGlideY, willChange: 'transform' }}
-            initial={{ opacity: 0, scale: 0.94 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, x: 48, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.72, ease: EASE_LUXURY }}
+            transition={{ duration: 0.68, ease: EASE_LUXURY }}
             className="relative z-10 flex min-h-[270px] w-full items-center justify-center px-4 py-8 sm:min-h-[340px] lg:-ml-16 lg:min-h-[420px] lg:w-[106%] lg:max-w-[820px] lg:px-0 lg:py-0"
           >
             <AnimatePresence mode="wait">

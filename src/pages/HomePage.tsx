@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useScroll,
   useSpring,
   useTransform,
   type MotionStyle,
@@ -87,26 +86,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
   const [reviewIndex, setReviewIndex] = useState(0);
   const [isShowcasePaused, setIsShowcasePaused] = useState(false);
 
-  const showcaseRef = useRef<HTMLElement>(null);
-  const bentoRef = useRef<HTMLElement>(null);
-
-  // Scroll-linked SVG stroke & counter-parallax for showcase
-  const { scrollYProgress: showcaseProgress } = useScroll({
-    target: showcaseRef,
-    offset: ['start end', 'end start'],
-  });
-  const cardEvenY = useTransform(showcaseProgress, [0, 1], [16, -16]);
-  const cardOddY = useTransform(showcaseProgress, [0, 1], [-14, 14]);
-  const svgPathLength = useTransform(showcaseProgress, [0.1, 0.7], [0, 1]);
-
-  // Counter-parallax for editorial coverage bento photo
-  const { scrollYProgress: bentoProgress } = useScroll({
-    target: bentoRef,
-    offset: ['start end', 'end start'],
-  });
-  const bentoImgY = useTransform(bentoProgress, [0, 1], [-22, 22]);
-
-  // 3D tilt for main showcase frame
+  // 3D tilt for main showcase frame (mouse-only, zero pixel-scroll drift)
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
   const smoothTiltX = useSpring(useTransform(tiltY, [-0.5, 0.5], [4, -4]), {
@@ -180,15 +160,14 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
         </div>
       </div>
 
-      {/* 3. Editorial Showcase with 3D Tilt, Auto-Advance, Ripple & Scroll-Linked SVG */}
+      {/* 3. Editorial Showcase with 3D Tilt, Auto-Advance, Ripple & Position-Triggered SVG */}
       <section
-        ref={showcaseRef}
         data-no-reveal
         className="relative overflow-hidden bg-[#F4F7FC] py-16 text-[#07193B] sm:py-20 lg:py-24"
       >
         <DynamicBackdrop variant="light" />
 
-        {/* Scroll-linked animated accent curve */}
+        {/* Position-triggered animated accent curve */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 120"
@@ -200,7 +179,10 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
             stroke="url(#showcaseScrollStroke)"
             strokeWidth="2.5"
             strokeLinecap="round"
-            style={{ pathLength: svgPathLength }}
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 1.1, ease: EASE_LUXURY }}
           />
           <defs>
             <linearGradient id="showcaseScrollStroke" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -431,7 +413,6 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                   <motion.button
                     key={svc.id}
                     type="button"
-                    style={{ y: listIdx % 2 === 0 ? cardEvenY : cardOddY }}
                     initial={{ opacity: 0, x: 18 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.35, delay: listIdx * 0.06, ease: EASE_LUXURY }}
@@ -512,7 +493,6 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
 
       {/* 6. Editorial Bento Showcase (Coverage Photo Panel + Rate Console + Testimonials) */}
       <section
-        ref={bentoRef}
         data-no-reveal
         className="relative overflow-hidden bg-[#F4F7FC] pb-10 pt-20 text-[#07193B] sm:pb-12 sm:pt-24"
       >
@@ -534,14 +514,13 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                 glowColor="rgba(245, 184, 46, 0.2)"
                 className="group relative flex min-h-[420px] h-full flex-col justify-between rounded-[2rem] bg-[#06183A] p-8 text-white shadow-[0_28px_70px_-28px_rgba(4,14,34,0.55)] sm:p-10"
               >
-                <motion.img
-                  style={{ y: bentoImgY, willChange: 'transform' }}
+                <img
                   src={BUSINESS.fleetPhoto}
                   alt="Unidad de rescate al atardecer con baliza ámbar activa"
                   width={1000}
                   height={1000}
                   loading="lazy"
-                  className="pointer-events-none absolute -inset-y-8 inset-x-0 h-[calc(100%+4rem)] w-full object-cover object-center opacity-50 transition-transform duration-700 group-hover:scale-105"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50 transition-transform duration-700 group-hover:scale-105"
                 />
                 <div
                   aria-hidden="true"

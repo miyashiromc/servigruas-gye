@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   Clock,
@@ -35,30 +34,21 @@ interface HeroSectionProps {
  * directional Royal Navy scrims, GPU parallax, and thin razor gold bottom curve.
  */
 export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -26]);
-
   const emergencyWhatsAppUrl = buildWhatsAppUrl(
     'Hola SERVIGRUAS, necesito auxilio vial urgente en Guayaquil. ¿Me confirman disponibilidad inmediata?'
   );
 
   return (
     <section
-      ref={sectionRef}
       id="inicio"
       className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#041029] text-white lg:min-h-[700px] xl:min-h-[750px]"
     >
       {/* Full-bleed edge-to-edge background photography (from y=0 behind header!) */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <motion.img
-          style={{ y: bgY, scale: bgScale, willChange: 'transform' }}
+          initial={{ scale: 1.06, opacity: 0.85 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.9, ease: EASE_LUXURY }}
           src={BUSINESS.heroImage}
           alt="Grúa de plataforma hidráulica SERVIGRUAS en puente costero de Guayaquil"
           width={1600}
@@ -97,7 +87,9 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
 
       {/* Main Content — calibrated so gold curve + Marquee peek at bottom of 1440x900 */}
       <motion.div
-        style={{ y: copyY, willChange: 'transform' }}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: EASE_LUXURY }}
         className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 pt-24 sm:px-8 sm:pb-24 sm:pt-28 lg:px-10 lg:pb-24 lg:pt-28"
       >
         <div className="max-w-2xl">

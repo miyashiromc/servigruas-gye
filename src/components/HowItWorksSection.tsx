@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion } from 'motion/react';
 import { Phone, ShieldCheck } from 'lucide-react';
 import { BUSINESS, SAFETY_STANDARDS } from '../config/business';
 import { DynamicBackdrop } from './DynamicBackdrop';
@@ -12,18 +11,8 @@ const COMPACT_STEPS = [
 ] as const;
 
 export function HowItWorksSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const truckY = useTransform(scrollYProgress, [0, 1], [24, -24]);
-  const lineScale = useTransform(scrollYProgress, [0.15, 0.65], [0, 1]);
-
   return (
     <section
-      ref={sectionRef}
       id="como-funciona"
       className="relative scroll-mt-[74px] overflow-hidden bg-gradient-to-br from-[#040E22] via-[#071B42] to-[#0A2660] pb-10 pt-16 text-white sm:pb-12 sm:pt-20"
     >
@@ -61,7 +50,10 @@ export function HowItWorksSection() {
             <div className="relative">
               <div className="pointer-events-none absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-[#0D4EDB]/25 via-transparent to-[#F5B82E]/15 blur-2xl" />
               <motion.img
-                style={{ y: truckY, willChange: 'transform' }}
+                initial={{ opacity: 0, scale: 0.96, x: -24 }}
+                whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 src={BUSINESS.stepsImage}
                 alt="Grúa de plataforma amarilla con estelas de luz azul y ámbar"
                 width={1200}
@@ -90,7 +82,11 @@ export function HowItWorksSection() {
               />
               <motion.div
                 aria-hidden="true"
-                style={{ scaleY: lineScale, transformOrigin: 'top center' }}
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformOrigin: 'top center' }}
                 className="absolute bottom-5 left-[21px] top-5 w-[2px] bg-gradient-to-b from-[#FFE07D] via-[#F5B82E] to-[#0D4EDB]"
               />
 

@@ -1,5 +1,5 @@
-import { useRef, useState, type FormEvent } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { useState, type FormEvent } from 'react';
+import { motion } from 'motion/react';
 import { ArrowRight, CheckCircle2, Phone, ShieldCheck } from 'lucide-react';
 import { BUSINESS } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
@@ -27,15 +27,6 @@ const PARTICLES = [
  * Mobile: cleanly stacked below the form with zero overlap.
  */
 export function BreakoutDispatchBand() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  // Counter-parallax on the breakout flatbed truck tied to scroll
-  const truckY = useTransform(scrollYProgress, [0, 1], [26, -24]);
-  const truckX = useTransform(scrollYProgress, [0, 1], [22, -10]);
-
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [detail, setDetail] = useState('');
@@ -60,7 +51,6 @@ export function BreakoutDispatchBand() {
 
   return (
     <section
-      ref={sectionRef}
       data-no-reveal
       aria-label="Solicitar grúa inmediata"
       className="relative bg-[#F4F7FC] pb-0 pt-10 sm:pt-14 lg:pt-20 xl:pt-24"
@@ -207,8 +197,7 @@ export function BreakoutDispatchBand() {
 
           {/* RIGHT: TRUE BREAKOUT Yellow Flatbed Cutout (grounded near bottom, lightbar & cab break ~80px above band!) */}
           <motion.div
-            style={{ y: truckY, x: truckX, willChange: 'transform' }}
-            initial={{ opacity: 0, x: 36 }}
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.65, ease: EASE_LUXURY }}
