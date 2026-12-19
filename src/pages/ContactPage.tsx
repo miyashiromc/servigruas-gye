@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
+import { WhatsAppIcon } from '../components/SocialIcons';
 import {
   ArrowRight,
   Check,
@@ -8,7 +9,6 @@ import {
   ExternalLink,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   ShieldCheck,
 } from 'lucide-react';
@@ -296,7 +296,7 @@ export function ContactPage() {
                   type="submit"
                   className="btn-whatsapp-luxury inline-flex items-center gap-2.5 rounded-lg px-7 py-3.5 text-xs font-black uppercase tracking-wider shadow-lg transition-transform hover:-translate-y-0.5"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   Enviar por WhatsApp
                 </button>
 
@@ -406,7 +406,7 @@ export function ContactPage() {
                 rel="noopener noreferrer"
                 className="btn-signal-gold flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-xs font-black uppercase tracking-wider shadow-lg transition-transform hover:-translate-y-0.5"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <WhatsAppIcon className="h-4 w-4" />
                 Chatear por WhatsApp ahora
               </a>
             </div>

@@ -102,7 +102,7 @@ export default function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig>
       <div className="flex min-h-screen flex-col bg-[#040E22] text-[#F7F9FC]">
         <LuxuryMotionChrome routeKey={activePage} />
         <Header activeSection={activePage} onNavigate={handleNavigate} />

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
-import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 import { COVERAGE_ZONES, type ZoneId } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import { DynamicBackdrop } from './DynamicBackdrop';
@@ -101,7 +102,7 @@ export function CoverageSection({ selectedZoneId, onSelectZone }: CoverageSectio
               rel="noopener noreferrer"
               className="btn-signal-gold inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[14px] font-extrabold whitespace-nowrap"
             >
-              <MessageCircle className="h-4 w-4 stroke-[2.3]" aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4" />
               <span>Consultar en este sector</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>

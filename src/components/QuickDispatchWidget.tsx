@@ -4,12 +4,12 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Crosshair,
-  MessageCircle,
   Moon,
   Phone,
   Send,
   Sun,
 } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 import {
   BUSINESS,
   COVERAGE_ZONES,
@@ -450,7 +450,7 @@ export function QuickDispatchWidget({
                 rel="noopener noreferrer"
                 className="btn-whatsapp-luxury flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-[14px] font-extrabold"
               >
-                <MessageCircle className="h-4.5 w-4.5 stroke-[2.3]" aria-hidden="true" />
+                <WhatsAppIcon className="h-4.5 w-4.5" />
                 <span>Cotizar por WhatsApp</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>

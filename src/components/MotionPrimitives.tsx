@@ -18,23 +18,22 @@ interface ScrollRevealProps {
   className?: string;
 }
 
-const OFFSETS: Record<RevealDirection, { x?: number; y?: number; scale?: number }> = {
-  up: { y: 28 },
-  down: { y: -24 },
-  left: { x: 32 },
-  right: { x: -32 },
-  scale: { scale: 0.94, y: 16 },
+const OFFSETS: Record<RevealDirection, { x?: number; y?: number; scale?: number; rotate?: number }> = {
+  up: { y: -36, scale: 0.95 },
+  down: { y: -42, scale: 0.94 },
+  left: { x: 34, scale: 0.96 },
+  right: { x: -34, scale: 0.96 },
+  scale: { scale: 0.91, y: -28 },
   none: {},
 };
 
 /**
- * Reusable 60fps GPU-only scroll reveal (transform + opacity only).
+ * Reusable 60fps GPU-only scroll reveal with crisp, visible suspension settle.
  */
 export function ScrollReveal({
   children,
   direction = 'up',
   delay = 0,
-  duration = 0.55,
   className = '',
 }: ScrollRevealProps) {
   const offset = OFFSETS[direction];
@@ -42,11 +41,17 @@ export function ScrollReveal({
   return (
     <motion.div
       initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 'some' }}
-      transition={{ duration, delay, ease: EASE_LUXURY }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
+      viewport={{ once: false, amount: 'some' }}
+      transition={{
+        type: 'spring',
+        stiffness: 165,
+        damping: 17,
+        mass: 0.95,
+        delay,
+        opacity: { duration: 0.35, delay, ease: 'easeOut' },
+      }}
       className={className}
-      style={{ willChange: 'transform, opacity' }}
     >
       {children}
     </motion.div>
@@ -81,7 +86,7 @@ export function MaskReveal({
   immediate = false,
 }: MaskRevealProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(wrapperRef, { once: true, amount: 'some' });
+  const inView = useInView(wrapperRef, { once: false, amount: 'some' });
   const start = MASK_INITIAL[from];
   const target = { x: 0, y: 0, opacity: 1 };
 
@@ -135,7 +140,7 @@ export function KineticCounter({
   className = '',
 }: KineticCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 'some' });
+  const inView = useInView(ref, { once: false, amount: 'some' });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {

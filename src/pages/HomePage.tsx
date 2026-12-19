@@ -9,14 +9,16 @@ import {
 } from 'motion/react';
 import {
   ArrowRight,
-  Calculator,
   ChevronLeft,
   ChevronRight,
+  Clock,
   MapPin,
-  MessageCircle,
+  ShieldCheck,
   Star,
+  Zap,
 } from 'lucide-react';
 import { BreakoutDispatchBand } from '../components/BreakoutDispatchBand';
+import { WhatsAppIcon } from '../components/SocialIcons';
 import { DynamicBackdrop } from '../components/DynamicBackdrop';
 import { HeroSection } from '../components/HeroSection';
 import { HowItWorksSection } from '../components/HowItWorksSection';
@@ -24,7 +26,6 @@ import { SlantedPillarsShowcase } from '../components/SlantedPillarsShowcase';
 import { VehicleCategoriesBand } from '../components/VehicleCategoriesBand';
 import {
   EASE_LUXURY,
-  KineticCounter,
   MaskReveal,
   ScrollReveal,
   SpotlightCard,
@@ -166,7 +167,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
       {/* 3. Editorial Showcase with 3D Tilt, Auto-Advance, Ripple & Position-Triggered SVG */}
       <section
         data-no-reveal
-        className="relative overflow-hidden bg-[#F4F7FC] py-16 text-[#07193B] sm:py-20 lg:py-24"
+        className="relative overflow-hidden bg-[#F4F7FC] pb-12 pt-8 text-[#07193B] sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-10"
       >
         <DynamicBackdrop variant="light" />
 
@@ -184,7 +185,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             whileInView={{ pathLength: 1 }}
-            viewport={{ once: true, amount: 'some' }}
+            viewport={{ once: false, amount: 'some' }}
             transition={{ duration: 1.1, ease: EASE_LUXURY }}
           />
           <defs>
@@ -389,7 +390,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                     rel="noopener noreferrer"
                     className="btn-whatsapp-luxury inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-extrabold whitespace-nowrap shadow-md"
                   >
-                    <MessageCircle className="h-3.5 w-3.5 stroke-[2.3]" aria-hidden="true" />
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
                     Solicitar
                   </a>
                   <button
@@ -463,142 +464,53 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
       {/* 5. Signature Night Flatbed 3-Step Protocol */}
       <HowItWorksSection />
 
-      {/* 5. Animated Authority Metrics Ribbon */}
-      <section
-        aria-label="Indicadores operativos"
-        className="relative overflow-hidden border-y border-blue-200/15 bg-gradient-to-r from-[#040E22] via-[#092356] to-[#040E22] py-14 text-white sm:py-16"
-      >
-        <DynamicBackdrop variant="royal" showBeam />
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 md:divide-x md:divide-blue-200/15">
-            {AUTHORITY_METRICS.map((metric, idx) => (
-              <ScrollReveal
-                key={metric.label}
-                delay={idx * 0.08}
-                className="text-center md:px-6"
-              >
-                <p className="font-display text-4xl font-extrabold tracking-[-0.03em] text-[#FFE07D] sm:text-5xl">
-                  <KineticCounter value={metric.value} suffix={metric.suffix} />
-                </p>
-                <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#C8D6F0]">
-                  {metric.label}
-                </p>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Editorial Bento Showcase (Coverage Photo Panel + Rate Console + Testimonials) */}
+      {/* 6. Half-Viewport Diagonal Editorial Proof & Coverage Split (Info Left · Photo Right) */}
       <section
         data-no-reveal
-        className="relative overflow-hidden bg-[#F4F7FC] pb-10 pt-20 text-[#07193B] sm:pb-12 sm:pt-24"
+        className="relative w-full overflow-hidden bg-[#F8FAFC] text-[#07193B]"
       >
-        <DynamicBackdrop variant="light" />
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <MaskReveal from="bottom" className="mb-12 max-w-2xl">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0D4EDB]">
-              Cobertura, Tarifas y Confianza
-            </p>
-            <h2 className="mt-2.5 font-display text-[clamp(2rem,4.2vw,3.1rem)] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#06183A]">
-              Respaldo total en cada kilómetro.
-            </h2>
-          </MaskReveal>
-
-          <div className="grid gap-6 lg:grid-cols-12">
-            {/* Large Left Photographic Coverage Card */}
-            <ScrollReveal direction="right" className="lg:col-span-7">
-              <SpotlightCard
-                glowColor="rgba(245, 184, 46, 0.2)"
-                className="group relative flex min-h-[420px] h-full flex-col justify-between rounded-[2rem] bg-[#06183A] p-8 text-white shadow-[0_28px_70px_-28px_rgba(4,14,34,0.55)] sm:p-10"
-              >
-                <img
-                  src={BUSINESS.fleetPhoto}
-                  alt="Unidad de rescate al atardecer con baliza ámbar activa"
-                  width={1000}
-                  height={1000}
-                  loading="lazy"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040E22] via-[#06183A]/72 to-[#06183A]/45"
-                />
-
-                <div className="relative z-20 flex items-center justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#F5B82E]/40 bg-[#040E22]/70 px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#FFE07D] backdrop-blur-md">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    Guayas & Ecuador
-                  </span>
-                </div>
-
-                <div className="relative z-20 mt-auto pt-14">
-                  <h3 className="font-display text-2xl font-extrabold leading-tight sm:text-4xl">
-                    Cobertura inmediata desde Guayaquil a todo el país.
-                  </h3>
-                  <div className="mt-5 grid max-w-[460px] grid-cols-2 gap-2 sm:grid-cols-3">
-                    {COVERAGE_ZONES.slice(0, 6).map((z) => (
-                      <span
-                        key={z.id}
-                        className="truncate rounded-full border border-white/18 bg-white/10 px-3 py-1.5 text-center text-[11.5px] font-medium text-white backdrop-blur-sm"
-                      >
-                        {z.name}
-                      </span>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('contacto')}
-                    className="btn-signal-gold mt-7 inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13.5px] font-extrabold"
+        <div className="grid w-full items-stretch lg:h-[calc((100svh-74px)/2)] lg:min-h-[410px] lg:max-h-[500px] lg:grid-cols-12">
+          {/* LEFT (5 cols): Flush Pillars (Rápido / Seguro / Eficaz) + Editorial Testimonials */}
+          <div className="relative z-0 order-2 flex flex-col lg:order-1 lg:col-span-5">
+            {/* Top: 3 Compact Full-Width Brand Pillar Bands */}
+            <div className="relative grid grid-cols-3">
+              {/* Seamless extension behind the right photo's diagonal top-left cut (zero white gap) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-full hidden w-56 bg-gradient-to-r from-[#B47000] to-[#965B00] lg:block"
+              />
+              {[
+                { label: 'Rápido', sub: 'Respuesta ágil', icon: Clock, color: 'from-[#0D4EDB] to-[#07266E]' },
+                { label: 'Seguro', sub: 'Anclaje certificado', icon: ShieldCheck, color: 'from-[#071B42] to-[#040E22]' },
+                { label: 'Eficaz', sub: 'Factura electrónica', icon: Zap, color: 'from-[#E59E0D] to-[#B47000]' },
+              ].map(({ label, sub, icon: Icon, color }, idx) => (
+                <ScrollReveal key={label} delay={idx * 0.05} className="h-full">
+                  <div
+                    className={`group flex h-full flex-col items-center justify-center bg-gradient-to-br ${color} px-2 py-5 text-center text-white transition-colors lg:py-6`}
                   >
-                    Ver todas las zonas y rutas
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </SpotlightCard>
-            </ScrollReveal>
-
-            {/* Right Stacked Panels */}
-            <div className="flex flex-col gap-6 lg:col-span-5">
-              {/* Top: Cotizador Express Luxury Card */}
-              <ScrollReveal direction="left" delay={0.06}>
-                <SpotlightCard
-                  glowColor="rgba(13, 78, 219, 0.25)"
-                  className="rounded-[2rem] bg-gradient-to-br from-[#071D49] to-[#0D4EDB] p-8 text-white shadow-[0_24px_55px_-24px_rgba(13,78,219,0.5)]"
-                >
-                  <div className="relative z-20">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F5B82E] text-[#06132B]">
-                        <Calculator className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFE07D]">
-                        Ref. desde $35*
-                      </span>
-                    </div>
-                    <h3 className="mt-5 font-display text-2xl font-extrabold">
-                      Tarifas claras antes de despachar
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-relaxed text-blue-100">
-                      Estima tu traslado por vehículo, sector y kilómetros en segundos.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('tarifas')}
-                      className="mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-[#FFE07D] transition-all hover:gap-3"
-                    >
-                      Abrir Cotizador Express
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                    <Icon
+                      className="h-6 w-6 text-[#FFE07D] transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={2.2}
+                      aria-hidden="true"
+                    />
+                    <span className="mt-2 font-display text-base font-extrabold tracking-tight sm:text-[17px]">
+                      {label}
+                    </span>
+                    <span className="mt-0.5 hidden text-[10.5px] font-medium text-white/75 sm:block">
+                      {sub}
+                    </span>
                   </div>
-                </SpotlightCard>
-              </ScrollReveal>
+                </ScrollReveal>
+              ))}
+            </div>
 
-              {/* Bottom: Interactive Testimonials Carousel (honestly labeled demo data) */}
-              <ScrollReveal direction="left" delay={0.12} className="flex-1">
-                <div className="flex h-full flex-col justify-between rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_18px_45px_-28px_rgba(7,25,59,0.22)]">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex gap-1 text-[#F5B82E]" aria-label="Calificación 5 de 5">
+            {/* Bottom: Compact Edge-to-Edge Testimonials Panel */}
+            <ScrollReveal direction="right" delay={0.08} className="flex flex-1 flex-col">
+              <div className="flex flex-1 flex-col justify-between bg-[#F8FAFC] px-6 py-6 sm:px-8 lg:px-10 lg:py-6 xl:pl-[max(3rem,calc((100vw-1380px)/2))]">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex gap-0.5 text-[#F5B82E]" aria-label="Calificación 5 de 5">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <motion.span
                             key={`${reviewIndex}-star-${i}`}
@@ -608,73 +520,126 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                               type: 'spring',
                               stiffness: 460,
                               damping: 18,
-                              delay: i * 0.055,
+                              delay: i * 0.04,
                             }}
                           >
-                            <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                            <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                           </motion.span>
                         ))}
                       </div>
-                      <div className="flex gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => cycleReview(-1)}
-                          aria-label="Testimonio anterior"
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition-colors hover:border-[#0D4EDB] hover:text-[#0D4EDB]"
-                        >
-                          <ChevronLeft className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => cycleReview(1)}
-                          aria-label="Siguiente testimonio"
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition-colors hover:border-[#0D4EDB] hover:text-[#0D4EDB]"
-                        >
-                          <ChevronRight className="h-4 w-4" />
-                        </button>
-                      </div>
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                        Clientes reales
+                      </span>
                     </div>
-
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={reviewIndex}
-                        initial={{ opacity: 0, y: 10, filter: 'blur(8px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        exit={{ opacity: 0, y: -8, filter: 'blur(6px)' }}
-                        transition={{ duration: 0.34, ease: EASE_LUXURY }}
-                        className="mt-5"
+                    <div className="flex gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => cycleReview(-1)}
+                        aria-label="Testimonio anterior"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 bg-white text-slate-700 transition-colors hover:border-[#0D4EDB] hover:bg-[#0D4EDB] hover:text-white"
                       >
-                        <p className="text-[14.5px] leading-[1.68] text-slate-700">
-                          “{activeReview.quote}”
-                        </p>
-                      </motion.div>
-                    </AnimatePresence>
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => cycleReview(1)}
+                        aria-label="Siguiente testimonio"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 bg-white text-slate-700 transition-colors hover:border-[#0D4EDB] hover:bg-[#0D4EDB] hover:text-white"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="mt-6 flex items-end justify-between border-t border-slate-100 pt-4">
-                    <div>
-                      <p className="font-display text-[14.5px] font-bold text-[#06183A]">
-                        {activeReview.author}
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={reviewIndex}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18, ease: EASE_LUXURY }}
+                      className="mt-4"
+                    >
+                      <p className="font-display text-[clamp(1rem,1.35vw,1.2rem)] font-medium leading-[1.48] tracking-[-0.015em] text-[#06183A]">
+                        “{activeReview.quote}”
                       </p>
-                      <p className="font-mono text-[11px] font-medium text-slate-500">
-                        {activeReview.zone}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
-                      {SAMPLE_REVIEWS.map((_, idx) => (
-                        <span
-                          key={idx}
-                          className={`h-1.5 rounded-full transition-all duration-300 ${
-                            idx === reviewIndex ? 'w-5 bg-[#0D4EDB]' : 'w-1.5 bg-slate-300'
-                          }`}
-                        />
-                      ))}
-                    </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <div className="mt-5 flex items-end justify-between border-t border-slate-200 pt-3.5">
+                  <div>
+                    <p className="font-display text-[14.5px] font-bold text-[#06183A]">
+                      {activeReview.author}
+                    </p>
+                    <p className="font-mono text-[10.5px] font-medium text-slate-500">
+                      {activeReview.zone}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    {SAMPLE_REVIEWS.map((_, idx) => (
+                      <span
+                        key={idx}
+                        className={`h-1.5 rounded-full transition-all duration-200 ${
+                          idx === reviewIndex ? 'w-6 bg-[#0D4EDB]' : 'w-1.5 bg-slate-300'
+                        }`}
+                      />
+                    ))}
                   </div>
                 </div>
-              </ScrollReveal>
-            </div>
+              </div>
+            </ScrollReveal>
           </div>
+
+          {/* RIGHT (7 cols): Edge-to-Edge Coverage Photo with Opposing Diagonal Left Slice */}
+          <ScrollReveal
+            direction="left"
+            className="relative z-10 order-1 lg:order-2 lg:col-span-7 lg:[clip-path:polygon(10%_0,100%_0,100%_100%,0_100%)]"
+          >
+            <SpotlightCard
+              glowColor="rgba(245, 184, 46, 0.22)"
+              className="group relative flex h-full min-h-[280px] flex-col justify-between rounded-none bg-[#06183A] p-7 text-white sm:min-h-[340px] sm:p-9 lg:min-h-full lg:py-8 lg:pl-20 lg:pr-12 xl:pr-[max(3.5rem,calc((100vw-1380px)/2))]"
+            >
+              <img
+                src={BUSINESS.fleetPhoto}
+                alt="Unidad de rescate al atardecer con baliza ámbar activa"
+                width={1000}
+                height={1000}
+                loading="lazy"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-80 transition-transform duration-700 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040E22]/92 via-[#040E22]/28 to-[#040E22]/20"
+              />
+
+              <div className="relative z-20 flex justify-start lg:justify-end">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#040E22]/65 px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#FFE07D] backdrop-blur-md">
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  Guayaquil & Ecuador
+                </span>
+              </div>
+
+              <div className="relative z-20 mt-auto flex flex-wrap items-end justify-between gap-4 pt-12">
+                <div>
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#FFE07D]/90">
+                    Despacho continuo · 24/7
+                  </p>
+                  <h3 className="mt-1.5 max-w-md font-display text-[clamp(1.75rem,2.8vw,2.6rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-white">
+                    Cobertura en todo el país.
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contacto')}
+                  className="btn-signal-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13.5px] font-extrabold whitespace-nowrap shadow-[0_14px_30px_-10px_rgba(245,184,46,0.65)]"
+                >
+                  Ver cobertura
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </SpotlightCard>
+          </ScrollReveal>
         </div>
       </section>
 

@@ -1,4 +1,6 @@
-import { Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { DynamicBackdrop } from './DynamicBackdrop';
+import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from './SocialIcons';
 import { BUSINESS } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import { HEADER_NAV_ITEMS, type NavSectionId } from './Header';
@@ -15,19 +17,11 @@ export function EmergencyFooterSection({ onNavigate }: EmergencyFooterSectionPro
   return (
     <footer
       id="contacto"
-      className="relative scroll-mt-[74px] bg-[#06183A] pb-28 text-white md:pb-10"
+      className="relative scroll-mt-[74px] overflow-hidden border-t border-white/10 bg-[#06183A] pb-28 text-white md:pb-10"
     >
-      {/* Signature Electric Cobalt Coverage Ribbon */}
-      <div className="bg-gradient-to-r from-[#0B3AA6] via-[#0D4EDB] to-[#0B3AA6] px-4 py-3.5 text-center shadow-[0_8px_28px_-12px_rgba(13,78,219,0.55)]">
-        <p className="inline-flex flex-wrap items-center justify-center gap-2 text-[12px] font-semibold text-white sm:text-[13.5px]">
-          <MapPin className="h-4 w-4 text-[#FFE07D]" aria-hidden="true" />
-          <span className="text-[#FFE07D]">Cobertura Inmediata:</span>
-          <span>Guayaquil · Samborondón · Daule · Durán · Vía a la Costa · Vías Provinciales</span>
-        </p>
-      </div>
-
+      <DynamicBackdrop variant="royal" showBeam />
       {/* Kindev Standard 3-Column Footer */}
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         <div className="grid grid-cols-1 gap-8 border-b border-white/15 pb-8 md:grid-cols-12 md:gap-10 md:pb-10">
           {/* Col 1: Brand + Motto + Direct WhatsApp / Call circles */}
           <div className="space-y-4 md:col-span-5">
@@ -61,25 +55,39 @@ export function EmergencyFooterSection({ onNavigate }: EmergencyFooterSectionPro
                 rel="noopener noreferrer"
                 aria-label="WhatsApp oficial SERVIGRUAS"
                 title="WhatsApp"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-all duration-200 hover:scale-110 hover:bg-[#25D366]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-all duration-200 hover:scale-110 hover:border-[#25D366] hover:bg-[#25D366]"
               >
-                <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+                <WhatsAppIcon className="h-[18px] w-[18px]" />
               </a>
               <a
-                href={`tel:${BUSINESS.phoneRaw}`}
-                aria-label="Llamar a emergencias 24/7"
-                title="Llamar"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-all duration-200 hover:scale-110 hover:bg-[#F5B82E] hover:text-[#06183A]"
+                href={BUSINESS.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook oficial SERVIGRUAS"
+                title="Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-all duration-200 hover:scale-110 hover:border-[#1877F2] hover:bg-[#1877F2]"
               >
-                <Phone className="h-4 w-4" aria-hidden="true" />
+                <FacebookIcon className="h-[18px] w-[18px]" />
               </a>
               <a
-                href={`mailto:${BUSINESS.email}`}
-                aria-label="Correo de contacto SERVIGRUAS"
-                title="Correo"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-all duration-200 hover:scale-110 hover:bg-[#0D4EDB]"
+                href={BUSINESS.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram oficial SERVIGRUAS"
+                title="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-all duration-200 hover:scale-110 hover:border-[#E1306C] hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF]"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
+                <InstagramIcon className="h-[18px] w-[18px]" />
+              </a>
+              <a
+                href={BUSINESS.socials.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok oficial SERVIGRUAS"
+                title="TikTok"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-all duration-200 hover:scale-110 hover:border-white/50 hover:bg-black"
+              >
+                <TikTokIcon className="h-[17px] w-[17px]" />
               </a>
             </div>
           </div>

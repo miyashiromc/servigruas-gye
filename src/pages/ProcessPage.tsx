@@ -1,4 +1,5 @@
-import { MapPin, MessageCircle, Phone, ShieldCheck, Truck, Wrench } from 'lucide-react';
+import { WhatsAppIcon } from '../components/SocialIcons';
+import { MapPin, Phone, ShieldCheck, Truck, Wrench } from 'lucide-react';
 import { PageHeaderBanner } from '../components/PageHeaderBanner';
 import { FaqSection } from '../components/FaqSection';
 import { ScrollReveal } from '../components/MotionPrimitives';
@@ -101,7 +102,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
               rel="noopener noreferrer"
               className="btn-whatsapp-luxury inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-extrabold"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4" />
               Enviar ubicación GPS
             </a>
           </div>

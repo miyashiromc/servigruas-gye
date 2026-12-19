@@ -15,8 +15,6 @@ gsap.registerPlugin(ScrollTrigger);
 export function useScrollReveal(dependencyKey?: string) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -40,26 +38,92 @@ export function useScrollReveal(dependencyKey?: string) {
 
         gsap.fromTo(
           el,
-          { opacity: 0, y: 24 },
+          { opacity: 0, y: -38, scale: 0.95 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.62,
+            scale: 1,
+            duration: 0.95,
             ease: 'power3.out',
-            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
-              start: 'top 90%',
-              once: true,
+              start: 'top 84%',
+              toggleActions: 'play none none reset',
             },
           }
         );
       });
     });
 
+    const registered = new Set<HTMLElement>();
+    // Focused, GPU-light selector: animates headings, key images & forms cleanly
+    // without jittering nested paragraphs, tiny links, or every single button.
+    const selector = [
+      'main h1',
+      'main h2',
+      'main h3',
+      'main img',
+      'main form',
+      'footer h2',
+      'footer h3',
+    ].join(', ');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('sr-visible');
+          } else {
+            entry.target.classList.remove('sr-visible');
+          }
+        });
+      },
+      {
+        threshold: 0.08,
+        rootMargin: '0px 0px -9% 0px',
+      }
+    );
+
+    const scanAndObserve = () => {
+      const nodes = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((el) => {
+        if (registered.has(el)) return false;
+        if (el.closest('header, nav, .sr-only, [data-sr-skip]')) return false;
+        if (el.classList.contains('truck-drive-in')) return false;
+        if (el.tagName === 'IMG' && el.closest('#categorias')) return false;
+        // Skip decorative/background pointer-events-none images so sections stay rock solid
+        if (el.tagName === 'IMG' && el.classList.contains('pointer-events-none')) return false;
+        if (el.hasAttribute('data-gsap-reveal')) return false;
+        return true;
+      });
+
+      nodes.forEach((el, idx) => {
+        registered.add(el);
+        el.classList.add('sr-item');
+        if (el.tagName === 'IMG') {
+          el.classList.add('sr-photo');
+        }
+        el.style.setProperty('--sr-delay', `${(idx % 3) * 65}ms`);
+        observer.observe(el);
+      });
+    };
+
+    scanAndObserve();
+    // Re-scan after AnimatePresence mode="wait" finishes mounting the incoming route
+    const delayedScan = window.setTimeout(() => {
+      scanAndObserve();
+      ScrollTrigger.refresh();
+    }, 360);
+
     ScrollTrigger.refresh();
 
     return () => {
+      window.clearTimeout(delayedScan);
+      observer.disconnect();
+      registered.forEach((el) => {
+        el.classList.remove('sr-item', 'sr-photo', 'sr-visible');
+        el.style.removeProperty('--sr-delay');
+        el.style.removeProperty('--sr-tilt');
+      });
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();

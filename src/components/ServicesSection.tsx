@@ -194,7 +194,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                   key={service.id}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
+                  viewport={{ once: false, amount: 'some' }}
                   transition={{ duration: 0.5, delay: index * 0.08, ease: EASE_LUXURY }}
                   className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/70 bg-white shadow-[0_18px_48px_-28px_rgba(7,25,59,0.28)] transition-all duration-300 hover:-translate-y-2 hover:border-[#0D4EDB]/25 hover:shadow-[0_30px_64px_-24px_rgba(7,25,59,0.34)]"
                 >

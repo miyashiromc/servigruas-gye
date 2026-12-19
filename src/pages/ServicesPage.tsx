@@ -1,4 +1,5 @@
-import { ArrowRight, Check, MessageCircle } from 'lucide-react';
+import { WhatsAppIcon } from '../components/SocialIcons';
+import { ArrowRight, Check } from 'lucide-react';
 import { PageHeaderBanner } from '../components/PageHeaderBanner';
 import { ScrollReveal } from '../components/MotionPrimitives';
 import { SERVICES, type ServiceId } from '../config/business';
@@ -103,7 +104,7 @@ export function ServicesPage({ onNavigate, onSelectService }: ServicesPageProps)
                       rel="noopener noreferrer"
                       className="btn-whatsapp-luxury inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13.5px] font-extrabold"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <WhatsAppIcon className="h-4 w-4" />
                       Solicitar ahora
                     </a>
                     <button

@@ -1,8 +1,10 @@
-import { useState, type FormEvent } from 'react';
-import { motion } from 'motion/react';
+import { useState, type FormEvent, type MouseEvent } from 'react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
 import { ArrowRight, CheckCircle2, Phone, ShieldCheck } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 import { BUSINESS } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
+import { DynamicBackdrop } from './DynamicBackdrop';
 import { EASE_LUXURY } from './MotionPrimitives';
 
 const PARTICLES = [
@@ -33,6 +35,34 @@ export function BreakoutDispatchBand() {
   const [gotcha, setGotcha] = useState('');
   const [sent, setSent] = useState(false);
 
+  // Smooth 3D mouse tracking for the transparent cutout tow truck (zero re-renders)
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rawRotateX = useMotionValue(0);
+  const springCfg = { stiffness: 170, damping: 18, mass: 0.6 };
+  const truckX = useSpring(rawX, springCfg);
+  const truckY = useSpring(rawY, springCfg);
+  const truckRotateY = useSpring(rawRotateY, springCfg);
+  const truckRotateX = useSpring(rawRotateX, springCfg);
+
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    rawX.set(nx * 36);
+    rawY.set(ny * 18);
+    rawRotateY.set(nx * 10);
+    rawRotateX.set(-ny * 6);
+  };
+
+  const handleMouseLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+    rawRotateY.set(0);
+    rawRotateX.set(0);
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (gotcha.trim().length > 0) return;
@@ -53,56 +83,34 @@ export function BreakoutDispatchBand() {
     <section
       data-no-reveal
       aria-label="Solicitar grúa inmediata"
-      className="relative bg-[#F4F7FC] pb-0 pt-10 sm:pt-14 lg:pt-20 xl:pt-24"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative overflow-hidden bg-[#F4F7FC] pb-0 pt-0"
     >
-      {/* Horizontal Steel-Royal Navy Band — sits flush onto footer cobalt ribbon */}
-      <div className="relative bg-gradient-to-r from-[#0A2042] via-[#13325C] to-[#0D274C] text-white">
-        {/* Background texture & subtle diagonal light confined to inner layer */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
-          <div className="bg-royal-speedlines absolute inset-0 opacity-75" />
-          <div className="animate-aurora-a absolute -left-16 top-0 h-72 w-72 rounded-full bg-[#1D68FF]/22 blur-[100px]" />
-          <div className="animate-aurora-b absolute right-1/4 bottom-0 h-64 w-64 rounded-full bg-[#F5B82E]/14 blur-[110px]" />
-          <div className="animate-beam-sweep absolute inset-y-0 left-0 w-72 bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
+      {/* Light Crisp Studio Band — high contrast against the dark navy footer & makes yellow truck POP */}
+      <div className="relative border-t border-slate-200/80 bg-gradient-to-br from-[#FFFFFF] via-[#F1F6FD] to-[#E2ECF9] text-[#06183A]">
+        <DynamicBackdrop variant="light" />
 
-          {PARTICLES.map((p, idx) => (
-            <span
-              key={idx}
-              className="absolute rounded-full bg-[#FFE9A6]"
-              style={{
-                left: p.left,
-                top: p.top,
-                width: `${p.size}px`,
-                height: `${p.size}px`,
-                opacity: p.opacity,
-                boxShadow: '0 0 8px rgba(245, 184, 46, 0.5)',
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Content Grid — relative so desktop truck can absolutely break out TOP edge! */}
-        <div className="relative z-10 mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:flex lg:min-h-[430px] lg:items-center lg:px-10 lg:py-14">
-          {/* LEFT: Bold Heading + Phone + Dark Inline Request Form */}
-          <div className="relative z-20 max-w-md lg:w-[44%] lg:max-w-[440px]">
-            <h2 className="font-display text-[clamp(2rem,3.8vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-white">
+        {/* Full-Width Split Grid: Form Left · Giant Edge-to-Edge Cutout Truck Right */}
+        <div className="relative z-10 grid w-full items-center lg:min-h-[460px] lg:grid-cols-12">
+          {/* LEFT: Bold Heading + Phone + Crisp Light Request Form */}
+          <div className="relative z-20 px-5 py-10 sm:px-8 sm:py-12 lg:col-span-5 lg:py-12 lg:pl-12 lg:pr-4 xl:pl-[max(3.5rem,calc((100vw-1380px)/2))]">
+            <h2 className="font-display text-[clamp(2rem,3.8vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#06183A]">
               Solicita tu grúa
             </h2>
-            <p className="mt-2.5 text-[14px] leading-relaxed text-[#CBD8EE]">
+            <p className="mt-2.5 text-[14px] leading-relaxed text-slate-600">
               Pide auxilio vial inmediato llamando ahora:
             </p>
 
             <a
               href={`tel:${BUSINESS.phoneRaw}`}
-              className="mt-2 inline-flex items-center gap-2.5 font-display text-[26px] font-extrabold tracking-tight text-white tabular-nums transition-colors hover:text-[#FFE07D] sm:text-[30px]"
+              className="mt-2 inline-flex items-center gap-2.5 font-display text-[26px] font-extrabold tracking-tight text-[#0D4EDB] tabular-nums transition-colors hover:text-[#06183A] sm:text-[30px]"
             >
-              <Phone className="h-5 w-5 text-[#F5B82E]" aria-hidden="true" />
+              <Phone className="h-5 w-5 text-[#D8940D]" aria-hidden="true" />
               {BUSINESS.phoneDisplay}
             </a>
 
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[#B2C5E6]">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
               o deja tu solicitud y coordinamos la unidad más cercana por WhatsApp en minutos:
             </p>
 
@@ -120,7 +128,7 @@ export function BreakoutDispatchBand() {
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#9AB2DA]">
+                  <span className="mb-1 block font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-slate-500">
                     Tu nombre
                   </span>
                   <input
@@ -128,12 +136,12 @@ export function BreakoutDispatchBand() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ej. Carlos Mendoza"
-                    className="w-full rounded-lg border border-white/10 bg-[#061224]/90 px-3.5 py-2.5 text-[13.5px] text-white placeholder:text-slate-400/80 transition-colors focus:border-[#F5B82E] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300/90 bg-white px-3.5 py-2.5 text-[13.5px] text-[#06183A] placeholder:text-slate-400 shadow-sm transition-colors focus:border-[#0D4EDB] focus:outline-none"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#9AB2DA]">
+                  <span className="mb-1 block font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-slate-500">
                     Teléfono / WhatsApp
                   </span>
                   <input
@@ -141,13 +149,13 @@ export function BreakoutDispatchBand() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="099 123 4567"
-                    className="w-full rounded-lg border border-white/10 bg-[#061224]/90 px-3.5 py-2.5 text-[13.5px] text-white placeholder:text-slate-400/80 transition-colors focus:border-[#F5B82E] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300/90 bg-white px-3.5 py-2.5 text-[13.5px] text-[#06183A] placeholder:text-slate-400 shadow-sm transition-colors focus:border-[#0D4EDB] focus:outline-none"
                   />
                 </label>
               </div>
 
               <label className="block">
-                <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#9AB2DA]">
+                <span className="mb-1 block font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-slate-500">
                   Vehículo y sector
                 </span>
                 <input
@@ -155,14 +163,14 @@ export function BreakoutDispatchBand() {
                   value={detail}
                   onChange={(e) => setDetail(e.target.value)}
                   placeholder="Ej. Sedán automático varado en Av. Juan Tanca Marengo"
-                  className="w-full rounded-lg border border-white/10 bg-[#061224]/90 px-3.5 py-2.5 text-[13.5px] text-white placeholder:text-slate-400/80 transition-colors focus:border-[#F5B82E] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300/90 bg-white px-3.5 py-2.5 text-[13.5px] text-[#06183A] placeholder:text-slate-400 shadow-sm transition-colors focus:border-[#0D4EDB] focus:outline-none"
                 />
               </label>
 
               <div className="flex flex-wrap items-center gap-3 pt-1.5">
                 <button
                   type="submit"
-                  className="btn-signal-gold group inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 text-[13.5px] font-extrabold uppercase tracking-[0.06em] sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#06183A] px-6 py-3 text-[13.5px] font-extrabold uppercase tracking-[0.06em] text-[#FFE07D] shadow-lg transition-colors hover:bg-[#0D4EDB] hover:text-white sm:w-auto"
                 >
                   <span>Solicitar Grúa</span>
                   <ArrowRight
@@ -175,46 +183,60 @@ export function BreakoutDispatchBand() {
                   href={buildWhatsAppUrl('Hola SERVIGRUAS, necesito asistencia vial inmediata.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-5 py-3 text-[13px] font-bold text-emerald-200 transition-colors hover:bg-emerald-500 hover:text-white sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#16A34A] px-5 py-3 text-[13px] font-bold text-white shadow-md transition-colors hover:bg-[#15803D] sm:w-auto"
                 >
+                  <WhatsAppIcon className="h-4 w-4" />
                   WhatsApp directo
                 </a>
 
                 {sent && (
-                  <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-emerald-700">
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     Abriendo WhatsApp...
                   </span>
                 )}
               </div>
 
-              <p className="inline-flex items-center gap-1.5 pt-1 text-[11px] text-[#9AB2DA]">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#FFD966]" aria-hidden="true" />
+              <p className="inline-flex items-center gap-1.5 pt-1 text-[11px] text-slate-600">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#0D4EDB]" aria-hidden="true" />
                 Atención 24/7 en Guayaquil · Tarifa confirmada antes de salir.
               </p>
             </form>
           </div>
 
-          {/* RIGHT: TRUE BREAKOUT Yellow Flatbed Cutout (grounded near bottom, lightbar & cab break ~80px above band!) */}
+          {/* RIGHT: Giant Yellow Flatbed Cutout — sweet-spot visible weighted drop with clean single settle */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.65, ease: EASE_LUXURY }}
-            className="relative z-10 mt-8 w-full lg:pointer-events-none lg:absolute lg:bottom-2 lg:right-0 lg:mt-0 lg:w-[56%] lg:max-w-[760px] xl:bottom-1 xl:-right-2 xl:w-[59%] xl:max-w-[860px]"
+            initial={{ opacity: 0, y: -145, scale: 0.91, rotate: 2.5 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+            viewport={{ once: false, amount: 'some' }}
+            transition={{
+              type: 'spring',
+              stiffness: 145,
+              damping: 15,
+              mass: 1,
+              opacity: { duration: 0.32, ease: 'easeOut' },
+            }}
+            className="relative z-10 flex w-full items-end justify-end px-3 pb-4 pt-2 sm:px-6 lg:col-span-7 lg:h-full lg:items-center lg:px-0 lg:py-4 lg:pr-2"
           >
             {/* Soft elliptical ground contact shadow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 left-[10%] right-[8%] h-10 rounded-[100%] bg-[#020713]/72 blur-xl"
+              className="pointer-events-none absolute bottom-4 left-[8%] right-[4%] h-12 rounded-[100%] bg-[#06183A]/28 blur-xl lg:bottom-8"
             />
-            <img
+            <motion.img
               src="/grua-breakout.webp?v=3"
               alt="Grúa de plataforma amarilla SERVIGRUAS con vehículo sedán asegurado"
               width={1133}
               height={514}
               loading="lazy"
-              className="relative z-10 h-auto w-full select-none object-contain drop-shadow-[0_26px_38px_rgba(2,8,23,0.68)]"
+              style={{
+                x: truckX,
+                y: truckY,
+                rotateY: truckRotateY,
+                rotateX: truckRotateX,
+                transformPerspective: 1000,
+              }}
+              className="relative z-10 h-auto w-full max-w-none select-none object-contain drop-shadow-[0_28px_36px_rgba(6,24,58,0.3)] will-change-transform lg:max-h-[470px] lg:w-[106%] xl:max-h-[520px]"
             />
           </motion.div>
         </div>

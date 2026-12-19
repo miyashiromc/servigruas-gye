@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 import { motion } from 'motion/react';
 import { BUSINESS } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
@@ -105,7 +105,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
           aria-label="Contactar por WhatsApp 24/7"
           className="btn-whatsapp-luxury inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-[12px] font-extrabold whitespace-nowrap sm:min-h-[44px] sm:gap-2 sm:px-5 sm:text-[13.5px]"
         >
-          <MessageCircle className="h-4 w-4 shrink-0 stroke-[2.3]" aria-hidden="true" />
+          <WhatsAppIcon className="h-4 w-4" />
           <span>WhatsApp</span>
         </motion.a>
       </div>

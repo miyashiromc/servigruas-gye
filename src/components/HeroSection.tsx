@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
-import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 import { BUSINESS } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import { EASE_LUXURY } from './MotionPrimitives';
@@ -105,7 +106,7 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
               rel="noopener noreferrer"
               className="btn-signal-gold group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 text-[14.5px] font-extrabold whitespace-nowrap"
             >
-              <MessageCircle className="h-4.5 w-4.5 stroke-[2.3]" aria-hidden="true" />
+              <WhatsAppIcon className="h-4.5 w-4.5" />
               <span>Solicitar Grúa</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"

@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useState, type MouseEvent } from 'react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/dispatch';
+import { DynamicBackdrop } from './DynamicBackdrop';
 import { EASE_LUXURY } from './MotionPrimitives';
 
 interface VehicleCategory {
@@ -96,20 +97,55 @@ export function VehicleCategoriesBand() {
   const [activeId, setActiveId] = useState<string>(CATEGORIES[0].id);
   const active = CATEGORIES.find((item) => item.id === activeId) ?? CATEGORIES[0];
 
+  // Smooth 3D mouse tracking for the active cutout tow truck (zero re-renders)
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rawRotateX = useMotionValue(0);
+  const springCfg = { stiffness: 170, damping: 18, mass: 0.6 };
+  const truckX = useSpring(rawX, springCfg);
+  const truckY = useSpring(rawY, springCfg);
+  const truckRotateY = useSpring(rawRotateY, springCfg);
+  const truckRotateX = useSpring(rawRotateX, springCfg);
+
+  const handleStageMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    rawX.set(nx * 36);
+    rawY.set(ny * 18);
+    rawRotateY.set(nx * 10);
+    rawRotateX.set(-ny * 6);
+  };
+
+  const handleStageMouseLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+    rawRotateY.set(0);
+    rawRotateX.set(0);
+  };
+
   return (
     <section
       data-no-reveal
       aria-label="Tipos de vehículos que trasladamos"
       className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-0"
     >
-      <div className="mx-auto grid max-w-[1440px] items-center lg:min-h-[500px] lg:grid-cols-12">
+      <DynamicBackdrop variant="light" />
+      <div className="relative z-10 grid w-full items-center lg:min-h-[540px] lg:grid-cols-12">
         {/* LEFT (5 cols): Clean White Editorial Title + 2×3 Cutout Photo Selector Grid */}
-        <div className="relative z-20 px-5 sm:px-8 lg:col-span-5 lg:py-16 lg:pl-12 lg:pr-6 xl:pl-16">
+        <div className="relative z-20 px-5 sm:px-8 lg:col-span-5 lg:py-16 lg:pl-12 lg:pr-6 xl:pl-[max(3rem,calc((100vw-1380px)/2))]">
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.55, ease: EASE_LUXURY }}
+            initial={{ opacity: 0, x: -34, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: false, amount: 'some' }}
+            transition={{
+              type: 'spring',
+              stiffness: 165,
+              damping: 17,
+              mass: 0.95,
+              opacity: { duration: 0.35, ease: 'easeOut' },
+            }}
           >
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#0D4EDB]">
               Atendemos todo tipo
@@ -134,7 +170,7 @@ export function VehicleCategoriesBand() {
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveId(cat.id)}
-                  className={`group relative flex aspect-square flex-col items-center justify-between overflow-hidden rounded-2xl px-2 pb-3 pt-2 text-center transition-colors duration-250 outline-none focus-visible:ring-2 focus-visible:ring-[#0D4EDB] ${
+                  className={`group relative flex aspect-square flex-col items-center justify-between overflow-hidden rounded-2xl px-2 pb-3 pt-2 text-center transition-all duration-100 outline-none focus-visible:ring-2 focus-visible:ring-[#0D4EDB] ${
                     isActive
                       ? 'bg-gradient-to-br from-[#0D4EDB] to-[#061C54] text-white shadow-[0_18px_32px_-12px_rgba(13,78,219,0.7)] ring-2 ring-[#FFE07D]/80'
                       : 'border border-slate-200/80 bg-[#F4F7FC] text-[#06183A] hover:border-[#0D4EDB]/40 hover:bg-white hover:shadow-md'
@@ -149,13 +185,13 @@ export function VehicleCategoriesBand() {
                       loading="lazy"
                       initial={{ opacity: 0, y: -56, x: initialX, rotate: initialTilt, scale: 0.72 }}
                       whileInView={{ opacity: 1, y: 0, x: 0, rotate: 0, scale: 1 }}
-                      viewport={{ once: true, amount: 'some' }}
+                      viewport={{ once: false, amount: 'some' }}
                       transition={{
                         type: 'spring',
-                        stiffness: 260,
-                        damping: 16,
-                        mass: 0.9,
-                        delay: idx * 0.085,
+                        stiffness: 360,
+                        damping: 20,
+                        mass: 0.75,
+                        delay: idx * 0.04,
                       }}
                       whileHover={{ y: -4, rotate: idx % 2 === 0 ? -4 : 4, scale: 1.12 }}
                       whileTap={{ y: 2, scale: 0.94 }}
@@ -179,91 +215,109 @@ export function VehicleCategoriesBand() {
           </div>
         </div>
 
-        {/* RIGHT (7 cols): Dramatic Diagonal Color Slash + Dark Floor Wedge + Breakout Cutout Truck */}
-        <div className="relative mt-10 flex min-h-[300px] items-center justify-center sm:min-h-[360px] lg:col-span-7 lg:mt-0 lg:min-h-[500px]">
-          {/* Diagonal Brand Color Slash (position-triggered entrance + shifts per category) */}
+        {/* RIGHT (7 cols): Full-Bleed Right-Edge Diagonal Color Slash + Bigger Tow Truck */}
+        <div
+          onMouseMove={handleStageMouseMove}
+          onMouseLeave={handleStageMouseLeave}
+          className="relative mt-10 flex min-h-[300px] items-center justify-end sm:min-h-[380px] lg:col-span-7 lg:mt-0 lg:min-h-[540px]"
+        >
+          {/* Diagonal Brand Color Slash — stacked GPU-composited layers for instant 0ms switch */}
           <motion.div
-            key={active.id}
             style={{ clipPath: 'polygon(18% 0%, 100% 0%, 100% 100%, 4% 100%)' }}
-            initial={{ opacity: 0.6, x: 32 }}
+            initial={{ opacity: 0.6, x: 28 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.55, ease: EASE_LUXURY }}
-            className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${active.slashGradient}`}
-          />
+            viewport={{ once: false, amount: 'some' }}
+            transition={{ duration: 0.4, ease: EASE_LUXURY }}
+            className="pointer-events-none absolute inset-0"
+          >
+            {CATEGORIES.map((cat) => (
+              <div
+                key={`slash-${cat.id}`}
+                aria-hidden="true"
+                className={`absolute inset-0 bg-gradient-to-br transition-opacity duration-150 ease-out ${cat.slashGradient} ${
+                  cat.id === active.id ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+            {/* Dark Navy Angled Floor Wedge — clipped flush inside the diagonal */}
+            <div
+              aria-hidden="true"
+              style={{ clipPath: 'polygon(0% 58%, 100% 72%, 100% 100%, 0% 100%)' }}
+              className="absolute inset-x-0 bottom-0 h-32 bg-[#040E22]"
+            />
+          </motion.div>
 
           {/* Subtle Diagonal Gold Highlight Stripe */}
           <motion.div
             aria-hidden="true"
             style={{ clipPath: 'polygon(17.2% 0%, 18.6% 0%, 4.6% 100%, 3.2% 100%)' }}
-            initial={{ opacity: 0, x: 32 }}
+            initial={{ opacity: 0, x: 28 }}
             whileInView={{ opacity: 0.85, x: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.6, ease: EASE_LUXURY }}
+            viewport={{ once: false, amount: 'some' }}
+            transition={{ duration: 0.45, ease: EASE_LUXURY }}
             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FFE07D] via-[#F5B82E] to-transparent"
           />
 
-          {/* Dark Navy Angled Floor Wedge */}
-          <motion.div
-            aria-hidden="true"
-            style={{ clipPath: 'polygon(0% 72%, 100% 80%, 100% 100%, 12% 100%)' }}
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.6, ease: EASE_LUXURY }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[#040E22]"
-          />
+          {/* Pre-decoded hidden cache so every switch animates immediately with 0ms image lag */}
+          <div className="sr-only" aria-hidden="true">
+            {CATEGORIES.map((cat) => (
+              <img key={`cache-${cat.id}`} src={cat.image} alt="" loading="eager" decoding="async" />
+            ))}
+          </div>
 
-          {/* Cutout Tow Truck — clean position-triggered entrance */}
+          {/* Active Cutout Tow Truck — sweet-spot visible weighted drop with clean single settle */}
           <motion.div
-            initial={{ opacity: 0, x: 48, scale: 0.96 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.68, ease: EASE_LUXURY }}
-            className="relative z-10 flex min-h-[270px] w-full items-center justify-center px-4 py-8 sm:min-h-[340px] lg:-ml-16 lg:min-h-[420px] lg:w-[106%] lg:max-w-[820px] lg:px-0 lg:py-0"
+            initial={{ opacity: 0, y: -145, scale: 0.91, rotate: -2.5 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+            viewport={{ once: false, amount: 'some' }}
+            transition={{
+              type: 'spring',
+              stiffness: 145,
+              damping: 15,
+              mass: 1,
+              opacity: { duration: 0.32, ease: 'easeOut' },
+            }}
+            className="relative z-10 flex min-h-[270px] w-full items-center justify-center overflow-x-clip px-4 py-8 will-change-transform sm:min-h-[340px] lg:-ml-10 lg:min-h-[460px] lg:w-[108%] lg:max-w-[960px] lg:px-0 lg:py-0 lg:pr-6 xl:pr-10"
           >
-            <AnimatePresence mode="wait">
-              <motion.img
+            <motion.div
+              style={{
+                x: truckX,
+                y: truckY,
+                rotateY: truckRotateY,
+                rotateX: truckRotateX,
+                transformPerspective: 1000,
+              }}
+              className="flex w-full items-center justify-center will-change-transform"
+            >
+              <img
                 key={`truck-${active.id}`}
-                initial={{ opacity: 0, x: 32, scale: 0.96 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -24, scale: 0.97 }}
-                transition={{ duration: 0.34, ease: EASE_LUXURY }}
                 src={active.image}
                 alt={`Grúa SERVIGRUAS lista para ${active.label}`}
                 width={active.width}
                 height={active.height}
                 loading="eager"
-                className="max-h-[360px] w-auto max-w-full select-none object-contain drop-shadow-[0_28px_36px_rgba(2,8,23,0.68)] lg:max-h-[410px]"
+                decoding="sync"
+                className="truck-drive-in max-h-[380px] w-auto max-w-full select-none object-contain drop-shadow-[0_28px_36px_rgba(2,8,23,0.68)] will-change-[opacity,transform] lg:max-h-[460px] xl:max-h-[490px]"
               />
-            </AnimatePresence>
+            </motion.div>
           </motion.div>
 
-          {/* Sleek floating bottom info bar tucked on the dark wedge */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`bar-${active.id}`}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.25, ease: EASE_LUXURY }}
-              className="absolute bottom-4 right-5 z-20 flex items-center gap-4 rounded-full border border-white/15 bg-[#040E22]/85 py-2 pl-4 pr-2 text-white shadow-xl backdrop-blur-md sm:bottom-6 sm:right-8"
+          {/* Sleek floating bottom info bar tucked on the dark wedge — instant in-place update */}
+          <div className="absolute bottom-4 right-5 z-20 flex items-center gap-4 rounded-full border border-white/15 bg-[#040E22]/85 py-2 pl-4 pr-2 text-white shadow-xl backdrop-blur-md sm:bottom-6 sm:right-8">
+            <div className="hidden leading-tight sm:block">
+              <p className="font-display text-[13px] font-bold text-white">{active.label}</p>
+              <p className="text-[11px] text-[#FFE07D]">{active.priceRef}</p>
+            </div>
+            <a
+              href={buildWhatsAppUrl(active.whatsappMsg)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FFE07D] px-4 py-1.5 text-[12px] font-extrabold text-[#06132B] transition-transform duration-150 hover:scale-105"
             >
-              <div className="hidden leading-tight sm:block">
-                <p className="font-display text-[13px] font-bold text-white">{active.label}</p>
-                <p className="text-[11px] text-[#FFE07D]">{active.priceRef}</p>
-              </div>
-              <a
-                href={buildWhatsAppUrl(active.whatsappMsg)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#FFE07D] px-4 py-1.5 text-[12px] font-extrabold text-[#06132B] transition-transform hover:scale-105"
-              >
-                Cotizar
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </motion.div>
-          </AnimatePresence>
+              Cotizar
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

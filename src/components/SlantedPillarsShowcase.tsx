@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { Clock, Route, ShieldCheck, Truck, Wrench, type LucideIcon } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/dispatch';
+import { DynamicBackdrop } from './DynamicBackdrop';
 import { EASE_LUXURY } from './MotionPrimitives';
 import type { ServiceId } from '../config/business';
 
@@ -138,7 +139,7 @@ function SlantedBladeCard({ pillar, index, hoveredIndex, onHover, onAction }: Bl
     <motion.div
       initial={{ opacity: 0, y: 40, rotateY: -14 }}
       whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-      viewport={{ once: true, amount: 'some' }}
+      viewport={{ once: false, amount: 'some' }}
       transition={{ duration: 0.62, delay: index * 0.08, ease: EASE_LUXURY }}
       style={{ perspective: 1100 }}
       className={`relative transition-[z-index] duration-200 ${isHovered ? 'z-30' : 'z-10'}`}
@@ -264,29 +265,24 @@ export function SlantedPillarsShowcase({ onSelectService }: SlantedPillarsShowca
   return (
     <section
       aria-label="Por qué elegir SERVIGRUAS"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FC] to-[#EAF0FA] py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FC] to-[#EAF0FA] pb-8 pt-12 sm:pb-10 sm:pt-14 lg:pb-10 lg:pt-16"
     >
-      {/* Subtle architectural diagonal accent lines */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(118deg,transparent_0%,transparent_44%,rgba(13,78,219,0.035)_44%,rgba(13,78,219,0.035)_56%,transparent_56%,transparent_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#0D4EDB]/8 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-8 h-72 w-72 rounded-full bg-[#F5B82E]/14 blur-3xl"
-      />
+      {/* Animated layered alabaster grid, auroras & light sweep */}
+      <DynamicBackdrop variant="light" />
 
       <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8">
         {/* Bold centered headline matching reference rhythm */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.55, ease: EASE_LUXURY }}
+          initial={{ opacity: 0, y: -32, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 'some' }}
+          transition={{
+            type: 'spring',
+            stiffness: 165,
+            damping: 17,
+            mass: 0.95,
+            opacity: { duration: 0.35, ease: 'easeOut' },
+          }}
           className="mx-auto max-w-3xl text-center"
         >
           <h2 className="font-display text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-[#06183A]">

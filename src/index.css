@@ -298,13 +298,140 @@ input[type='range'].gauge-slider::-moz-range-thumb {
   background-size: 100% 100%, 64px 64px, 64px 64px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@keyframes truck-drive-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(320px, 0, 0) scale(0.94);
   }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  20% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+    transform: translate3d(-14px, 0, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
+
+.truck-drive-in {
+  animation: truck-drive-in 0.78s cubic-bezier(0.22, 0.85, 0.35, 1) both;
+}
+
+/* Sweet-spot entrance: clearly visible calm drop + ONE weighted suspension settle */
+@keyframes sr-bounce-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -42px, 0) scale(0.95);
+  }
+  22% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 7px, 0) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sr-photo-bounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -60px, 0) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(0, 9px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Universal position-based scroll reveal — smooth, stable & GPU-light */
+.sr-item {
+  opacity: 0;
+}
+
+.sr-item.sr-visible {
+  opacity: 1;
+  animation: sr-bounce-drop 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
+}
+
+.sr-item.sr-photo.sr-visible {
+  opacity: 1;
+  animation: sr-photo-bounce 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
+}
+
+/* Global tactile mouse-hover interactions — ONLY on interactive controls (stable reading!) */
+@media (hover: hover) and (pointer: fine) {
+  main a:not([aria-hidden="true"]),
+  main button:not([aria-hidden="true"]),
+  footer a:not([aria-hidden="true"]) {
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s ease,
+      filter 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  main a:not([aria-hidden="true"]):hover,
+  main button:not([aria-hidden="true"]):hover,
+  footer a:not([aria-hidden="true"]):hover {
+    transform: translate3d(0, -2px, 0) scale(1.02);
+    filter: brightness(1.04);
+  }
+
+  main a:not([aria-hidden="true"]):active,
+  main button:not([aria-hidden="true"]):active,
+  footer a:not([aria-hidden="true"]):active {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+
+  main input,
+  main select,
+  main textarea {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  main input:hover,
+  main select:hover,
+  main textarea:hover {
+    border-color: #0D4EDB;
+  }
+
+  main img:not(.pointer-events-none):not(.truck-drive-in) {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.26s ease;
+  }
+
+  main img:not(.pointer-events-none):not(.truck-drive-in):hover {
+    transform: scale(1.025);
+  }
+}
+
+/* Global pointer (hand) cursor for all interactive action elements (Tailwind v4 reset fix) */
+button:not(:disabled),
+a[href],
+[role="button"],
+select,
+summary,
+label[for] {
+  cursor: pointer;
+}
+
+/* Demo motion always active (even when OS animation effects are off) */

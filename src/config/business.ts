@@ -67,6 +67,12 @@ export const BUSINESS = {
   whatsapp: '593991234567',
   // DEMO_PLACEHOLDER: confirmar correo comercial del cliente
   email: 'contacto@servigruas.com.ec',
+  // DEMO_PLACEHOLDER: confirmar enlaces reales de redes sociales del cliente
+  socials: {
+    facebook: 'https://www.facebook.com/',
+    instagram: 'https://www.instagram.com/',
+    tiktok: 'https://www.tiktok.com/',
+  },
   // DEMO_PLACEHOLDER: confirmar rango real promedio de llegada con operaciones
   etaDisclaimer: 'Tiempo estimado sujeto a tráfico y ubicación exacta (confirmación inmediata por WhatsApp).',
   heroImage: heroImg,

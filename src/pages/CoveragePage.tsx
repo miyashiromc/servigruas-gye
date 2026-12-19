@@ -1,4 +1,5 @@
-import { ArrowUpRight, Clock, MapPin, MessageCircle, Navigation, Phone, ShieldCheck } from 'lucide-react';
+import { WhatsAppIcon } from '../components/SocialIcons';
+import { ArrowUpRight, Clock, MapPin, Navigation, Phone, ShieldCheck } from 'lucide-react';
 import { PageHeaderBanner } from '../components/PageHeaderBanner';
 import { CoverageSection } from '../components/CoverageSection';
 import { BreakoutDispatchBand } from '../components/BreakoutDispatchBand';
@@ -106,7 +107,7 @@ export function CoveragePage({
                     className="mt-6 inline-flex items-center justify-between border-t border-slate-100 pt-4 text-[13.5px] font-bold text-[#07193B] transition-colors hover:text-[#0D4EDB]"
                   >
                     <span className="inline-flex items-center gap-1.5">
-                      <MessageCircle className="h-4 w-4 text-[#16AD50]" aria-hidden="true" />
+                      <WhatsAppIcon className="h-4 w-4 text-[#16AD50]" />
                       Cotizar esta ruta
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-[#D49310]" aria-hidden="true" />
