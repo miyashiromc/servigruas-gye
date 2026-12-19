@@ -63,7 +63,7 @@ export function BreakoutDispatchBand() {
       ref={sectionRef}
       data-no-reveal
       aria-label="Solicitar grúa inmediata"
-      className="relative bg-[#F4F7FC] pb-0 pt-10 sm:pt-16 lg:pt-32 xl:pt-36"
+      className="relative bg-[#F4F7FC] pb-0 pt-10 sm:pt-14 lg:pt-20 xl:pt-24"
     >
       {/* Horizontal Steel-Royal Navy Band — sits flush onto footer cobalt ribbon */}
       <div className="relative bg-gradient-to-r from-[#0A2042] via-[#13325C] to-[#0D274C] text-white">
@@ -212,7 +212,7 @@ export function BreakoutDispatchBand() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.65, ease: EASE_LUXURY }}
-            className="relative z-10 mt-8 w-full lg:pointer-events-none lg:absolute lg:-top-6 lg:right-0 lg:mt-0 lg:w-[51%] lg:max-w-[660px] xl:-top-10 xl:right-0 xl:w-[52%] xl:max-w-[740px]"
+            className="relative z-10 mt-8 w-full lg:pointer-events-none lg:absolute lg:bottom-2 lg:right-0 lg:mt-0 lg:w-[56%] lg:max-w-[760px] xl:bottom-1 xl:-right-2 xl:w-[59%] xl:max-w-[860px]"
           >
             {/* Soft elliptical ground contact shadow */}
             <div

@@ -1,5 +1,13 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionStyle,
+} from 'motion/react';
 import {
   ArrowRight,
   Calculator,
@@ -77,12 +85,62 @@ const SAMPLE_REVIEWS = [
 export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
   const [activeServiceId, setActiveServiceId] = useState<ServiceId>('plataforma');
   const [reviewIndex, setReviewIndex] = useState(0);
+  const [isShowcasePaused, setIsShowcasePaused] = useState(false);
+
+  const showcaseRef = useRef<HTMLElement>(null);
+  const bentoRef = useRef<HTMLElement>(null);
+
+  // Scroll-linked SVG stroke & counter-parallax for showcase
+  const { scrollYProgress: showcaseProgress } = useScroll({
+    target: showcaseRef,
+    offset: ['start end', 'end start'],
+  });
+  const cardEvenY = useTransform(showcaseProgress, [0, 1], [16, -16]);
+  const cardOddY = useTransform(showcaseProgress, [0, 1], [-14, 14]);
+  const svgPathLength = useTransform(showcaseProgress, [0.1, 0.7], [0, 1]);
+
+  // Counter-parallax for editorial coverage bento photo
+  const { scrollYProgress: bentoProgress } = useScroll({
+    target: bentoRef,
+    offset: ['start end', 'end start'],
+  });
+  const bentoImgY = useTransform(bentoProgress, [0, 1], [-22, 22]);
+
+  // 3D tilt for main showcase frame
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const smoothTiltX = useSpring(useTransform(tiltY, [-0.5, 0.5], [4, -4]), {
+    stiffness: 220,
+    damping: 26,
+  });
+  const smoothTiltY = useSpring(useTransform(tiltX, [-0.5, 0.5], [-5, 5]), {
+    stiffness: 220,
+    damping: 26,
+  });
+  const showcaseTiltStyle: MotionStyle = {
+    rotateX: smoothTiltX,
+    rotateY: smoothTiltY,
+    transformPerspective: 1200,
+    willChange: 'transform',
+  };
 
   const activeIndex = Math.max(
     0,
     SERVICES.findIndex((s) => s.id === activeServiceId)
   );
   const activeService = SERVICES[activeIndex];
+
+  // Auto-advance interactive showcase every 5.2s (pauses on hover!)
+  useEffect(() => {
+    if (isShowcasePaused) return;
+    const id = window.setInterval(() => {
+      setActiveServiceId((prev) => {
+        const idx = SERVICES.findIndex((s) => s.id === prev);
+        return SERVICES[(idx + 1) % SERVICES.length].id;
+      });
+    }, 5200);
+    return () => window.clearInterval(id);
+  }, [isShowcasePaused]);
 
   const cycleService = (delta: number) => {
     const nextIdx = (activeIndex + delta + SERVICES.length) % SERVICES.length;
@@ -122,9 +180,36 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
         </div>
       </div>
 
-      {/* 3. Editorial Layered Organic-Mask Showcase ("La solución exacta para tu emergencia.") */}
-      <section className="relative overflow-hidden bg-[#F4F7FC] py-16 text-[#07193B] sm:py-20 lg:py-24">
+      {/* 3. Editorial Showcase with 3D Tilt, Auto-Advance, Ripple & Scroll-Linked SVG */}
+      <section
+        ref={showcaseRef}
+        data-no-reveal
+        className="relative overflow-hidden bg-[#F4F7FC] py-16 text-[#07193B] sm:py-20 lg:py-24"
+      >
         <DynamicBackdrop variant="light" />
+
+        {/* Scroll-linked animated accent curve */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 120"
+          fill="none"
+          className="pointer-events-none absolute inset-x-0 top-6 z-0 h-20 w-full opacity-35"
+        >
+          <motion.path
+            d="M0 95 C 300 15, 650 115, 1200 28"
+            stroke="url(#showcaseScrollStroke)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            style={{ pathLength: svgPathLength }}
+          />
+          <defs>
+            <linearGradient id="showcaseScrollStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#0D4EDB" stopOpacity="0" />
+              <stop offset="50%" stopColor="#F5B82E" stopOpacity="1" />
+              <stop offset="100%" stopColor="#0D4EDB" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
 
         {/* Hidden SVG clip-path definitions for sculpted chassis-inspired organic masks */}
         <svg aria-hidden="true" width="0" height="0" className="absolute">
@@ -203,13 +288,58 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
 
           {/* Luxury Fixed-Height Editorial Photo Showcase (zero clipping, pixel-aligned) */}
           <div className="mt-7 grid gap-4 lg:grid-cols-12 lg:gap-5">
-            {/* LEFT (8 cols): Active Hero Photograph */}
-            <div className="group relative h-[360px] overflow-hidden rounded-[2rem] bg-[#06183A] shadow-[0_30px_70px_-24px_rgba(4,14,34,0.52)] ring-1 ring-[#0D4EDB]/15 sm:h-[440px] lg:col-span-8 lg:h-[500px]">
-              {/* Subtle animated gold top accent line */}
+            {/* LEFT (8 cols): Interactive 3D Tilt Hero Photograph + Ripple + Auto-Advance Bar */}
+            <motion.div
+              style={showcaseTiltStyle}
+              onMouseEnter={() => setIsShowcasePaused(true)}
+              onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                tiltX.set((e.clientX - rect.left) / rect.width - 0.5);
+                tiltY.set((e.clientY - rect.top) / rect.height - 0.5);
+              }}
+              onMouseLeave={() => {
+                setIsShowcasePaused(false);
+                tiltX.set(0);
+                tiltY.set(0);
+              }}
+              className="group relative h-[360px] overflow-hidden rounded-[2rem] bg-[#06183A] shadow-[0_30px_70px_-24px_rgba(4,14,34,0.52)] ring-1 ring-[#0D4EDB]/15 sm:h-[440px] lg:col-span-8 lg:h-[500px]"
+            >
+              {/* Expanding ripple ring on service change */}
+              <motion.span
+                key={`ripple-${activeService.id}`}
+                aria-hidden="true"
+                initial={{ scale: 0.25, opacity: 0.65 }}
+                animate={{ scale: 2.4, opacity: 0 }}
+                transition={{ duration: 0.85, ease: 'easeOut' }}
+                className="pointer-events-none absolute left-1/2 top-1/2 z-20 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFE07D]/60"
+              />
+
+              {/* Subtle orbital ring accent */}
+              <motion.div
+                aria-hidden="true"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+                className="pointer-events-none absolute right-5 top-5 z-20 hidden h-11 w-11 rounded-full border border-dashed border-[#FFE07D]/45 sm:block"
+              >
+                <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#FFE07D] shadow-[0_0_8px_#FFE07D]" />
+              </motion.div>
+
+              {/* Animated Auto-Advance Progress Bar (pauses smoothly on hover) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[3px] bg-gradient-to-r from-[#0D4EDB] via-[#FFE07D] to-[#0D4EDB] opacity-80"
-              />
+                className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[3px] bg-white/15"
+              >
+                {!isShowcasePaused && (
+                  <motion.div
+                    key={`bar-${activeService.id}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 5.2, ease: 'linear' }}
+                    style={{ transformOrigin: '0% 50%' }}
+                    className="h-full w-full bg-gradient-to-r from-[#0D4EDB] via-[#FFE07D] to-[#F5B82E]"
+                  />
+                )}
+              </div>
 
               <AnimatePresence mode="wait">
                 <motion.div
@@ -291,9 +421,9 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                   </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            {/* RIGHT (4 cols): 3 Pixel-Aligned Interactive Switcher Cards */}
+            {/* RIGHT (4 cols): 3 Pixel-Aligned Switcher Cards with Scroll Counter-Parallax */}
             <div className="grid grid-cols-3 gap-3 lg:col-span-4 lg:h-[500px] lg:grid-cols-1 lg:grid-rows-3 lg:gap-3.5">
               {SERVICES.filter((svc) => svc.id !== activeServiceId).map((svc, listIdx) => {
                 const idx = SERVICES.findIndex((item) => item.id === svc.id);
@@ -301,6 +431,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                   <motion.button
                     key={svc.id}
                     type="button"
+                    style={{ y: listIdx % 2 === 0 ? cardEvenY : cardOddY }}
                     initial={{ opacity: 0, x: 18 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.35, delay: listIdx * 0.06, ease: EASE_LUXURY }}
@@ -380,7 +511,11 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
       </section>
 
       {/* 6. Editorial Bento Showcase (Coverage Photo Panel + Rate Console + Testimonials) */}
-      <section className="relative overflow-hidden bg-[#F4F7FC] pb-10 pt-20 text-[#07193B] sm:pb-12 sm:pt-24">
+      <section
+        ref={bentoRef}
+        data-no-reveal
+        className="relative overflow-hidden bg-[#F4F7FC] pb-10 pt-20 text-[#07193B] sm:pb-12 sm:pt-24"
+      >
         <DynamicBackdrop variant="light" />
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <MaskReveal from="bottom" className="mb-12 max-w-2xl">
@@ -399,13 +534,14 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                 glowColor="rgba(245, 184, 46, 0.2)"
                 className="group relative flex min-h-[420px] h-full flex-col justify-between rounded-[2rem] bg-[#06183A] p-8 text-white shadow-[0_28px_70px_-28px_rgba(4,14,34,0.55)] sm:p-10"
               >
-                <img
+                <motion.img
+                  style={{ y: bentoImgY, willChange: 'transform' }}
                   src={BUSINESS.fleetPhoto}
                   alt="Unidad de rescate al atardecer con baliza ámbar activa"
                   width={1000}
                   height={1000}
                   loading="lazy"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50 transition-transform duration-700 group-hover:scale-105"
+                  className="pointer-events-none absolute -inset-y-8 inset-x-0 h-[calc(100%+4rem)] w-full object-cover object-center opacity-50 transition-transform duration-700 group-hover:scale-105"
                 />
                 <div
                   aria-hidden="true"
@@ -487,7 +623,19 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                     <div className="flex items-center justify-between">
                       <div className="flex gap-1 text-[#F5B82E]" aria-label="Calificación 5 de 5">
                         {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
+                          <motion.span
+                            key={`${reviewIndex}-star-${i}`}
+                            initial={{ scale: 0.4, opacity: 0, rotate: -18 }}
+                            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                            transition={{
+                              type: 'spring',
+                              stiffness: 460,
+                              damping: 18,
+                              delay: i * 0.055,
+                            }}
+                          >
+                            <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                          </motion.span>
                         ))}
                       </div>
                       <div className="flex gap-1.5">
@@ -513,10 +661,10 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={reviewIndex}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.25 }}
+                        initial={{ opacity: 0, y: 10, filter: 'blur(8px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        exit={{ opacity: 0, y: -8, filter: 'blur(6px)' }}
+                        transition={{ duration: 0.34, ease: EASE_LUXURY }}
                         className="mt-5"
                       >
                         <p className="text-[14.5px] leading-[1.68] text-slate-700">

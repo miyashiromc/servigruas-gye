@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -25,7 +26,14 @@ import {
   validateQuickContact,
   type GpsCoords,
 } from '../utils/dispatch';
-import { ScrollReveal } from './MotionPrimitives';
+import { EASE_LUXURY, ScrollReveal } from './MotionPrimitives';
+
+const VEHICLE_STAGE: Record<VehicleId, { truck: string; thumb: string; w: number; h: number }> = {
+  moto: { truck: '/categories/motos.webp', thumb: '/categories/thumb-motos.webp', w: 1178, h: 556 },
+  auto: { truck: '/grua-breakout.webp?v=3', thumb: '/categories/thumb-autos.webp', w: 1133, h: 514 },
+  suv: { truck: '/categories/suv.webp', thumb: '/categories/thumb-suv.webp', w: 1138, h: 501 },
+  pesado: { truck: '/categories/camionetas.webp', thumb: '/categories/thumb-camionetas.webp', w: 1145, h: 518 },
+};
 
 interface QuickDispatchWidgetProps {
   selectedServiceId: ServiceId;
@@ -67,6 +75,7 @@ export function QuickDispatchWidget({
   const nightSurcharge = isNight ? 10 : 0;
   const totalEstimatedUsd = baseQuote.referenceUsd + extraKmCost + nightSurcharge;
   const sliderPct = Math.round(((distanceKm - 1) / 59) * 100);
+  const stageAsset = VEHICLE_STAGE[selectedVehicleId] ?? VEHICLE_STAGE.auto;
 
   const dispatchNote = `${distanceKm} km aprox. · Horario ${isNight ? 'nocturno' : 'diurno'}${
     note.trim() ? ` · ${note.trim()}` : ''
@@ -129,23 +138,58 @@ export function QuickDispatchWidget({
   return (
     <section
       id="cotizador"
-      className="bg-alabaster-mesh relative scroll-mt-[74px] overflow-hidden py-20 text-[#07193B] sm:py-28 lg:py-32"
+      className="bg-alabaster-mesh relative scroll-mt-[74px] overflow-hidden py-12 text-[#07193B] sm:py-16 lg:py-16"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <ScrollReveal className="max-w-2xl">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0D4EDB]">
-            Tarifas Transparentes · Cotizador Express
-          </p>
-          <h2 className="mt-2.5 font-display text-[clamp(2rem,4.3vw,3.3rem)] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#06183A]">
-            Calcula tu estimado en segundos.
-          </h2>
-          <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">
-            Elige servicio, vehículo y distancia aproximada para abrir WhatsApp con tu orden lista
-            al instante.
-          </p>
-        </ScrollReveal>
+        {/* Top Split Header filling 100% width with 3D Masked Live Vehicle Cutout Stage */}
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <ScrollReveal className="lg:col-span-5">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0D4EDB]">
+              Tarifas Transparentes · Cotizador Express
+            </p>
+            <h2 className="mt-2 font-display text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#06183A]">
+              Calcula tu estimado en segundos.
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+              Elige servicio, vehículo y distancia aproximada para abrir WhatsApp con tu orden lista al instante.
+            </p>
+          </ScrollReveal>
 
-        <div className="mt-10 grid gap-10 border-t border-slate-200/90 pt-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          {/* Right Live 3D Masked Showcase synced to selected vehicle! */}
+          <div
+            style={{ perspective: 1200 }}
+            className="relative flex min-h-[220px] items-center justify-center sm:min-h-[270px] lg:col-span-7"
+          >
+            {/* Diagonal Cobalt/Gold Masked Backplate */}
+            <div
+              aria-hidden="true"
+              style={{ clipPath: 'polygon(14% 0%, 100% 0%, 88% 100%, 2% 100%)' }}
+              className="pointer-events-none absolute inset-x-4 inset-y-4 bg-gradient-to-br from-[#06183A] via-[#0D4EDB] to-[#082468] shadow-[0_26px_60px_-20px_rgba(6,24,58,0.55)]"
+            />
+            <div
+              aria-hidden="true"
+              style={{ clipPath: 'polygon(13.2% 0%, 14.6% 0%, 2.6% 100%, 1.2% 100%)' }}
+              className="pointer-events-none absolute inset-x-4 inset-y-4 bg-gradient-to-b from-[#FFE07D] via-[#F5B82E] to-transparent"
+            />
+
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={selectedVehicleId}
+                initial={{ opacity: 0, x: 28, rotateY: -12, scale: 0.94 }}
+                animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -24, rotateY: 10, scale: 0.95 }}
+                transition={{ duration: 0.36, ease: EASE_LUXURY }}
+                src={stageAsset.truck}
+                alt={`Grúa SERVIGRUAS para ${baseQuote.vehicleLabel}`}
+                width={stageAsset.w}
+                height={stageAsset.h}
+                className="relative z-10 max-h-[250px] w-auto max-w-full select-none object-contain drop-shadow-[0_26px_34px_rgba(2,8,23,0.65)] sm:max-h-[290px]"
+              />
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-10 border-t border-slate-200/90 pt-8 lg:grid-cols-12 lg:items-start lg:gap-14">
           {/* LEFT: Open Architectural Configurator (ZERO box-in-box, clean hairline rows) */}
           <ScrollReveal direction="right" className="space-y-9 lg:col-span-7">
             {/* 01 · Servicio — sleek underline row */}
@@ -191,6 +235,7 @@ export function QuickDispatchWidget({
               <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
                 {VEHICLE_TYPES.map((vehicle) => {
                   const active = vehicle.id === selectedVehicleId;
+                  const thumb = VEHICLE_STAGE[vehicle.id]?.thumb;
                   return (
                     <button
                       key={vehicle.id}
@@ -202,6 +247,19 @@ export function QuickDispatchWidget({
                           : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-[#07193B]'
                       }`}
                     >
+                      {thumb && (
+                        <img
+                          src={thumb}
+                          alt=""
+                          width={120}
+                          height={80}
+                          className={`mb-2 h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-110 ${
+                            active
+                              ? 'drop-shadow-[0_8px_12px_rgba(13,78,219,0.28)]'
+                              : 'opacity-75 grayscale-[30%] group-hover:opacity-100 group-hover:grayscale-0'
+                          }`}
+                        />
+                      )}
                       <span className="block font-display text-[14.5px] font-extrabold leading-tight">
                         {vehicle.label}
                       </span>

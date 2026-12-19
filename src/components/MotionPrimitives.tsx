@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import {
-  animate,
   motion,
   useInView,
   useScroll,
@@ -44,7 +43,7 @@ export function ScrollReveal({
     <motion.div
       initial={{ opacity: 0, ...offset }}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration, delay, ease: EASE_LUXURY }}
       className={className}
       style={{ willChange: 'transform, opacity' }}
@@ -66,34 +65,33 @@ interface MaskRevealProps {
   immediate?: boolean;
 }
 
-const MASK_INITIAL: Record<NonNullable<MaskRevealProps['from']>, { clipPath: string; y?: number; x?: number }> = {
-  bottom: { clipPath: 'inset(0% 0% 100% 0%)', y: 18 },
-  top: { clipPath: 'inset(100% 0% 0% 0%)', y: -18 },
-  left: { clipPath: 'inset(0% 100% 0% 0%)', x: -18 },
-  right: { clipPath: 'inset(0% 0% 0% 100%)', x: 18 },
+const MASK_INITIAL: Record<NonNullable<MaskRevealProps['from']>, { y?: number; x?: number }> = {
+  bottom: { y: 24 },
+  top: { y: -24 },
+  left: { x: -24 },
+  right: { x: 24 },
 };
 
 export function MaskReveal({
   children,
   from = 'bottom',
   delay = 0,
-  duration = 0.62,
+  duration = 0.58,
   className = '',
   immediate = false,
 }: MaskRevealProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  // Observe the UNCLIPPED outer box so IntersectionObserver always triggers reliably!
-  const inView = useInView(wrapperRef, { once: true, amount: 0.08 });
+  const inView = useInView(wrapperRef, { once: true, amount: 'some' });
   const start = MASK_INITIAL[from];
-  const target = { clipPath: 'inset(0% 0% 0% 0%)', x: 0, y: 0 };
+  const target = { x: 0, y: 0, opacity: 1 };
 
   if (immediate) {
     return (
       <div ref={wrapperRef} className={className}>
         <motion.div
-          initial={{ y: start.y ?? 0, x: start.x ?? 0, opacity: 0.01 }}
-          animate={{ x: 0, y: 0, opacity: 1 }}
-          transition={{ duration: Math.min(duration, 0.52), delay: Math.min(delay, 0.16), ease: EASE_LUXURY }}
+          initial={{ y: start.y ?? 0, x: start.x ?? 0, opacity: 0 }}
+          animate={target}
+          transition={{ duration: Math.min(duration, 0.5), delay: Math.min(delay, 0.16), ease: EASE_LUXURY }}
           className="h-full w-full"
           style={{ willChange: 'transform, opacity' }}
         >
@@ -106,11 +104,11 @@ export function MaskReveal({
   return (
     <div ref={wrapperRef} className={className}>
       <motion.div
-        initial={{ ...start, opacity: 0.9 }}
-        animate={inView ? { ...target, opacity: 1 } : { ...start, opacity: 0.9 }}
+        initial={{ ...start, opacity: 0 }}
+        animate={inView ? target : { ...start, opacity: 0 }}
         transition={{ duration, delay, ease: EASE_LUXURY }}
         className="h-full w-full"
-        style={{ willChange: 'clip-path, transform' }}
+        style={{ willChange: 'transform, opacity' }}
       >
         {children}
       </motion.div>
@@ -137,17 +135,27 @@ export function KineticCounter({
   className = '',
 }: KineticCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
-    const controls = animate(0, value, {
-      duration,
-      ease: EASE_LUXURY,
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
-    });
-    return () => controls.stop();
+    let rafId = 0;
+    const startTime = performance.now();
+    const totalMs = Math.max(300, duration * 1000);
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - startTime) / totalMs);
+      // Cubic ease-out
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(Math.round(eased * value));
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
   }, [inView, value, duration]);
 
   return (
