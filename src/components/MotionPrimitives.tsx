@@ -28,7 +28,50 @@ const OFFSETS: Record<RevealDirection, { x?: number; y?: number; scale?: number;
 };
 
 /**
- * Reusable 60fps GPU-only scroll reveal with crisp, visible suspension settle.
+ * Hysteresis-protected IntersectionObserver hook (140px dead-zone).
+ * Prevents any infinite flicker/titileo loop when animated elements translate in/out
+ * of the viewport edge, while still cleanly replaying when scrolling away and back.
+ */
+export function useStableInView<T extends HTMLElement>(
+  ref: React.RefObject<T | null>
+): boolean {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    const enterObs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.01, rootMargin: '0px 0px -6% 0px' }
+    );
+
+    const exitObs = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) setVisible(false);
+      },
+      { threshold: 0, rootMargin: '140px 0px 140px 0px' }
+    );
+
+    enterObs.observe(el);
+    exitObs.observe(el);
+
+    return () => {
+      enterObs.disconnect();
+      exitObs.disconnect();
+    };
+  }, [ref]);
+
+  return visible;
+}
+
+/**
+ * Reusable 60fps GPU-only scroll reveal with zero-flicker static outer anchor.
  */
 export function ScrollReveal({
   children,
@@ -37,24 +80,31 @@ export function ScrollReveal({
   className = '',
 }: ScrollRevealProps) {
   const offset = OFFSETS[direction];
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const visible = useStableInView(anchorRef);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
-      viewport={{ once: false, amount: 'some' }}
-      transition={{
-        type: 'spring',
-        stiffness: 165,
-        damping: 17,
-        mass: 0.95,
-        delay,
-        opacity: { duration: 0.35, delay, ease: 'easeOut' },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div ref={anchorRef} className={className}>
+      <motion.div
+        initial={{ opacity: 0, ...offset }}
+        animate={
+          visible
+            ? { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }
+            : { opacity: 0, ...offset }
+        }
+        transition={{
+          type: 'spring',
+          stiffness: 165,
+          damping: 17,
+          mass: 0.95,
+          delay: visible ? delay : 0,
+          opacity: { duration: visible ? 0.35 : 0.15, delay: visible ? delay : 0, ease: 'easeOut' },
+        }}
+        className="h-full w-full"
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 

@@ -68,26 +68,41 @@ export function useScrollReveal(dependencyKey?: string) {
       'footer h3',
     ].join(', ');
 
-    const observer = new IntersectionObserver(
+    // Dual-observer hysteresis: enter smoothly inside viewport, reset ONLY when >=140px outside
+    // (mathematically prevents self-canceling flicker / titileo loops on animated elements).
+    const enterObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('sr-visible');
-          } else {
+          }
+        });
+      },
+      {
+        threshold: 0.01,
+        rootMargin: '0px 0px -6% 0px',
+      }
+    );
+
+    const exitObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
             entry.target.classList.remove('sr-visible');
           }
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -9% 0px',
+        threshold: 0,
+        rootMargin: '140px 0px 140px 0px',
       }
     );
 
     const scanAndObserve = () => {
       const nodes = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((el) => {
         if (registered.has(el)) return false;
-        if (el.closest('header, nav, .sr-only, [data-sr-skip]')) return false;
+        // Skip custom-choreographed sections ([data-no-reveal]) to prevent double-animation bugs
+        if (el.closest('header, nav, .sr-only, [data-sr-skip], [data-no-reveal]')) return false;
         if (el.classList.contains('truck-drive-in')) return false;
         if (el.tagName === 'IMG' && el.closest('#categorias')) return false;
         // Skip decorative/background pointer-events-none images so sections stay rock solid
@@ -103,7 +118,8 @@ export function useScrollReveal(dependencyKey?: string) {
           el.classList.add('sr-photo');
         }
         el.style.setProperty('--sr-delay', `${(idx % 3) * 65}ms`);
-        observer.observe(el);
+        enterObserver.observe(el);
+        exitObserver.observe(el);
       });
     };
 
@@ -118,7 +134,8 @@ export function useScrollReveal(dependencyKey?: string) {
 
     return () => {
       window.clearTimeout(delayedScan);
-      observer.disconnect();
+      enterObserver.disconnect();
+      exitObserver.disconnect();
       registered.forEach((el) => {
         el.classList.remove('sr-item', 'sr-photo', 'sr-visible');
         el.style.removeProperty('--sr-delay');

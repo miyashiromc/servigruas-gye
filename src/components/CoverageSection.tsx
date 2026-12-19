@@ -27,24 +27,27 @@ export function CoverageSection({ selectedZoneId, onSelectZone }: CoverageSectio
       <DynamicBackdrop variant="royal" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <ScrollReveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE07D]">
-              Cobertura Inmediata · Guayas y Rutas Nacionales
-            </p>
-            <h2 className="mt-2.5 font-display text-[clamp(2rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">
-              Despacho cercano en todo el gran Guayaquil.
-            </h2>
-          </div>
-          <div className="lg:col-span-5 lg:text-right">
-            <p className="inline-block max-w-md text-[15px] leading-relaxed text-[#B9CCEA]">
-              Selecciona tu sector para confirmar áreas cubiertas y coordinar la unidad más
-              cercana.
-            </p>
+        <ScrollReveal>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE07D]">
+                Cobertura Inmediata · Guayas y Rutas Nacionales
+              </p>
+              <h2 className="mt-2.5 font-display text-[clamp(2rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">
+                Despacho cercano en todo el gran Guayaquil.
+              </h2>
+            </div>
+            <div className="lg:col-span-5 lg:text-right">
+              <p className="inline-block max-w-md text-[15px] leading-relaxed text-[#B9CCEA]">
+                Selecciona tu sector para confirmar áreas cubiertas y coordinar la unidad más
+                cercana.
+              </p>
+            </div>
           </div>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.08} className="mt-10 flex flex-wrap gap-2.5 border-b border-blue-200/15 pb-9">
+        <ScrollReveal delay={0.08}>
+          <div className="mt-10 flex flex-wrap gap-2.5 border-b border-blue-200/15 pb-9">
           {COVERAGE_ZONES.map((zone) => {
             const active = zone.id === selectedZoneId;
             return (
@@ -71,6 +74,7 @@ export function CoverageSection({ selectedZoneId, onSelectZone }: CoverageSectio
               </button>
             );
           })}
+          </div>
         </ScrollReveal>
 
         <motion.div

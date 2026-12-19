@@ -77,7 +77,7 @@ export const BUSINESS = {
   etaDisclaimer: 'Tiempo estimado sujeto a tráfico y ubicación exacta (confirmación inmediata por WhatsApp).',
   heroImage: heroImg,
   stepsImage: stepsImg,
-  fleetPhoto: '/assets/aistudio/WhatsApp_Image_2026-12-19_at_12.12.51_AM_2508182f.jpeg',
+  fleetPhoto: '/fleet-photo.webp',
   developerCreditUrl: 'https://www.kindevsas.com/',
 } as const;
 

@@ -320,6 +320,117 @@ input[type='range'].gauge-slider::-moz-range-thumb {
   animation: truck-drive-in 0.78s cubic-bezier(0.22, 0.85, 0.35, 1) both;
 }
 
+/* Hollywood classic rear-projection Hero driving loops (truck faces LEFT → scenery scrolls RIGHT) */
+@keyframes hero-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes hero-truck-cruise {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -2.5px, 0) rotate(-0.22deg);
+  }
+  50% {
+    transform: translate3d(0, 0.5px, 0) rotate(0.1deg);
+  }
+  75% {
+    transform: translate3d(0, -1.5px, 0) rotate(-0.14deg);
+  }
+}
+
+@keyframes hero-beacon-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+.hero-loop-mountains {
+  animation: hero-scroll-right 20s linear infinite;
+  will-change: transform;
+}
+
+.hero-loop-midhills {
+  animation: hero-scroll-right 13.5s linear infinite;
+  will-change: transform;
+}
+
+.hero-loop-trees {
+  animation: hero-scroll-right 6.2s linear infinite;
+  will-change: transform;
+}
+
+.hero-loop-guardrail {
+  animation: hero-scroll-right 2.1s linear infinite;
+  will-change: transform;
+}
+
+.hero-loop-lanes {
+  animation: hero-scroll-right 0.85s linear infinite;
+  will-change: transform;
+}
+
+.hero-loop-speed {
+  animation: hero-scroll-right 1.15s linear infinite;
+  will-change: transform;
+}
+
+/* Truck faces LEFT → wheels roll counter-clockwise (0 → -360deg) */
+@keyframes hero-wheel-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.hero-wheel-spin {
+  animation: hero-wheel-spin 0.36s linear infinite;
+  will-change: transform;
+}
+
+.hero-truck-cruise {
+  animation: hero-truck-cruise 0.95s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-beacon-pulse {
+  animation: hero-beacon-pulse 0.85s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Zero GPU/CPU draw when Hero is scrolled out of view */
+.hero-paused .hero-loop-mountains,
+.hero-paused .hero-loop-midhills,
+.hero-paused .hero-loop-trees,
+.hero-paused .hero-loop-guardrail,
+.hero-paused .hero-loop-lanes,
+.hero-paused .hero-loop-speed,
+.hero-paused .hero-wheel-spin,
+.hero-paused .hero-truck-cruise,
+.hero-paused .hero-beacon-pulse {
+  animation-play-state: paused !important;
+}
+
+/* Extra battery savings on small mobile screens */
+@media (max-width: 639px) {
+  .hero-truck-cruise {
+    animation: none;
+  }
+}
+
 /* Sweet-spot entrance: clearly visible calm drop + ONE weighted suspension settle */
 @keyframes sr-bounce-drop {
   0% {

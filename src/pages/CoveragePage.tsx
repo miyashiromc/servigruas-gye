@@ -117,23 +117,25 @@ export function CoveragePage({
             })}
           </div>
 
-          <ScrollReveal className="mt-12 flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#07193B] p-7 text-white sm:flex-row sm:items-center sm:p-8">
-            <div className="flex items-start gap-3">
-              <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#FFD966]" aria-hidden="true" />
-              <div>
-                <h3 className="font-display text-lg font-bold">¿Tu ruta no aparece en la lista?</h3>
-                <p className="text-sm text-[#C8D6F0]">
-                  Cubrimos cualquier provincia del Ecuador previa coordinación.
-                </p>
+          <ScrollReveal className="mt-12">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#07193B] p-7 text-white sm:flex-row sm:items-center sm:p-8">
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#FFD966]" aria-hidden="true" />
+                <div>
+                  <h3 className="font-display text-lg font-bold">¿Tu ruta no aparece en la lista?</h3>
+                  <p className="text-sm text-[#C8D6F0]">
+                    Cubrimos cualquier provincia del Ecuador previa coordinación.
+                  </p>
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('tarifas')}
+                className="btn-signal-gold shrink-0 rounded-full px-6 py-3 text-[13.5px] font-extrabold whitespace-nowrap"
+              >
+                Calcular ruta en cotizador
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('tarifas')}
-              className="btn-signal-gold shrink-0 rounded-full px-6 py-3 text-[13.5px] font-extrabold whitespace-nowrap"
-            >
-              Calcular ruta en cotizador
-            </button>
           </ScrollReveal>
         </div>
       </section>

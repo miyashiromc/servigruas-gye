@@ -3,7 +3,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } fr
 import { Clock, Route, ShieldCheck, Truck, Wrench, type LucideIcon } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import { DynamicBackdrop } from './DynamicBackdrop';
-import { EASE_LUXURY } from './MotionPrimitives';
+import { EASE_LUXURY, useStableInView } from './MotionPrimitives';
 import type { ServiceId } from '../config/business';
 
 import imgPlataforma from '../assets/images/hero_tow_truck_1797657808264.webp';
@@ -90,12 +90,13 @@ const PILLARS: PillarItem[] = [
 interface BladeCardProps {
   pillar: PillarItem;
   index: number;
+  visible: boolean;
   hoveredIndex: number | null;
   onHover: (idx: number | null) => void;
   onAction: (pillar: PillarItem) => void;
 }
 
-function SlantedBladeCard({ pillar, index, hoveredIndex, onHover, onAction }: BladeCardProps) {
+function SlantedBladeCard({ pillar, index, visible, hoveredIndex, onHover, onAction }: BladeCardProps) {
   const cardRef = useRef<HTMLButtonElement>(null);
   const Icon = pillar.icon;
 
@@ -137,10 +138,13 @@ function SlantedBladeCard({ pillar, index, hoveredIndex, onHover, onAction }: Bl
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40, rotateY: -14 }}
-      whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-      viewport={{ once: false, amount: 'some' }}
-      transition={{ duration: 0.62, delay: index * 0.08, ease: EASE_LUXURY }}
+      initial={{ opacity: 0, y: 36, rotateY: -12 }}
+      animate={
+        visible
+          ? { opacity: 1, y: 0, rotateY: 0 }
+          : { opacity: 0, y: 36, rotateY: -12 }
+      }
+      transition={{ duration: 0.58, delay: visible ? index * 0.08 : 0, ease: EASE_LUXURY }}
       style={{ perspective: 1100 }}
       className={`relative transition-[z-index] duration-200 ${isHovered ? 'z-30' : 'z-10'}`}
     >
@@ -252,6 +256,8 @@ interface SlantedPillarsShowcaseProps {
 }
 
 export function SlantedPillarsShowcase({ onSelectService }: SlantedPillarsShowcaseProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useStableInView(sectionRef);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const handleAction = (pillar: PillarItem) => {
@@ -264,6 +270,8 @@ export function SlantedPillarsShowcase({ onSelectService }: SlantedPillarsShowca
 
   return (
     <section
+      ref={sectionRef}
+      data-no-reveal
       aria-label="Por qué elegir SERVIGRUAS"
       className="relative overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FC] to-[#EAF0FA] pb-8 pt-12 sm:pb-10 sm:pt-14 lg:pb-10 lg:pt-16"
     >
@@ -273,9 +281,8 @@ export function SlantedPillarsShowcase({ onSelectService }: SlantedPillarsShowca
       <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8">
         {/* Bold centered headline matching reference rhythm */}
         <motion.div
-          initial={{ opacity: 0, y: -32, scale: 0.96 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: false, amount: 'some' }}
+          initial={{ opacity: 0, y: -28, scale: 0.96 }}
+          animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -28, scale: 0.96 }}
           transition={{
             type: 'spring',
             stiffness: 165,
@@ -300,6 +307,7 @@ export function SlantedPillarsShowcase({ onSelectService }: SlantedPillarsShowca
               key={pillar.id}
               pillar={pillar}
               index={index}
+              visible={inView}
               hoveredIndex={hoveredIndex}
               onHover={setHoveredIndex}
               onAction={handleAction}

@@ -1,8 +1,9 @@
+import { useRef } from 'react';
 import { motion } from 'motion/react';
 import { Phone } from 'lucide-react';
 import { BUSINESS } from '../config/business';
 import { DynamicBackdrop } from './DynamicBackdrop';
-import { KineticCounter, ScrollReveal } from './MotionPrimitives';
+import { KineticCounter, ScrollReveal, useStableInView } from './MotionPrimitives';
 
 const COMPACT_STEPS = [
   { title: 'Contacto inmediato', desc: 'Llámanos o escríbenos por WhatsApp.' },
@@ -17,8 +18,12 @@ const INLINE_METRICS = [
 ] as const;
 
 export function HowItWorksSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useStableInView(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
       id="como-funciona"
       data-no-reveal
       className="relative scroll-mt-[74px] overflow-hidden bg-gradient-to-br from-[#040E22] via-[#071B42] to-[#0A2660] text-white"
@@ -37,8 +42,7 @@ export function HowItWorksSection() {
         {/* LEFT (7 cols): Edge-to-edge photo with crisp diagonal slice */}
         <motion.div
           initial={{ opacity: 0.7 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: false, amount: 'some' }}
+          animate={{ opacity: inView ? 1 : 0.7 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="relative min-h-[260px] overflow-hidden sm:min-h-[320px] lg:col-span-7 lg:min-h-full lg:[clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]"
         >
@@ -57,9 +61,12 @@ export function HowItWorksSection() {
         </motion.div>
 
         {/* RIGHT (5 cols): Compact 3 PASOS + CTA + Integrated Metrics fitting cleanly in half viewport */}
-        <div className="relative flex flex-col justify-center px-5 py-8 sm:px-8 lg:col-span-5 lg:py-6 lg:pl-4 lg:pr-10 xl:pr-[max(3rem,calc((100vw-1380px)/2))]">
-          <ScrollReveal>
-            <div className="flex items-baseline gap-3">
+        <div
+          data-sr-skip
+          className="relative flex flex-col justify-center px-5 py-8 sm:px-8 lg:col-span-5 lg:py-7 lg:pl-4 lg:pr-10 xl:pr-[max(3rem,calc((100vw-1380px)/2))]"
+        >
+          <ScrollReveal direction="up">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h2 className="font-display text-[clamp(1.9rem,3vw,2.6rem)] font-extrabold leading-none tracking-[-0.025em]">
                 3 PASOS
               </h2>
@@ -69,28 +76,28 @@ export function HowItWorksSection() {
             </div>
           </ScrollReveal>
 
-          <div className="relative mt-4 space-y-3.5 pl-0.5 lg:mt-4 lg:space-y-3">
+          <div className="relative mt-5 space-y-3.5 lg:mt-4 lg:space-y-3.5">
+            {/* Static base rail dead-center under the 36px numbered circles (left 17px + 1px half width = 18px) */}
             <div
               aria-hidden="true"
-              className="absolute bottom-4 left-[18px] top-4 w-[2px] bg-white/12"
+              className="pointer-events-none absolute bottom-[20px] left-[17px] top-[20px] w-[2px] rounded-full bg-white/15"
             />
             <motion.div
               aria-hidden="true"
               initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: false, amount: 'some' }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              animate={{ scaleY: inView ? 1 : 0 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformOrigin: 'top center' }}
-              className="absolute bottom-4 left-[18px] top-4 w-[2px] bg-gradient-to-b from-[#FFE07D] via-[#F5B82E] to-[#0D4EDB]"
+              className="pointer-events-none absolute bottom-[20px] left-[17px] top-[20px] w-[2px] rounded-full bg-gradient-to-b from-[#FFE07D] via-[#F5B82E] to-[#0D4EDB]"
             />
 
             {COMPACT_STEPS.map((step, index) => (
-              <ScrollReveal key={step.title} direction="left" delay={index * 0.06}>
+              <ScrollReveal key={step.title} direction="left" delay={index * 0.08}>
                 <div className="relative flex items-center gap-3.5">
-                  <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FFE07D] via-[#F5B82E] to-[#D8940D] font-display text-sm font-extrabold text-[#06132B] shadow-[0_6px_18px_-4px_rgba(245,184,46,0.55)]">
+                  <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FFE07D] via-[#F5B82E] to-[#D8940D] font-display text-sm font-extrabold leading-none text-[#06132B] tabular-nums shadow-[0_6px_18px_-4px_rgba(245,184,46,0.55)] ring-2 ring-[#071B42]">
                     {index + 1}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-display text-[15.5px] font-bold leading-snug text-white sm:text-[16.5px]">
                       {step.title}
                     </h3>

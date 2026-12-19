@@ -10,6 +10,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
+      data-no-reveal
       className="bg-alabaster-mesh scroll-mt-[74px] py-20 text-[#07193B] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">

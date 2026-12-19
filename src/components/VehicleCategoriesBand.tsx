@@ -1,9 +1,9 @@
-import { useState, type MouseEvent } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import { DynamicBackdrop } from './DynamicBackdrop';
-import { EASE_LUXURY } from './MotionPrimitives';
+import { EASE_LUXURY, useStableInView } from './MotionPrimitives';
 
 interface VehicleCategory {
   id: string;
@@ -94,6 +94,8 @@ const CATEGORIES: VehicleCategory[] = [
 ];
 
 export function VehicleCategoriesBand() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useStableInView(sectionRef);
   const [activeId, setActiveId] = useState<string>(CATEGORIES[0].id);
   const active = CATEGORIES.find((item) => item.id === activeId) ?? CATEGORIES[0];
 
@@ -127,6 +129,7 @@ export function VehicleCategoriesBand() {
 
   return (
     <section
+      ref={sectionRef}
       data-no-reveal
       aria-label="Tipos de vehículos que trasladamos"
       className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-0"
@@ -137,8 +140,7 @@ export function VehicleCategoriesBand() {
         <div className="relative z-20 px-5 sm:px-8 lg:col-span-5 lg:py-16 lg:pl-12 lg:pr-6 xl:pl-[max(3rem,calc((100vw-1380px)/2))]">
           <motion.div
             initial={{ opacity: 0, x: -34, scale: 0.96 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: false, amount: 'some' }}
+            animate={inView ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -34, scale: 0.96 }}
             transition={{
               type: 'spring',
               stiffness: 165,
@@ -184,8 +186,11 @@ export function VehicleCategoriesBand() {
                       height={140}
                       loading="lazy"
                       initial={{ opacity: 0, y: -56, x: initialX, rotate: initialTilt, scale: 0.72 }}
-                      whileInView={{ opacity: 1, y: 0, x: 0, rotate: 0, scale: 1 }}
-                      viewport={{ once: false, amount: 'some' }}
+                      animate={
+                        inView
+                          ? { opacity: 1, y: 0, x: 0, rotate: 0, scale: 1 }
+                          : { opacity: 0, y: -56, x: initialX, rotate: initialTilt, scale: 0.72 }
+                      }
                       transition={{
                         type: 'spring',
                         stiffness: 360,
@@ -225,8 +230,7 @@ export function VehicleCategoriesBand() {
           <motion.div
             style={{ clipPath: 'polygon(18% 0%, 100% 0%, 100% 100%, 4% 100%)' }}
             initial={{ opacity: 0.6, x: 28 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 'some' }}
+            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0.6, x: 28 }}
             transition={{ duration: 0.4, ease: EASE_LUXURY }}
             className="pointer-events-none absolute inset-0"
           >
@@ -252,8 +256,7 @@ export function VehicleCategoriesBand() {
             aria-hidden="true"
             style={{ clipPath: 'polygon(17.2% 0%, 18.6% 0%, 4.6% 100%, 3.2% 100%)' }}
             initial={{ opacity: 0, x: 28 }}
-            whileInView={{ opacity: 0.85, x: 0 }}
-            viewport={{ once: false, amount: 'some' }}
+            animate={inView ? { opacity: 0.85, x: 0 } : { opacity: 0, x: 28 }}
             transition={{ duration: 0.45, ease: EASE_LUXURY }}
             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FFE07D] via-[#F5B82E] to-transparent"
           />
@@ -265,15 +268,18 @@ export function VehicleCategoriesBand() {
             ))}
           </div>
 
-          {/* Active Cutout Tow Truck — sweet-spot visible weighted drop with clean single settle */}
+          {/* Active Cutout Tow Truck — zero-flicker static parent trigger */}
           <motion.div
-            initial={{ opacity: 0, y: -145, scale: 0.91, rotate: -2.5 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-            viewport={{ once: false, amount: 'some' }}
+            initial={{ opacity: 0, y: -110, scale: 0.92, rotate: -2 }}
+            animate={
+              inView
+                ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
+                : { opacity: 0, y: -110, scale: 0.92, rotate: -2 }
+            }
             transition={{
               type: 'spring',
-              stiffness: 145,
-              damping: 15,
+              stiffness: 150,
+              damping: 16,
               mass: 1,
               opacity: { duration: 0.32, ease: 'easeOut' },
             }}

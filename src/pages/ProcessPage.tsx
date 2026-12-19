@@ -52,36 +52,38 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
       />
 
       {/* Dedicated Editorial 3-Stage Vertical Roadmap (unique to ProcessPage) */}
-      <section className="bg-white py-16 text-[#07193B] sm:py-24">
+      <section data-no-reveal className="bg-white py-16 text-[#07193B] sm:py-24">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
-          <div className="space-y-12 divide-y divide-slate-200/80">
+          <div className="divide-y divide-slate-200/80">
             {ROADMAP_STAGES.map((stage, idx) => {
               const Icon = stage.icon;
               return (
                 <ScrollReveal
                   key={stage.num}
                   delay={idx * 0.08}
-                  className="grid gap-6 pt-12 first:pt-0 md:grid-cols-12 md:items-start md:gap-10"
+                  className="py-10 first:pt-0 last:pb-0"
                 >
-                  <div className="flex items-center gap-4 md:col-span-3">
-                    <span className="font-display text-5xl font-black leading-none tracking-tight text-[#0D4EDB]/20 sm:text-6xl">
-                      {stage.num}
-                    </span>
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#07193B] text-[#FFE07D] shadow-lg">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                  </div>
+                  <div className="grid gap-6 md:grid-cols-12 md:items-start md:gap-10">
+                    <div className="flex items-center gap-4 md:col-span-3">
+                      <span className="font-display text-5xl font-black leading-none tracking-tight text-[#0D4EDB]/20 sm:text-6xl">
+                        {stage.num}
+                      </span>
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#07193B] text-[#FFE07D] shadow-lg">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                    </div>
 
-                  <div className="md:col-span-9">
-                    <h2 className="font-display text-2xl font-extrabold text-[#06183A] sm:text-3xl">
-                      {stage.title}
-                    </h2>
-                    <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-slate-600">
-                      {stage.description}
-                    </p>
-                    <p className="mt-3 font-mono text-[11.5px] font-semibold text-[#D8940D]">
-                      {stage.tip}
-                    </p>
+                    <div className="md:col-span-9">
+                      <h2 className="font-display text-2xl font-extrabold text-[#06183A] sm:text-3xl">
+                        {stage.title}
+                      </h2>
+                      <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-slate-600">
+                        {stage.description}
+                      </p>
+                      <p className="mt-3 font-mono text-[11.5px] font-semibold text-[#D8940D]">
+                        {stage.tip}
+                      </p>
+                    </div>
                   </div>
                 </ScrollReveal>
               );
@@ -110,7 +112,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
       </section>
 
       {/* Open 2×2 Certified Safety Protocol Grid */}
-      <section className="bg-gradient-to-br from-[#040E22] via-[#071D49] to-[#040E22] py-16 text-white sm:py-20">
+      <section data-no-reveal className="bg-gradient-to-br from-[#040E22] via-[#071D49] to-[#040E22] py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE07D]">

@@ -1,11 +1,11 @@
-import { useState, type FormEvent, type MouseEvent } from 'react';
+import { useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 import { ArrowRight, CheckCircle2, Phone, ShieldCheck } from 'lucide-react';
 import { WhatsAppIcon } from './SocialIcons';
 import { BUSINESS } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import { DynamicBackdrop } from './DynamicBackdrop';
-import { EASE_LUXURY } from './MotionPrimitives';
+import { ScrollReveal, useStableInView } from './MotionPrimitives';
 
 const PARTICLES = [
   { left: '8%', top: '76%', size: 4, opacity: 0.45 },
@@ -29,6 +29,8 @@ const PARTICLES = [
  * Mobile: cleanly stacked below the form with zero overlap.
  */
 export function BreakoutDispatchBand() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useStableInView(sectionRef);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [detail, setDetail] = useState('');
@@ -81,6 +83,7 @@ export function BreakoutDispatchBand() {
 
   return (
     <section
+      ref={sectionRef}
       data-no-reveal
       aria-label="Solicitar grúa inmediata"
       onMouseMove={handleMouseMove}
@@ -94,7 +97,10 @@ export function BreakoutDispatchBand() {
         {/* Full-Width Split Grid: Form Left · Giant Edge-to-Edge Cutout Truck Right */}
         <div className="relative z-10 grid w-full items-center lg:min-h-[460px] lg:grid-cols-12">
           {/* LEFT: Bold Heading + Phone + Crisp Light Request Form */}
-          <div className="relative z-20 px-5 py-10 sm:px-8 sm:py-12 lg:col-span-5 lg:py-12 lg:pl-12 lg:pr-4 xl:pl-[max(3.5rem,calc((100vw-1380px)/2))]">
+          <ScrollReveal
+            direction="right"
+            className="relative z-20 px-5 py-10 sm:px-8 sm:py-12 lg:col-span-5 lg:py-12 lg:pl-12 lg:pr-4 xl:pl-[max(3.5rem,calc((100vw-1380px)/2))]"
+          >
             <h2 className="font-display text-[clamp(2rem,3.8vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#06183A]">
               Solicita tu grúa
             </h2>
@@ -202,17 +208,20 @@ export function BreakoutDispatchBand() {
                 Atención 24/7 en Guayaquil · Tarifa confirmada antes de salir.
               </p>
             </form>
-          </div>
+          </ScrollReveal>
 
-          {/* RIGHT: Giant Yellow Flatbed Cutout — sweet-spot visible weighted drop with clean single settle */}
+          {/* RIGHT: Giant Yellow Flatbed Cutout — zero-flicker static parent trigger */}
           <motion.div
-            initial={{ opacity: 0, y: -145, scale: 0.91, rotate: 2.5 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-            viewport={{ once: false, amount: 'some' }}
+            initial={{ opacity: 0, y: -110, scale: 0.92, rotate: 2 }}
+            animate={
+              inView
+                ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
+                : { opacity: 0, y: -110, scale: 0.92, rotate: 2 }
+            }
             transition={{
               type: 'spring',
-              stiffness: 145,
-              damping: 15,
+              stiffness: 150,
+              damping: 16,
               mass: 1,
               opacity: { duration: 0.32, ease: 'easeOut' },
             }}
