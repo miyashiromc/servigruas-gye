@@ -5,11 +5,11 @@ import { buildWhatsAppUrl } from '../utils/dispatch';
 import { EASE_LUXURY } from './MotionPrimitives';
 import type { ServiceId } from '../config/business';
 
-import imgPlataforma from '../assets/images/hero_tow_truck_1797657808264.jpg';
-import imgAuxilio from '../assets/images/service_roadside_1797657808891.jpg';
-import imgRescate from '../assets/images/service_rescue_1797657809264.jpg';
-import imgRutas from '../assets/images/service_provincial_1797657810994.jpg';
-import imgRapido from '../assets/images/service_flatbed_1797657809132.jpg';
+import imgPlataforma from '../assets/images/hero_tow_truck_1797657808264.webp';
+import imgAuxilio from '../assets/images/service_roadside_1797657808891.webp';
+import imgRescate from '../assets/images/service_rescue_1797657809264.webp';
+import imgRutas from '../assets/images/service_provincial_1797657810994.webp';
+import imgRapido from '../assets/images/service_flatbed_1797657809132.webp';
 
 interface PillarItem {
   id: string;

@@ -15,7 +15,7 @@ import {
 import { BUSINESS } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import { EASE_LUXURY } from '../components/MotionPrimitives';
-import heroBg from '../assets/images/service_provincial_1797657810994.jpg';
+import heroBg from '../assets/images/service_provincial_1797657810994.webp';
 
 interface DispatchHub {
   id: string;

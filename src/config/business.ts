@@ -2,6 +2,11 @@
  * Configuración centralizada editable de SERVIGRUAS.
  * Reemplaza los valores marcados con DEMO_PLACEHOLDER por los datos reales del cliente.
  */
+import heroImg from '../assets/images/hero_tow_truck_1797657808264.webp';
+import stepsImg from '../assets/images/steps_tow_truck_1797657810914.webp';
+import roadsideImg from '../assets/images/service_roadside_1797657808891.webp';
+import rescueImg from '../assets/images/service_rescue_1797657809264.webp';
+import provincialImg from '../assets/images/service_provincial_1797657810994.webp';
 
 export type ServiceCategory = 'todos' | 'remolque' | 'auxilio' | 'rescate';
 export type ServiceId = 'plataforma' | 'auxilio' | 'rescate' | 'provincial';
@@ -54,7 +59,7 @@ export const BUSINESS = {
   brandName: 'SERVIGRUAS',
   tagline: 'Rescate y Asistencia Vial',
   city: 'Guayaquil, Ecuador',
-  logoUrl: '/logo-servigruas.png',
+  logoUrl: '/logo-servigruas.webp',
   // DEMO_PLACEHOLDER: confirmar teléfono real de atención 24/7
   phoneDisplay: '099 123 4567',
   phoneRaw: '+593991234567',
@@ -64,8 +69,8 @@ export const BUSINESS = {
   email: 'contacto@servigruas.com.ec',
   // DEMO_PLACEHOLDER: confirmar rango real promedio de llegada con operaciones
   etaDisclaimer: 'Tiempo estimado sujeto a tráfico y ubicación exacta (confirmación inmediata por WhatsApp).',
-  heroImage: '/src/assets/images/hero_tow_truck_1797657808264.jpg',
-  stepsImage: '/src/assets/images/steps_tow_truck_1797657810914.jpg',
+  heroImage: heroImg,
+  stepsImage: stepsImg,
   fleetPhoto: '/assets/aistudio/WhatsApp_Image_2026-12-19_at_12.12.51_AM_2508182f.jpeg',
   developerCreditUrl: 'https://www.kindevsas.com/',
 } as const;
@@ -92,7 +97,7 @@ export const SERVICES: ServiceDefinition[] = [
       'Anclaje con eslingas certificadas en 4 ruedas',
       'Apto para cajas automáticas, 4x4 y eléctricos',
     ],
-    image: '/src/assets/images/hero_tow_truck_1797657808264.jpg',
+    image: heroImg,
     imageAlt: 'Grúa de plataforma hidráulica trasladando un sedán por puente costero de Guayaquil',
   },
   {
@@ -109,7 +114,7 @@ export const SERVICES: ServiceDefinition[] = [
       'Cambio de neumático con herramienta hidráulica',
       'Abastecimiento de combustible y cerrajería básica',
     ],
-    image: '/src/assets/images/service_roadside_1797657808891.jpg',
+    image: roadsideImg,
     imageAlt: 'Técnico brindando asistencia de batería en vía urbana',
   },
   {
@@ -126,7 +131,7 @@ export const SERVICES: ServiceDefinition[] = [
       'Señalización perimetral con conos y balizas ámbar',
       'Coordinación de entrega con taller o aseguradora',
     ],
-    image: '/src/assets/images/service_rescue_1797657809264.jpg',
+    image: rescueImg,
     imageAlt: 'Unidad de rescate asistiendo un vehículo en autopista con conos de seguridad',
   },
   {
@@ -143,7 +148,7 @@ export const SERVICES: ServiceDefinition[] = [
       'Seguimiento de ruta vía WhatsApp en tiempo real',
       'Custodia de unidad de puerta a puerta',
     ],
-    image: '/src/assets/images/service_provincial_1797657810994.jpg',
+    image: provincialImg,
     imageAlt: 'Grúa de plataforma trasladando una SUV por carretera ecuatoriana',
   },
 ];

@@ -4,10 +4,10 @@ import type { PageId } from '../utils/router';
 import { DynamicBackdrop } from './DynamicBackdrop';
 import { EASE_LUXURY } from './MotionPrimitives';
 
-import imgFlatbed from '../assets/images/service_flatbed_1797657809132.jpg';
-import imgSteps from '../assets/images/steps_tow_truck_1797657810914.jpg';
-import imgRescue from '../assets/images/service_rescue_1797657809264.jpg';
-import imgProvincial from '../assets/images/service_provincial_1797657810994.jpg';
+import imgFlatbed from '../assets/images/service_flatbed_1797657809132.webp';
+import imgSteps from '../assets/images/steps_tow_truck_1797657810914.webp';
+import imgRescue from '../assets/images/service_rescue_1797657809264.webp';
+import imgProvincial from '../assets/images/service_provincial_1797657810994.webp';
 
 const BANNER_IMAGES: Record<string, string> = {
   Servicios: imgFlatbed,
