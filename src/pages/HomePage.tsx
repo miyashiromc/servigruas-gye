@@ -160,6 +160,9 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
         </div>
       </div>
 
+      {/* 2B. Diagonal 5-Blade 3D Masked Pillars Showcase (right after first section!) */}
+      <SlantedPillarsShowcase onSelectService={onSelectService} />
+
       {/* 3. Editorial Showcase with 3D Tilt, Auto-Advance, Ripple & Position-Triggered SVG */}
       <section
         data-no-reveal
@@ -679,9 +682,6 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
           </div>
         </div>
       </section>
-
-      {/* 7. Diagonal 5-Blade 3D Masked Pillars Showcase */}
-      <SlantedPillarsShowcase onSelectService={onSelectService} />
 
       {/* 8. Signature Pop-Out / Breakout Tow Truck Dispatch Band */}
       <div className="overflow-x-clip">
