@@ -64,20 +64,16 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
           width={1600}
           height={1000}
           fetchPriority="high"
-          className="h-full w-full object-cover object-[68%_center] sm:object-[64%_center] lg:object-[72%_46%]"
+          className="h-full w-full object-cover object-center lg:object-[center_44%]"
         />
-        {/* Luxury directional Royal Navy cinema scrim (stronger mid-left contrast over fender!) */}
+        {/* Cinema scrim: crisp legibility on left while letting full-width photo shine */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(95deg,rgba(4,16,41,0.97)_0%,rgba(6,22,54,0.92)_44%,rgba(8,30,72,0.58)_65%,rgba(4,16,41,0.16)_100%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#041029] via-transparent to-transparent"
+          className="absolute inset-0 bg-[linear-gradient(95deg,rgba(4,16,41,0.88)_0%,rgba(6,22,54,0.68)_36%,rgba(8,30,72,0.28)_58%,rgba(4,16,41,0.06)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#041029]/60 via-[#041029]/22 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#041029]/90 via-transparent to-transparent"
         />
         {/* Mobile readability reinforcement */}
         <div
@@ -105,26 +101,11 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
         className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 pt-24 sm:px-8 sm:pb-24 sm:pt-28 lg:px-10 lg:pb-24 lg:pt-28"
       >
         <div className="max-w-2xl">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, ease: EASE_LUXURY }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-[#F5B82E]/35 bg-[#06183A]/70 px-4 py-1.5 backdrop-blur-md"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-85" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#FFE07D]">
-              En ruta ahora · Guayaquil 24/7
-            </span>
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.54, delay: 0.06, ease: EASE_LUXURY }}
-            className="mt-5 font-display text-[clamp(2.35rem,5.4vw,4.55rem)] font-extrabold leading-[0.99] tracking-[-0.03em] text-white [text-shadow:_0_4px_24px_rgba(4,12,32,0.6)]"
+            className="font-display text-[clamp(2.35rem,5.4vw,4.55rem)] font-extrabold leading-[0.99] tracking-[-0.03em] text-white [text-shadow:_0_4px_24px_rgba(4,12,32,0.6)]"
           >
             Auxilio vial de{' '}
             <span className="gold-gradient-text block sm:inline">respuesta inmediata.</span>

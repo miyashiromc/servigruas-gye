@@ -145,14 +145,15 @@ export function QuickDispatchWidget({
           </p>
         </ScrollReveal>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          {/* LEFT: Crisp controls on light alabaster */}
+        <div className="mt-10 grid gap-10 border-t border-slate-200/90 pt-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          {/* LEFT: Open Architectural Configurator (ZERO box-in-box, clean hairline rows) */}
           <ScrollReveal direction="right" className="space-y-9 lg:col-span-7">
-            <div>
-              <span className="mb-3.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0D4EDB]">
-                01 · Tipo de servicio
+            {/* 01 · Servicio — sleek underline row */}
+            <div className="border-b border-slate-200/90 pb-7">
+              <span className="mb-4 block font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0D4EDB]">
+                01 · Servicio
               </span>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
                 {SERVICES.map((service) => {
                   const active = service.id === selectedServiceId;
                   return (
@@ -160,21 +161,21 @@ export function QuickDispatchWidget({
                       key={service.id}
                       type="button"
                       onClick={() => onChangeService(service.id)}
-                      className={`flex flex-col items-start rounded-2xl border px-4 py-4 text-left transition-all duration-200 ${
+                      className={`group relative border-b-2 pb-3 text-left transition-all duration-200 ${
                         active
-                          ? 'border-[#07193B] bg-gradient-to-br from-[#07193B] to-[#0D4EDB] text-white shadow-[0_14px_30px_-14px_rgba(13,78,219,0.65)]'
-                          : 'border-slate-200 bg-white text-[#07193B] hover:border-[#0D4EDB]/40 hover:shadow-md'
+                          ? 'border-[#0D4EDB] text-[#06183A]'
+                          : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-[#07193B]'
                       }`}
                     >
-                      <span className="font-display text-[14px] font-bold leading-tight">
+                      <span className="block font-display text-[15px] font-extrabold leading-tight">
                         {service.shortTitle}
                       </span>
                       <span
-                        className={`mt-1.5 font-mono text-[10.5px] ${
-                          active ? 'text-[#FFE07D]' : 'text-slate-500'
+                        className={`mt-1 block font-mono text-[11px] font-semibold ${
+                          active ? 'text-[#D8940D]' : 'text-slate-400 group-hover:text-slate-600'
                         }`}
                       >
-                        Ref. ${service.baseRefPriceUsd}
+                        desde ${service.baseRefPriceUsd}
                       </span>
                     </button>
                   );
@@ -182,11 +183,12 @@ export function QuickDispatchWidget({
               </div>
             </div>
 
-            <div>
-              <span className="mb-3.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0D4EDB]">
-                02 · Tipo de vehículo
+            {/* 02 · Vehículo — clean underline row */}
+            <div className="border-b border-slate-200/90 pb-7">
+              <span className="mb-4 block font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0D4EDB]">
+                02 · Vehículo
               </span>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
                 {VEHICLE_TYPES.map((vehicle) => {
                   const active = vehicle.id === selectedVehicleId;
                   return (
@@ -194,18 +196,18 @@ export function QuickDispatchWidget({
                       key={vehicle.id}
                       type="button"
                       onClick={() => onChangeVehicle(vehicle.id)}
-                      className={`flex flex-col items-start rounded-2xl border px-4 py-3.5 text-left transition-all duration-200 ${
+                      className={`group border-b-2 pb-3 text-left transition-all duration-200 ${
                         active
-                          ? 'border-[#F5B82E] bg-gradient-to-br from-[#FFE07D] to-[#F5B82E] text-[#06132B] shadow-[0_12px_26px_-12px_rgba(245,184,46,0.65)]'
-                          : 'border-slate-200 bg-white text-[#07193B] hover:border-[#F5B82E]'
+                          ? 'border-[#F5B82E] text-[#06183A]'
+                          : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-[#07193B]'
                       }`}
                     >
-                      <span className="font-display text-[13.5px] font-bold leading-tight">
+                      <span className="block font-display text-[14.5px] font-extrabold leading-tight">
                         {vehicle.label}
                       </span>
                       <span
-                        className={`mt-1 text-[11.5px] ${
-                          active ? 'text-[#06132B]/75' : 'text-slate-500'
+                        className={`mt-1 block text-[11.5px] ${
+                          active ? 'text-[#0D4EDB] font-semibold' : 'text-slate-400'
                         }`}
                       >
                         {vehicle.detail}
@@ -216,11 +218,12 @@ export function QuickDispatchWidget({
               </div>
             </div>
 
-            <div>
-              <span className="mb-3.5 block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0D4EDB]">
-                03 · Sector o ruta de recogida
+            {/* 03 · Sector — open editorial typographic selector */}
+            <div className="border-b border-slate-200/90 pb-7">
+              <span className="mb-4 block font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0D4EDB]">
+                03 · Sector de recogida
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-x-6 gap-y-3">
                 {COVERAGE_ZONES.map((zone) => {
                   const active = zone.id === selectedZoneId;
                   return (
@@ -228,10 +231,10 @@ export function QuickDispatchWidget({
                       key={zone.id}
                       type="button"
                       onClick={() => onChangeZone(zone.id)}
-                      className={`rounded-full border px-4 py-2 text-[12.5px] font-semibold transition-all duration-200 ${
+                      className={`border-b-2 pb-1 text-[13.5px] font-bold transition-all duration-200 ${
                         active
-                          ? 'border-[#07193B] bg-[#07193B] text-white shadow-sm'
-                          : 'border-slate-200 bg-white text-slate-700 hover:border-[#0D4EDB]/50 hover:text-[#0D4EDB]'
+                          ? 'border-[#07193B] text-[#06183A]'
+                          : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-[#0D4EDB]'
                       }`}
                     >
                       {zone.name}
@@ -241,17 +244,18 @@ export function QuickDispatchWidget({
               </div>
             </div>
 
-            <div className="grid gap-8 border-t border-slate-200 pt-7 sm:grid-cols-12 sm:items-end">
+            {/* 04 · Distancia & Horario — crisp horizontal bar */}
+            <div className="grid gap-8 sm:grid-cols-12 sm:items-end">
               <div className="sm:col-span-7">
                 <div className="mb-3 flex items-baseline justify-between">
                   <label
                     htmlFor="distance-range"
-                    className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0D4EDB]"
+                    className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0D4EDB]"
                   >
                     04 · Distancia estimada
                   </label>
-                  <span className="font-mono text-[17px] font-bold text-[#07193B] tabular-nums">
-                    {distanceKm} km
+                  <span className="font-display text-[22px] font-black text-[#06183A] tabular-nums">
+                    {distanceKm} <span className="text-xs font-mono font-bold text-slate-500">km</span>
                   </span>
                 </div>
                 <input
@@ -264,7 +268,7 @@ export function QuickDispatchWidget({
                   style={{
                     background: `linear-gradient(to right, #0D4EDB 0%, #F5B82E ${sliderPct}%, #CBD5E1 ${sliderPct}%, #CBD5E1 100%)`,
                   }}
-                  className="gauge-slider h-1 w-full rounded-full accent-[#F5B82E]"
+                  className="gauge-slider h-1.5 w-full rounded-full accent-[#F5B82E]"
                 />
                 <div className="mt-2 flex justify-between font-mono text-[10px] text-slate-500">
                   <span>1 km</span>
@@ -274,33 +278,35 @@ export function QuickDispatchWidget({
               </div>
 
               <div className="sm:col-span-5">
-                <span className="mb-3 block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0D4EDB]">
+                <span className="mb-3 block font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0D4EDB]">
                   Horario
                 </span>
-                <div className="inline-flex w-full rounded-full border border-slate-200 bg-white p-1 shadow-sm">
+                <div className="flex items-center gap-6 border-b border-slate-200 pb-2">
                   <button
                     type="button"
                     onClick={() => setIsNight(false)}
-                    className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-[12.5px] font-semibold transition-all ${
-                      !isNight
-                        ? 'bg-[#07193B] text-white'
-                        : 'text-slate-600 hover:text-[#07193B]'
+                    className={`inline-flex items-center gap-1.5 text-[13.5px] font-bold transition-colors ${
+                      !isNight ? 'text-[#06183A]' : 'text-slate-400 hover:text-[#07193B]'
                     }`}
                   >
-                    <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Sun
+                      className={`h-4 w-4 ${!isNight ? 'text-[#D8940D]' : 'text-slate-400'}`}
+                      aria-hidden="true"
+                    />
                     Diurno
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsNight(true)}
-                    className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-[12.5px] font-semibold transition-all ${
-                      isNight
-                        ? 'bg-gradient-to-r from-[#07193B] to-[#0D4EDB] text-[#FFE07D]'
-                        : 'text-slate-600 hover:text-[#07193B]'
+                    className={`inline-flex items-center gap-1.5 text-[13.5px] font-bold transition-colors ${
+                      isNight ? 'text-[#0D4EDB]' : 'text-slate-400 hover:text-[#07193B]'
                     }`}
                   >
-                    <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                    Nocturno
+                    <Moon
+                      className={`h-4 w-4 ${isNight ? 'text-[#0D4EDB]' : 'text-slate-400'}`}
+                      aria-hidden="true"
+                    />
+                    Nocturno (+$10)
                   </button>
                 </div>
               </div>
@@ -326,15 +332,18 @@ export function QuickDispatchWidget({
             </div>
           </ScrollReveal>
 
-          {/* RIGHT: Signature Royal Navy Luxury Summary Ticket */}
-          <aside className="rounded-[2rem] bg-gradient-to-br from-[#071B42] via-[#061533] to-[#040E22] p-7 text-white shadow-[0_32px_70px_-24px_rgba(4,14,34,0.65)] sm:p-9 lg:sticky lg:top-24 lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-blue-200/15 pb-5">
+          {/* RIGHT: Crisp Architectural Royal Navy Price Sheet */}
+          <aside className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#06183A] via-[#09245B] to-[#040E22] p-7 text-white shadow-[0_30px_70px_-24px_rgba(4,14,34,0.68)] sm:p-9 lg:sticky lg:top-24 lg:col-span-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0D4EDB] via-[#FFE07D] to-[#0D4EDB]"
+            />
+            <div className="flex items-center justify-between border-b border-white/12 pb-5">
               <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#FFE07D]">
-                Resumen de Despacho
+                Estimado de despacho
               </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-emerald-400">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                Disponible
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-emerald-400">
+                24/7 activo
               </span>
             </div>
 

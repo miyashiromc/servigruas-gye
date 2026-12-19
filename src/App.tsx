@@ -3,12 +3,14 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Header } from './components/Header';
 import { EmergencyFooterSection } from './components/EmergencyFooterSection';
 import { MobileBottomBar } from './components/MobileBottomBar';
-import { EASE_LUXURY, ScrollProgressBar } from './components/MotionPrimitives';
+import { EASE_LUXURY } from './components/MotionPrimitives';
+import { LuxuryMotionChrome } from './components/LuxuryMotionChrome';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { RatesPage } from './pages/RatesPage';
-import { CoveragePage } from './pages/CoveragePage';
+import { ContactPage } from './pages/ContactPage';
 import type { ServiceId, VehicleId, ZoneId } from './config/business';
 import {
   buildPageHash,
@@ -24,6 +26,9 @@ export default function App() {
   const [selectedServiceId, setSelectedServiceId] = useState<ServiceId>('plataforma');
   const [selectedVehicleId, setSelectedVehicleId] = useState<VehicleId>('auto');
   const [selectedZoneId, setSelectedZoneId] = useState<ZoneId>('gye-norte');
+
+  // Layer 2: Lenis smooth scroll + GSAP ScrollTrigger synced per route
+  useScrollReveal(activePage);
 
   // Keep document title & browser history synced with active page
   useEffect(() => {
@@ -83,14 +88,8 @@ export default function App() {
             onNavigate={handleNavigate}
           />
         );
-      case 'cobertura':
-        return (
-          <CoveragePage
-            selectedZoneId={selectedZoneId}
-            onSelectZone={setSelectedZoneId}
-            onNavigate={handleNavigate}
-          />
-        );
+      case 'contacto':
+        return <ContactPage />;
       case 'inicio':
       default:
         return (
@@ -105,7 +104,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-[#040E22] text-[#F7F9FC]">
-        <ScrollProgressBar />
+        <LuxuryMotionChrome routeKey={activePage} />
         <Header activeSection={activePage} onNavigate={handleNavigate} />
 
         <main className="w-full flex-1 overflow-x-hidden">

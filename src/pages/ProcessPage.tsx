@@ -1,6 +1,8 @@
 import { PageHeaderBanner } from '../components/PageHeaderBanner';
 import { HowItWorksSection } from '../components/HowItWorksSection';
+import { SlantedPillarsShowcase } from '../components/SlantedPillarsShowcase';
 import { FaqSection } from '../components/FaqSection';
+import { BreakoutDispatchBand } from '../components/BreakoutDispatchBand';
 import type { PageId } from '../utils/router';
 
 interface ProcessPageProps {
@@ -22,7 +24,13 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
 
       <HowItWorksSection />
 
+      <SlantedPillarsShowcase onSelectService={() => onNavigate('tarifas')} />
+
       <FaqSection />
+
+      <div className="overflow-x-clip">
+        <BreakoutDispatchBand />
+      </div>
     </>
   );
 }

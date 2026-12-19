@@ -1,6 +1,9 @@
 import { Check, MessageCircle, ShieldCheck } from 'lucide-react';
 import { PageHeaderBanner } from '../components/PageHeaderBanner';
 import { ServicesSection } from '../components/ServicesSection';
+import { SlantedPillarsShowcase } from '../components/SlantedPillarsShowcase';
+import { VehicleCategoriesBand } from '../components/VehicleCategoriesBand';
+import { BreakoutDispatchBand } from '../components/BreakoutDispatchBand';
 import { ScrollReveal } from '../components/MotionPrimitives';
 import { SERVICES, VEHICLE_TYPES, type ServiceId } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
@@ -24,6 +27,12 @@ export function ServicesPage({ onNavigate, onSelectService }: ServicesPageProps)
       />
 
       <ServicesSection onSelectService={onSelectService} />
+
+      {/* 5-Blade 3D Interactive Pillars */}
+      <SlantedPillarsShowcase onSelectService={onSelectService} />
+
+      {/* Interactive Vehicle Categories Cutout Switcher */}
+      <VehicleCategoriesBand />
 
       {/* Detailed Service Technical Breakdown (Zero thin "cascarón" pages!) */}
       <section className="bg-white py-20 text-[#07193B] sm:py-24">
@@ -132,6 +141,10 @@ export function ServicesPage({ onNavigate, onSelectService }: ServicesPageProps)
           </div>
         </div>
       </section>
+
+      <div className="overflow-x-clip">
+        <BreakoutDispatchBand />
+      </div>
     </>
   );
 }

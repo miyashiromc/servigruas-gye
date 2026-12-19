@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Calculator, Home, ListOrdered, MapPin, Wrench } from 'lucide-react';
+import { Calculator, Home, ListOrdered, Phone, Wrench } from 'lucide-react';
 import { HEADER_NAV_ITEMS, type NavSectionId } from './Header';
 
 interface MobileBottomBarProps {
@@ -13,7 +13,7 @@ const SECTION_ICONS: Record<NavSectionId, React.ComponentType<{ className?: stri
   servicios: Wrench,
   'como-funciona': ListOrdered,
   tarifas: Calculator,
-  cobertura: MapPin,
+  contacto: Phone,
 };
 
 /**

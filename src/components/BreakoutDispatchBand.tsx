@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { motion } from 'motion/react';
+import { useRef, useState, type FormEvent } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, CheckCircle2, Phone, ShieldCheck } from 'lucide-react';
 import { BUSINESS } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
@@ -27,6 +27,15 @@ const PARTICLES = [
  * Mobile: cleanly stacked below the form with zero overlap.
  */
 export function BreakoutDispatchBand() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  // Counter-parallax on the breakout flatbed truck tied to scroll
+  const truckY = useTransform(scrollYProgress, [0, 1], [26, -24]);
+  const truckX = useTransform(scrollYProgress, [0, 1], [22, -10]);
+
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [detail, setDetail] = useState('');
@@ -51,6 +60,8 @@ export function BreakoutDispatchBand() {
 
   return (
     <section
+      ref={sectionRef}
+      data-no-reveal
       aria-label="Solicitar grúa inmediata"
       className="relative bg-[#F4F7FC] pb-0 pt-10 sm:pt-16 lg:pt-32 xl:pt-36"
     >
@@ -85,7 +96,7 @@ export function BreakoutDispatchBand() {
         {/* Content Grid — relative so desktop truck can absolutely break out TOP edge! */}
         <div className="relative z-10 mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:flex lg:min-h-[430px] lg:items-center lg:px-10 lg:py-14">
           {/* LEFT: Bold Heading + Phone + Dark Inline Request Form */}
-          <div className="relative z-20 max-w-md lg:w-[44%] lg:max-w-lg">
+          <div className="relative z-20 max-w-md lg:w-[44%] lg:max-w-[440px]">
             <h2 className="font-display text-[clamp(2rem,3.8vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-white">
               Solicita tu grúa
             </h2>
@@ -158,10 +169,10 @@ export function BreakoutDispatchBand() {
                 />
               </label>
 
-              <div className="flex flex-wrap items-center gap-4 pt-1.5">
+              <div className="flex flex-wrap items-center gap-3 pt-1.5">
                 <button
                   type="submit"
-                  className="btn-signal-gold group inline-flex w-full items-center justify-center gap-2 rounded-lg px-7 py-3.5 text-[13.5px] font-extrabold uppercase tracking-[0.06em] sm:w-auto"
+                  className="btn-signal-gold group inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 text-[13.5px] font-extrabold uppercase tracking-[0.06em] sm:w-auto"
                 >
                   <span>Solicitar Grúa</span>
                   <ArrowRight
@@ -169,6 +180,15 @@ export function BreakoutDispatchBand() {
                     aria-hidden="true"
                   />
                 </button>
+
+                <a
+                  href={buildWhatsAppUrl('Hola SERVIGRUAS, necesito asistencia vial inmediata.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-5 py-3 text-[13px] font-bold text-emerald-200 transition-colors hover:bg-emerald-500 hover:text-white sm:w-auto"
+                >
+                  WhatsApp directo
+                </a>
 
                 {sent && (
                   <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-emerald-300">
@@ -187,11 +207,12 @@ export function BreakoutDispatchBand() {
 
           {/* RIGHT: TRUE BREAKOUT Yellow Flatbed Cutout (grounded near bottom, lightbar & cab break ~80px above band!) */}
           <motion.div
+            style={{ y: truckY, x: truckX, willChange: 'transform' }}
             initial={{ opacity: 0, x: 36 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.08 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.65, ease: EASE_LUXURY }}
-            className="relative z-10 mt-8 w-full lg:pointer-events-none lg:absolute lg:-top-16 lg:right-0 lg:mt-0 lg:w-[60%] lg:max-w-[820px] xl:-top-20 xl:right-2 xl:w-[61%] xl:max-w-[900px]"
+            className="relative z-10 mt-8 w-full lg:pointer-events-none lg:absolute lg:-top-6 lg:right-0 lg:mt-0 lg:w-[51%] lg:max-w-[660px] xl:-top-10 xl:right-0 xl:w-[52%] xl:max-w-[740px]"
           >
             {/* Soft elliptical ground contact shadow */}
             <div
@@ -199,10 +220,10 @@ export function BreakoutDispatchBand() {
               className="pointer-events-none absolute bottom-3 left-[10%] right-[8%] h-10 rounded-[100%] bg-[#020713]/72 blur-xl"
             />
             <img
-              src="/grua-breakout.webp?v=2"
+              src="/grua-breakout.webp?v=3"
               alt="Grúa de plataforma amarilla SERVIGRUAS con vehículo sedán asegurado"
-              width={1083}
-              height={585}
+              width={1133}
+              height={514}
               loading="lazy"
               className="relative z-10 h-auto w-full select-none object-contain drop-shadow-[0_26px_38px_rgba(2,8,23,0.68)]"
             />

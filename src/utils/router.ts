@@ -1,4 +1,4 @@
-export type PageId = 'inicio' | 'servicios' | 'como-funciona' | 'tarifas' | 'cobertura';
+export type PageId = 'inicio' | 'servicios' | 'como-funciona' | 'tarifas' | 'contacto';
 
 export interface RouteDefinition {
   id: PageId;
@@ -38,11 +38,11 @@ export const PAGE_ROUTES: readonly RouteDefinition[] = [
     title: 'Tarifas y Cotizador Express | SERVIGRUAS',
   },
   {
-    id: 'cobertura',
-    label: 'Cobertura',
-    shortLabel: 'Zonas',
-    href: '#/cobertura',
-    title: 'Zonas de Cobertura y Rutas | SERVIGRUAS',
+    id: 'contacto',
+    label: 'Contacto',
+    shortLabel: 'Contacto',
+    href: '#/contacto',
+    title: 'Contacto y Cobertura 24/7 | SERVIGRUAS',
   },
 ] as const;
 
@@ -56,6 +56,7 @@ export function parsePageFromHash(hash: string): PageId {
   // Legacy alias mapping
   if (cleaned === 'cotizador') return 'tarifas';
   if (cleaned === 'faq' || cleaned === 'protocolo') return 'como-funciona';
+  if (cleaned === 'cobertura' || cleaned === 'zonas') return 'contacto';
   return 'inicio';
 }
 

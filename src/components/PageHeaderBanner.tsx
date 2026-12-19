@@ -4,6 +4,18 @@ import type { PageId } from '../utils/router';
 import { DynamicBackdrop } from './DynamicBackdrop';
 import { EASE_LUXURY } from './MotionPrimitives';
 
+import imgFlatbed from '../assets/images/service_flatbed_1797657809132.jpg';
+import imgSteps from '../assets/images/steps_tow_truck_1797657810914.jpg';
+import imgRescue from '../assets/images/service_rescue_1797657809264.jpg';
+import imgProvincial from '../assets/images/service_provincial_1797657810994.jpg';
+
+const BANNER_IMAGES: Record<string, string> = {
+  Servicios: imgFlatbed,
+  'Cómo Funciona': imgSteps,
+  Tarifas: imgRescue,
+  Cobertura: imgProvincial,
+};
+
 interface PageHeaderBannerProps {
   eyebrow: string;
   title: string;
@@ -12,6 +24,7 @@ interface PageHeaderBannerProps {
   breadcrumb: string;
   onNavigate: (pageId: PageId) => void;
   bottomFill?: string;
+  bgImage?: string;
 }
 
 export function PageHeaderBanner({
@@ -22,10 +35,33 @@ export function PageHeaderBanner({
   breadcrumb,
   onNavigate,
   bottomFill = '#F6F8FC',
+  bgImage,
 }: PageHeaderBannerProps) {
+  const resolvedImage = bgImage ?? BANNER_IMAGES[breadcrumb] ?? imgFlatbed;
+
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#040E22] via-[#071D49] to-[#0B2F75] pb-20 pt-28 text-white sm:pb-24 sm:pt-32">
-      {/* Dynamic Royal Navy aurora & light sweep */}
+    <section className="relative isolate overflow-hidden bg-[#040E22] pb-24 pt-28 text-white sm:pb-28 sm:pt-36">
+      {/* Full-bleed background photograph seamlessly behind transparent header */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <img
+          src={resolvedImage}
+          alt={`SERVIGRUAS ${breadcrumb}`}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          className="h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(95deg,rgba(4,14,34,0.92)_0%,rgba(6,22,54,0.74)_46%,rgba(8,30,72,0.34)_78%,rgba(4,14,34,0.22)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#040E22]/85 via-transparent to-[#040E22]/30"
+        />
+      </div>
+
+      {/* Subtle Royal Navy aurora & light sweep */}
       <DynamicBackdrop variant="royal" showBeam />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">

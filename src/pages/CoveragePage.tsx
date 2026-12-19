@@ -1,8 +1,9 @@
-import { ArrowUpRight, MapPin, MessageCircle, Navigation } from 'lucide-react';
+import { ArrowUpRight, Clock, MapPin, MessageCircle, Navigation, Phone, ShieldCheck } from 'lucide-react';
 import { PageHeaderBanner } from '../components/PageHeaderBanner';
 import { CoverageSection } from '../components/CoverageSection';
+import { BreakoutDispatchBand } from '../components/BreakoutDispatchBand';
 import { ScrollReveal } from '../components/MotionPrimitives';
-import type { ZoneId } from '../config/business';
+import { BUSINESS, type ZoneId } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
 import type { PageId } from '../utils/router';
 
@@ -135,6 +136,112 @@ export function CoveragePage({
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Kindev Standard Open-Surface Contact & Prep Guide */}
+      <section className="bg-white py-16 text-[#07193B] sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <ScrollReveal className="lg:col-span-5">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0D4EDB]">
+                Atención Directa · 24/7
+              </p>
+              <h2 className="mt-2 font-display text-[clamp(2rem,3.8vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#06183A]">
+                Contacto
+              </h2>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">
+                Línea directa de emergencia y coordinación sin intermediarios.
+              </p>
+
+              <div className="mt-8 divide-y divide-slate-200/80 border-y border-slate-200/80">
+                <a
+                  href={`tel:${BUSINESS.phoneRaw}`}
+                  className="group flex items-center gap-4 py-4 transition-colors hover:text-[#0D4EDB]"
+                >
+                  <Phone className="h-5 w-5 shrink-0 text-[#0D4EDB]" aria-hidden="true" />
+                  <div>
+                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                      Emergencias 24/7
+                    </span>
+                    <span className="font-display text-lg font-extrabold tabular-nums">
+                      {BUSINESS.phoneDisplay}
+                    </span>
+                  </div>
+                </a>
+                <div className="flex items-center gap-4 py-4">
+                  <Clock className="h-5 w-5 shrink-0 text-[#D8940D]" aria-hidden="true" />
+                  <div>
+                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                      Horario operativo
+                    </span>
+                    <span className="font-display text-[15px] font-bold text-[#06183A]">
+                      Lunes a domingo · 24 horas (incl. feriados)
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4 py-4">
+                  <MapPin className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                  <div>
+                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                      Base operativa
+                    </span>
+                    <span className="font-display text-[15px] font-bold text-[#06183A]">
+                      Guayaquil, Samborondón, Daule, Durán y vías nacionales
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={0.08} className="lg:col-span-7">
+              <div className="flex items-center gap-2 text-[#0D4EDB]">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em]">
+                  Antes de llamar
+                </span>
+              </div>
+              <h3 className="mt-2 font-display text-2xl font-extrabold text-[#06183A]">
+                3 datos para despachar tu unidad más rápido
+              </h3>
+
+              <div className="mt-6 grid gap-6 sm:grid-cols-3">
+                {[
+                  {
+                    step: '01',
+                    title: 'Ubicación GPS',
+                    text: 'Envía tu pin por WhatsApp o una referencia exacta del sector.',
+                  },
+                  {
+                    step: '02',
+                    title: 'Tipo de vehículo',
+                    text: 'Indica si es moto, sedán, SUV, camioneta o equipo liviano.',
+                  },
+                  {
+                    step: '03',
+                    title: 'Estado actual',
+                    text: 'Avísanos si tiene caja bloqueada, llanta dañada o acceso bajo.',
+                  },
+                ].map((item) => (
+                  <div key={item.step} className="border-t-2 border-[#0D4EDB]/25 pt-4">
+                    <span className="font-mono text-[12px] font-bold text-[#D8940D]">
+                      {item.step}
+                    </span>
+                    <h4 className="mt-1.5 font-display text-[16px] font-extrabold text-[#06183A]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+                      {item.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      <div className="overflow-x-clip">
+        <BreakoutDispatchBand />
+      </div>
     </>
   );
 }

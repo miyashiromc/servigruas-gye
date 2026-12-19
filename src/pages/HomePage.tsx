@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   Calculator,
-  Check,
   ChevronLeft,
   ChevronRight,
   MapPin,
@@ -14,6 +13,8 @@ import { BreakoutDispatchBand } from '../components/BreakoutDispatchBand';
 import { DynamicBackdrop } from '../components/DynamicBackdrop';
 import { HeroSection } from '../components/HeroSection';
 import { HowItWorksSection } from '../components/HowItWorksSection';
+import { SlantedPillarsShowcase } from '../components/SlantedPillarsShowcase';
+import { VehicleCategoriesBand } from '../components/VehicleCategoriesBand';
 import {
   EASE_LUXURY,
   KineticCounter,
@@ -82,7 +83,6 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
     SERVICES.findIndex((s) => s.id === activeServiceId)
   );
   const activeService = SERVICES[activeIndex];
-  const secondaryService = SERVICES[(activeIndex + 1) % SERVICES.length];
 
   const cycleService = (delta: number) => {
     const nextIdx = (activeIndex + delta + SERVICES.length) % SERVICES.length;
@@ -156,275 +156,201 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          {/* Header Row */}
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <ScrollReveal className="max-w-2xl">
+          {/* Header Row — compact */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <ScrollReveal className="max-w-xl">
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#0D4EDB] to-[#F5B82E]" />
                 <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0D4EDB]">
-                  Especialidades · Flota 24/7
+                  Flota 24/7
                 </p>
               </div>
-              <h2 className="mt-3 font-display text-[clamp(2rem,4.2vw,3.25rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#06183A]">
-                La solución exacta para tu{' '}
+              <h2 className="mt-2 font-display text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#06183A]">
+                Nuestras{' '}
                 <span className="bg-gradient-to-r from-[#0D4EDB] to-[#07193B] bg-clip-text text-transparent">
-                  emergencia.
+                  especialidades.
                 </span>
               </h2>
             </ScrollReveal>
 
-            <div className="flex items-center gap-3">
-              {/* Flanked carousel quick arrows */}
-              <div className="hidden items-center gap-2 sm:flex">
-                <button
-                  type="button"
-                  onClick={() => cycleService(-1)}
-                  aria-label="Especialidad anterior"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/90 bg-white text-[#07193B] shadow-sm transition-all hover:border-[#0D4EDB] hover:bg-[#07193B] hover:text-white active:scale-95"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => cycleService(1)}
-                  aria-label="Siguiente especialidad"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/90 bg-white text-[#07193B] shadow-sm transition-all hover:border-[#0D4EDB] hover:bg-[#07193B] hover:text-white active:scale-95"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => cycleService(-1)}
+                aria-label="Especialidad anterior"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#07193B]/6 text-[#07193B] transition-all hover:bg-[#07193B] hover:text-white active:scale-95"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => cycleService(1)}
+                aria-label="Siguiente especialidad"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#07193B]/6 text-[#07193B] transition-all hover:bg-[#07193B] hover:text-white active:scale-95"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
               <button
                 type="button"
                 onClick={() => onNavigate('servicios')}
-                className="group inline-flex w-fit items-center gap-2 rounded-full border border-[#0D4EDB]/25 bg-white px-5 py-2.5 font-display text-[13.5px] font-bold text-[#0D4EDB] shadow-sm transition-all hover:border-[#0D4EDB] hover:bg-[#0D4EDB] hover:text-white"
+                className="group ml-1 inline-flex items-center gap-1.5 font-display text-[13.5px] font-bold text-[#0D4EDB] transition-colors hover:text-[#07193B]"
               >
-                Ver catálogo completo
+                Ver todo
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
             </div>
           </div>
 
-          {/* Architectural capsule tab rail */}
-          <div className="relative mt-8">
-            <div
-              role="tablist"
-              aria-label="Seleccionar especialidad"
-              className="no-scrollbar inline-flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-slate-200/90 bg-white/90 p-1.5 pr-8 shadow-[0_12px_32px_-18px_rgba(7,25,59,0.25)] backdrop-blur-md sm:pr-1.5"
-            >
-              {SERVICES.map((svc, idx) => {
-                const isActive = svc.id === activeServiceId;
-                return (
-                  <button
-                    key={svc.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveServiceId(svc.id)}
-                    className={`relative shrink-0 rounded-full px-4 py-2 text-[13px] font-bold whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#0D4EDB] sm:px-5 sm:py-2.5 sm:text-[13.5px] ${
-                      isActive ? 'text-white' : 'text-slate-600 hover:text-[#07193B]'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="home-showcase-tab"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#07193B] to-[#0D4EDB] shadow-[0_8px_20px_-6px_rgba(13,78,219,0.65)]"
-                      />
-                    )}
-                    <span className="relative z-10 inline-flex items-center gap-1.5">
-                      <span
-                        className={`font-mono text-[10px] ${
-                          isActive ? 'text-[#FFE07D]' : 'text-slate-400'
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <span className={isActive ? 'text-white' : 'text-slate-700'}>
-                        {svc.shortTitle}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#F4F7FC] to-transparent sm:hidden"
-            />
-          </div>
+          {/* Luxury Fixed-Height Editorial Photo Showcase (zero clipping, pixel-aligned) */}
+          <div className="mt-7 grid gap-4 lg:h-[500px] lg:grid-cols-12 lg:gap-5">
+            {/* LEFT (8 cols): Active Hero Photograph */}
+            <div className="group relative h-[360px] overflow-hidden rounded-[2rem] bg-[#06183A] shadow-[0_30px_70px_-24px_rgba(4,14,34,0.52)] ring-1 ring-[#0D4EDB]/15 sm:h-[440px] lg:col-span-8 lg:h-full">
+              {/* Subtle animated gold top accent line */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[3px] bg-gradient-to-r from-[#0D4EDB] via-[#FFE07D] to-[#0D4EDB] opacity-80"
+              />
 
-          {/* Layered Sculpted-Mask Editorial Showcase */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeService.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.24, ease: EASE_LUXURY }}
-              className="mt-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-14"
-            >
-              {/* LEFT: Multi-Layer Organic Masked Visual Composition */}
-              <div className="relative pb-6 lg:col-span-7 lg:pb-8 lg:pr-4">
-                {/* Ambient glow behind mask */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-4 rounded-full bg-gradient-to-tr from-[#0D4EDB]/20 via-transparent to-[#F5B82E]/22 blur-3xl"
-                />
-
-                {/* Offset sculpted cobalt-to-gold backplate silhouette */}
-                <div
-                  aria-hidden="true"
-                  style={{ clipPath: 'url(#showcaseBackplateMask)' }}
-                  className="pointer-events-none absolute inset-x-3 bottom-2 top-3 translate-x-2 translate-y-2 bg-gradient-to-br from-[#0D4EDB] via-[#07193B] to-[#F5B82E] opacity-90 lg:inset-x-0 lg:right-0 lg:left-4 lg:bottom-3 lg:top-4"
-                />
-
-                {/* Decorative diagonal chamfer stroke */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-2 top-10 z-20 hidden h-20 w-1.5 rounded-full bg-gradient-to-b from-[#FFE07D] via-[#F5B82E] to-transparent shadow-[0_0_20px_rgba(245,184,46,0.7)] sm:block"
-                />
-
-                {/* PRIMARY Masked Photograph */}
-                <div
-                  style={{ clipPath: 'url(#showcaseMainMask)' }}
-                  className="group relative aspect-[16/10] w-full overflow-hidden bg-[#06183A] shadow-[0_32px_70px_-24px_rgba(4,14,34,0.55)]"
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeService.id}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.985 }}
+                  transition={{ duration: 0.42, ease: EASE_LUXURY }}
+                  className="absolute inset-0"
                 >
-                  <motion.img
-                    key={activeService.image}
-                    initial={{ scale: 1.08 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.72, ease: EASE_LUXURY }}
+                  <img
                     src={activeService.image}
                     alt={activeService.imageAlt}
                     width={1200}
                     height={750}
                     loading="eager"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
                   />
-                  {/* Luxury dual-tone diagonal vignette */}
+
+                  {/* Deep luxury dual gradient so bottom copy is always razor crisp */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(4,16,41,0.36)_0%,transparent_38%,rgba(4,16,41,0.62)_100%)]"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,14,34,0.22)_0%,rgba(4,14,34,0.04)_42%,rgba(3,11,29,0.92)_100%)]"
                   />
-                </div>
 
-                {/* Floating top-left telemetry glass badge */}
-                <div className="absolute left-3 top-3 z-30 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#041029]/82 px-3.5 py-1.5 shadow-xl backdrop-blur-xl sm:left-5 sm:top-5">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-85" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                  </span>
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white sm:text-[10.5px]">
-                    0{activeIndex + 1} · {activeService.shortTitle} · 24/7
-                  </span>
-                </div>
-
-                {/* Overlapping secondary masked preview inset (next specialty!) */}
-                <button
-                  type="button"
-                  onClick={() => setActiveServiceId(secondaryService.id)}
-                  title={`Ver ${secondaryService.title}`}
-                  className="group absolute -bottom-1 left-4 z-30 hidden items-center gap-2.5 rounded-2xl border border-white/70 bg-white/95 p-1.5 pr-4 shadow-[0_18px_40px_-14px_rgba(4,14,34,0.45)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 sm:flex"
-                >
+                  {/* Specular light sweep on hover */}
                   <div
-                    style={{ clipPath: 'url(#showcaseInsetMask)' }}
-                    className="h-12 w-16 overflow-hidden bg-[#06183A]"
-                  >
-                    <img
-                      src={secondaryService.image}
-                      alt={secondaryService.imageAlt}
-                      width={128}
-                      height={96}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                  </div>
-                  <div className="text-left leading-tight">
-                    <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#0D4EDB]">
-                      Siguiente →
-                    </span>
-                    <span className="font-display text-[12.5px] font-extrabold text-[#06183A]">
-                      {secondaryService.shortTitle}
-                    </span>
-                  </div>
-                </button>
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-y-10 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/18 to-transparent transition-all duration-[900ms] ease-out group-hover:left-[145%]"
+                  />
+                </motion.div>
+              </AnimatePresence>
 
-                {/* Sculpted gold price pill tucked cleanly at the diagonal bottom-right notch */}
-                <div className="absolute bottom-2 right-2 z-30 rounded-full border-2 border-[#F4F7FC] bg-gradient-to-r from-[#FFE07D] via-[#F5B82E] to-[#E29B0D] px-4 py-2 font-mono text-[11px] font-extrabold text-[#06132B] shadow-[0_12px_28px_-8px_rgba(245,184,46,0.75)] sm:bottom-3 sm:right-3 sm:px-5 sm:py-2.5 sm:text-[12px]">
-                  {activeService.referenceLabel}
-                </div>
+              {/* Top-left clean minimal index */}
+              <div className="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white/95 drop-shadow sm:left-7 sm:top-6">
+                <span className="text-[#FFE07D]">0{activeIndex + 1}</span>
+                <span className="h-[1px] w-5 bg-white/50" />
+                <span>0{SERVICES.length}</span>
               </div>
 
-              {/* RIGHT: Refined Editorial Spec Panel */}
-              <div className="relative lg:col-span-5">
-                <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0D4EDB]">
-                  <span className="rounded-md bg-[#0D4EDB]/10 px-2 py-0.5">
-                    0{activeIndex + 1} / 0{SERVICES.length}
-                  </span>
-                  <span className="text-slate-400">·</span>
-                  <span className="text-slate-600">Servicio Especializado</span>
-                </div>
+              {/* Bottom editorial overlay — zero clipping, crisp glass CTAs */}
+              <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-7 lg:p-8">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeService.id}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3, ease: EASE_LUXURY }}
+                    className="max-w-md"
+                  >
+                    <span className="inline-block rounded-full border border-[#FFE07D]/45 bg-[#06183A]/60 px-3 py-1 font-mono text-[11px] font-bold text-[#FFE07D] backdrop-blur-md">
+                      {activeService.referenceLabel}
+                    </span>
+                    <h3 className="mt-2 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.025em] text-white drop-shadow sm:text-3xl lg:text-[34px]">
+                      {activeService.title}
+                    </h3>
+                  </motion.div>
+                </AnimatePresence>
 
-                <h3 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.025em] text-[#06183A] sm:text-[38px] sm:leading-[1.05]">
-                  {activeService.title}
-                </h3>
-
-                <p className="mt-4 text-[15.5px] leading-[1.68] text-slate-600">
-                  {activeService.summary}
-                </p>
-
-                {/* Numbered hairline architectural rows (zero plain boring bullets!) */}
-                <ol className="mt-6 divide-y divide-slate-200/90 border-y border-slate-200/90">
-                  {activeService.includes.map((point, idx) => (
-                    <li
-                      key={point}
-                      className="group/row flex items-start gap-3.5 py-3.5 transition-colors hover:bg-white/60"
-                    >
-                      <span className="mt-0.5 font-mono text-[11px] font-bold text-[#0D4EDB] transition-transform duration-200 group-hover/row:translate-x-0.5">
-                        0{idx + 1}
-                      </span>
-                      <span className="text-[14px] font-semibold leading-snug text-slate-800">
-                        {point}
-                      </span>
-                      <Check
-                        className="ml-auto mt-0.5 h-4 w-4 shrink-0 text-[#D49310]"
-                        aria-hidden="true"
-                      />
-                    </li>
-                  ))}
-                </ol>
-
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="flex shrink-0 flex-wrap items-center gap-2.5">
                   <a
                     href={buildWhatsAppUrl(
                       `Hola SERVIGRUAS, necesito el servicio de: ${activeService.title}.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-whatsapp-luxury inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[14px] font-extrabold whitespace-nowrap"
+                    className="btn-whatsapp-luxury inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-extrabold whitespace-nowrap shadow-lg"
                   >
-                    <MessageCircle className="h-4.5 w-4.5 stroke-[2.3]" aria-hidden="true" />
-                    Solicitar ahora
+                    <MessageCircle className="h-4 w-4 stroke-[2.3]" aria-hidden="true" />
+                    Solicitar
                   </a>
                   <button
                     type="button"
                     onClick={() => onSelectService(activeService.id)}
-                    className="rounded-full border border-slate-300 bg-white px-6 py-3.5 text-[14px] font-bold text-[#07193B] shadow-sm transition-all hover:border-[#07193B] hover:bg-[#07193B] hover:text-white"
+                    className="rounded-full border border-white/30 bg-white/15 px-5 py-2.5 text-[13.5px] font-bold text-white backdrop-blur-md transition-all duration-200 hover:border-white hover:bg-white hover:text-[#07193B]"
                   >
-                    Calcular tarifa
+                    Tarifa
                   </button>
                 </div>
-
-                <p className="mt-4 font-mono text-[10.5px] text-slate-500">
-                  *Valor referencial inicial; confirmado antes de despachar la unidad.
-                </p>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+
+            {/* RIGHT (4 cols): 3 Pixel-Aligned Interactive Switcher Cards */}
+            <div className="grid grid-cols-3 gap-3 lg:col-span-4 lg:flex lg:h-full lg:flex-col lg:gap-3.5">
+              {SERVICES.filter((svc) => svc.id !== activeServiceId).map((svc, listIdx) => {
+                const idx = SERVICES.findIndex((item) => item.id === svc.id);
+                return (
+                  <motion.button
+                    key={svc.id}
+                    type="button"
+                    initial={{ opacity: 0, x: 18 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, delay: listIdx * 0.06, ease: EASE_LUXURY }}
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.985 }}
+                    onClick={() => setActiveServiceId(svc.id)}
+                    className="group relative aspect-[4/3] min-h-0 w-full overflow-hidden rounded-[1.35rem] bg-[#06183A] text-left shadow-[0_16px_36px_-18px_rgba(4,14,34,0.48)] ring-1 ring-slate-900/10 outline-none transition-shadow duration-300 hover:shadow-[0_24px_48px_-16px_rgba(13,78,219,0.42)] hover:ring-[#F5B82E]/70 focus-visible:ring-2 focus-visible:ring-[#0D4EDB] lg:aspect-auto lg:flex-1"
+                  >
+                    <img
+                      src={svc.image}
+                      alt={svc.imageAlt}
+                      width={600}
+                      height={360}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030B1D]/90 via-[#041029]/22 to-transparent transition-opacity duration-300 group-hover:via-[#041029]/10"
+                    />
+                    {/* Gold sheen line sweeping bottom edge on hover */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#FFE07D] via-[#F5B82E] to-[#0D4EDB] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-3 sm:p-4">
+                      <div>
+                        <span className="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#FFE07D]">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-display text-[13px] font-extrabold leading-tight text-white drop-shadow sm:text-[16px]">
+                          {svc.shortTitle}
+                        </span>
+                      </div>
+                      <span className="hidden h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-[#FFE07D] group-hover:text-[#06132B] sm:flex">
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 4. Signature Night Flatbed 3-Step Protocol */}
+      {/* 4. Diagonal Slash Vehicle Categories Showcase */}
+      <VehicleCategoriesBand />
+
+      {/* 5. Signature Night Flatbed 3-Step Protocol */}
       <HowItWorksSection />
 
       {/* 5. Animated Authority Metrics Ribbon */}
@@ -509,7 +435,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                   </div>
                   <button
                     type="button"
-                    onClick={() => onNavigate('cobertura')}
+                    onClick={() => onNavigate('contacto')}
                     className="btn-signal-gold mt-7 inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13.5px] font-extrabold"
                   >
                     Ver todas las zonas y rutas
@@ -627,7 +553,10 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
         </div>
       </section>
 
-      {/* 7. Signature Pop-Out / Breakout Tow Truck Dispatch Band */}
+      {/* 7. Diagonal 5-Blade 3D Masked Pillars Showcase */}
+      <SlantedPillarsShowcase onSelectService={onSelectService} />
+
+      {/* 8. Signature Pop-Out / Breakout Tow Truck Dispatch Band */}
       <div className="overflow-x-clip">
         <BreakoutDispatchBand />
       </div>
