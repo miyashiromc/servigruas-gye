@@ -202,9 +202,9 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
           </div>
 
           {/* Luxury Fixed-Height Editorial Photo Showcase (zero clipping, pixel-aligned) */}
-          <div className="mt-7 grid gap-4 lg:h-[500px] lg:grid-cols-12 lg:gap-5">
+          <div className="mt-7 grid gap-4 lg:grid-cols-12 lg:gap-5">
             {/* LEFT (8 cols): Active Hero Photograph */}
-            <div className="group relative h-[360px] overflow-hidden rounded-[2rem] bg-[#06183A] shadow-[0_30px_70px_-24px_rgba(4,14,34,0.52)] ring-1 ring-[#0D4EDB]/15 sm:h-[440px] lg:col-span-8 lg:h-full">
+            <div className="group relative h-[360px] overflow-hidden rounded-[2rem] bg-[#06183A] shadow-[0_30px_70px_-24px_rgba(4,14,34,0.52)] ring-1 ring-[#0D4EDB]/15 sm:h-[440px] lg:col-span-8 lg:h-[500px]">
               {/* Subtle animated gold top accent line */}
               <div
                 aria-hidden="true"
@@ -294,7 +294,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
             </div>
 
             {/* RIGHT (4 cols): 3 Pixel-Aligned Interactive Switcher Cards */}
-            <div className="grid grid-cols-3 gap-3 lg:col-span-4 lg:flex lg:h-full lg:flex-col lg:gap-3.5">
+            <div className="grid grid-cols-3 gap-3 lg:col-span-4 lg:h-[500px] lg:grid-cols-1 lg:grid-rows-3 lg:gap-3.5">
               {SERVICES.filter((svc) => svc.id !== activeServiceId).map((svc, listIdx) => {
                 const idx = SERVICES.findIndex((item) => item.id === svc.id);
                 return (
@@ -307,7 +307,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                     whileHover={{ y: -3 }}
                     whileTap={{ scale: 0.985 }}
                     onClick={() => setActiveServiceId(svc.id)}
-                    className="group relative aspect-[4/3] min-h-0 w-full overflow-hidden rounded-[1.35rem] bg-[#06183A] text-left shadow-[0_16px_36px_-18px_rgba(4,14,34,0.48)] ring-1 ring-slate-900/10 outline-none transition-shadow duration-300 hover:shadow-[0_24px_48px_-16px_rgba(13,78,219,0.42)] hover:ring-[#F5B82E]/70 focus-visible:ring-2 focus-visible:ring-[#0D4EDB] lg:aspect-auto lg:flex-1"
+                    className="group relative aspect-[4/3] min-h-0 w-full overflow-hidden rounded-[1.35rem] bg-[#06183A] text-left shadow-[0_16px_36px_-18px_rgba(4,14,34,0.48)] ring-1 ring-slate-900/10 outline-none transition-shadow duration-300 hover:shadow-[0_24px_48px_-16px_rgba(13,78,219,0.42)] hover:ring-[#F5B82E]/70 focus-visible:ring-2 focus-visible:ring-[#0D4EDB] lg:aspect-auto lg:h-full"
                   >
                     <img
                       src={svc.image}
@@ -315,7 +315,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                       width={600}
                       height={360}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     />
                     <div
                       aria-hidden="true"
