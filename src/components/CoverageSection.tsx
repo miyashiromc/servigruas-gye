@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react';
 import { COVERAGE_ZONES, type ZoneId } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/dispatch';
+import { DynamicBackdrop } from './DynamicBackdrop';
 import { ScrollReveal } from './MotionPrimitives';
 
 interface CoverageSectionProps {
@@ -22,8 +23,7 @@ export function CoverageSection({ selectedZoneId, onSelectZone }: CoverageSectio
       id="cobertura"
       className="relative scroll-mt-[74px] overflow-hidden bg-[#06183A] py-20 text-white sm:py-28"
     >
-      <div className="bg-royal-grid pointer-events-none absolute inset-0 opacity-70" />
-      <div className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-[#0D4EDB]/25 blur-[130px]" />
+      <DynamicBackdrop variant="royal" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <ScrollReveal className="grid gap-6 lg:grid-cols-12 lg:items-end">

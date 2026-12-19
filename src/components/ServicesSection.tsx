@@ -33,7 +33,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section
       id="servicios"
-      className="relative scroll-mt-[74px] bg-[#F6F8FC] pb-24 pt-14 text-[#07193B] sm:pb-32 sm:pt-20"
+      className="bg-alabaster-mesh relative scroll-mt-[74px] pb-24 pt-14 text-[#07193B] sm:pb-32 sm:pt-20"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Centered flagship heading matching original reference */}

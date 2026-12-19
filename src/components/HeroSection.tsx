@@ -80,10 +80,18 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
           aria-hidden="true"
           className="absolute inset-0 bg-[#041029]/38 lg:hidden"
         />
-        {/* Subtle warm gold ambient horizon glow */}
+        {/* Animated warm gold ambient horizon glow + diagonal light sweep */}
         <div
           aria-hidden="true"
-          className="absolute -left-24 top-1/3 h-96 w-96 rounded-full bg-[#F5B82E]/[0.09] blur-[130px]"
+          className="animate-aurora-a absolute -left-24 top-1/4 h-[440px] w-[440px] rounded-full bg-[#F5B82E]/[0.13] blur-[130px]"
+        />
+        <div
+          aria-hidden="true"
+          className="animate-aurora-b absolute right-1/4 bottom-0 h-80 w-80 rounded-full bg-[#1D68FF]/22 blur-[125px]"
+        />
+        <div
+          aria-hidden="true"
+          className="animate-beam-sweep absolute inset-y-0 left-0 w-80 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent"
         />
       </div>
 

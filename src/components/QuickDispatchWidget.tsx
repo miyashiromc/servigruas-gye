@@ -129,7 +129,7 @@ export function QuickDispatchWidget({
   return (
     <section
       id="cotizador"
-      className="relative scroll-mt-[74px] overflow-hidden bg-[#F6F8FC] py-20 text-[#07193B] sm:py-28 lg:py-32"
+      className="bg-alabaster-mesh relative scroll-mt-[74px] overflow-hidden py-20 text-[#07193B] sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <ScrollReveal className="max-w-2xl">

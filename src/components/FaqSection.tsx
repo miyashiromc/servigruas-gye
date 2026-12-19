@@ -10,7 +10,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-[74px] bg-[#F6F8FC] py-20 text-[#07193B] sm:py-28"
+      className="bg-alabaster-mesh scroll-mt-[74px] py-20 text-[#07193B] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">

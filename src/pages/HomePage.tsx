@@ -11,6 +11,7 @@ import {
   Phone,
   Star,
 } from 'lucide-react';
+import { DynamicBackdrop } from '../components/DynamicBackdrop';
 import { HeroSection } from '../components/HeroSection';
 import { HowItWorksSection } from '../components/HowItWorksSection';
 import {
@@ -113,8 +114,9 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
       </div>
 
       {/* 3. Interactive "Elige tu Emergencia" Editorial Split Showcase (Zero Generic Card Grids!) */}
-      <section className="relative bg-[#F6F8FC] py-20 text-[#07193B] sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <section className="relative overflow-hidden bg-[#F4F7FC] py-20 text-[#07193B] sm:py-28">
+        <DynamicBackdrop variant="light" />
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <ScrollReveal className="max-w-2xl">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0D4EDB]">
@@ -294,9 +296,10 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
       {/* 5. Animated Authority Metrics Ribbon */}
       <section
         aria-label="Indicadores operativos"
-        className="relative border-y border-blue-200/15 bg-gradient-to-r from-[#040E22] via-[#092356] to-[#040E22] py-14 text-white sm:py-16"
+        className="relative overflow-hidden border-y border-blue-200/15 bg-gradient-to-r from-[#040E22] via-[#092356] to-[#040E22] py-14 text-white sm:py-16"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <DynamicBackdrop variant="royal" showBeam />
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 md:divide-x md:divide-blue-200/15">
             {AUTHORITY_METRICS.map((metric, idx) => (
               <ScrollReveal
@@ -317,8 +320,9 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
       </section>
 
       {/* 6. Editorial Bento Showcase (Coverage Photo Panel + Rate Console + Testimonials) */}
-      <section className="relative bg-[#F6F8FC] py-20 text-[#07193B] sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <section className="relative overflow-hidden bg-[#F4F7FC] py-20 text-[#07193B] sm:py-28">
+        <DynamicBackdrop variant="light" />
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <MaskReveal from="bottom" className="mb-12 max-w-2xl">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0D4EDB]">
               Cobertura, Tarifas y Confianza
@@ -478,8 +482,8 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
 
       {/* 7. Monumental Closing Emergency Banner */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#040E22] via-[#071D49] to-[#0B2F75] py-16 text-white sm:py-20">
-        <div className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-[#F5B82E]/12 blur-[120px]" />
-        <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:px-10">
+        <DynamicBackdrop variant="royal" showBeam />
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:px-10">
           <ScrollReveal direction="right">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE07D]">
               Despacho Inmediato · 24/7

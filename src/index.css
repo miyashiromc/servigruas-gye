@@ -213,6 +213,91 @@ input[type='range'].gauge-slider::-moz-range-thumb {
   animation-play-state: paused;
 }
 
+/* Luxury GPU-only dynamic background choreography */
+@keyframes aurora-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(6%, -5%, 0) scale(1.12);
+    opacity: 0.95;
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-7%, 6%, 0) scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+@keyframes beam-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  55% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-aurora-a {
+  will-change: transform, opacity;
+  animation: aurora-drift-a 16s ease-in-out infinite;
+}
+
+.animate-aurora-b {
+  will-change: transform, opacity;
+  animation: aurora-drift-b 20s ease-in-out infinite;
+}
+
+.animate-beam-sweep {
+  will-change: transform, opacity;
+  animation: beam-sweep 11s ease-in-out infinite;
+}
+
+/* Subtle dot/grid texture for crisp dynamic alabaster sections */
+.bg-alabaster-mesh {
+  background-color: #F4F7FC;
+  background-image:
+    radial-gradient(rgba(13, 78, 219, 0.085) 1px, transparent 1px),
+    radial-gradient(circle at 12% 18%, rgba(13, 78, 219, 0.06), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(245, 184, 46, 0.09), transparent 45%);
+  background-size: 28px 28px, 100% 100%, 100% 100%;
+}
+
+/* Sleek subtle speed-line grain for dark automotive sections */
+.bg-royal-speedlines {
+  background-image:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 44%,
+      rgba(147, 197, 253, 0.04) 44.5%,
+      rgba(147, 197, 253, 0.04) 45%,
+      transparent 45.5%,
+      transparent 74%,
+      rgba(245, 184, 46, 0.05) 74.4%,
+      rgba(245, 184, 46, 0.05) 74.9%,
+      transparent 75.3%
+    ),
+    linear-gradient(to right, rgba(147, 197, 253, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

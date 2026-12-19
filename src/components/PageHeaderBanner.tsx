@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import type { PageId } from '../utils/router';
+import { DynamicBackdrop } from './DynamicBackdrop';
 import { EASE_LUXURY } from './MotionPrimitives';
 
 interface PageHeaderBannerProps {
@@ -24,10 +25,8 @@ export function PageHeaderBanner({
 }: PageHeaderBannerProps) {
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#040E22] via-[#071D49] to-[#0B2F75] pb-20 pt-28 text-white sm:pb-24 sm:pt-32">
-      {/* Subtle cobalt & gold ambient glows */}
-      <div className="bg-royal-grid pointer-events-none absolute inset-0 opacity-60" />
-      <div className="pointer-events-none absolute -left-20 top-12 h-72 w-72 rounded-full bg-[#1D68FF]/22 blur-[120px]" />
-      <div className="pointer-events-none absolute right-0 top-1/3 h-64 w-64 rounded-full bg-[#F5B82E]/12 blur-[120px]" />
+      {/* Dynamic Royal Navy aurora & light sweep */}
+      <DynamicBackdrop variant="royal" showBeam />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Breadcrumb */}

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Phone, ShieldCheck } from 'lucide-react';
 import { BUSINESS, PROCESS_STEPS, SAFETY_STANDARDS } from '../config/business';
+import { DynamicBackdrop } from './DynamicBackdrop';
 import { EASE_LUXURY, ScrollReveal } from './MotionPrimitives';
 
 export function HowItWorksSection() {
@@ -45,9 +46,8 @@ export function HowItWorksSection() {
         </defs>
       </svg>
 
-      {/* Atmospheric blue/gold light blooms */}
-      <div className="pointer-events-none absolute left-10 top-1/3 h-80 w-80 rounded-full bg-[#1D68FF]/20 blur-[120px]" />
-      <div className="pointer-events-none absolute right-10 bottom-20 h-72 w-72 rounded-full bg-[#F5B82E]/12 blur-[120px]" />
+      {/* Dynamic Royal Navy aurora + speed-lines backdrop */}
+      <DynamicBackdrop variant="royal" showBeam />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
