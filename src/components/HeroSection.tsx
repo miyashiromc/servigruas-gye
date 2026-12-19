@@ -53,7 +53,7 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
     <section
       ref={sectionRef}
       id="inicio"
-      className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#041029] text-white lg:min-h-[780px] xl:min-h-[840px]"
+      className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#041029] text-white lg:min-h-[700px] xl:min-h-[750px]"
     >
       {/* Full-bleed edge-to-edge background photography (from y=0 behind header!) */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -66,10 +66,10 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
           fetchPriority="high"
           className="h-full w-full object-cover object-[68%_center] sm:object-[64%_center] lg:object-[72%_46%]"
         />
-        {/* Luxury directional Royal Navy cinema scrim (zero harsh cut line!) */}
+        {/* Luxury directional Royal Navy cinema scrim (stronger mid-left contrast over fender!) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(95deg,rgba(4,16,41,0.96)_0%,rgba(6,22,54,0.88)_36%,rgba(8,30,72,0.52)_62%,rgba(4,16,41,0.18)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(95deg,rgba(4,16,41,0.97)_0%,rgba(6,22,54,0.92)_44%,rgba(8,30,72,0.58)_65%,rgba(4,16,41,0.16)_100%)]"
         />
         <div
           aria-hidden="true"
@@ -95,10 +95,10 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
         />
       </div>
 
-      {/* Main Content */}
+      {/* Main Content — calibrated so gold curve + Marquee peek at bottom of 1440x900 */}
       <motion.div
         style={{ y: copyY, willChange: 'transform' }}
-        className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 pt-28 sm:px-8 sm:pb-32 sm:pt-32 lg:px-10 lg:pb-36 lg:pt-36"
+        className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 pt-24 sm:px-8 sm:pb-24 sm:pt-28 lg:px-10 lg:pb-24 lg:pt-28"
       >
         <div className="max-w-2xl">
           <motion.div
@@ -120,7 +120,7 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.54, delay: 0.06, ease: EASE_LUXURY }}
-            className="mt-6 font-display text-[clamp(2.55rem,5.8vw,4.9rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-white [text-shadow:_0_4px_24px_rgba(4,12,32,0.55)]"
+            className="mt-5 font-display text-[clamp(2.35rem,5.4vw,4.55rem)] font-extrabold leading-[0.99] tracking-[-0.03em] text-white [text-shadow:_0_4px_24px_rgba(4,12,32,0.6)]"
           >
             Auxilio vial de{' '}
             <span className="gold-gradient-text block sm:inline">respuesta inmediata.</span>
@@ -130,7 +130,7 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.14, ease: EASE_LUXURY }}
-            className="mt-6 max-w-xl text-[16px] leading-[1.68] text-[#D7E3F8] sm:text-[18px]"
+            className="mt-4 max-w-xl text-[15.5px] leading-[1.64] text-[#DCE6F9] sm:mt-5 sm:text-[17.5px]"
           >
             Grúas de plataforma hidráulica sin arrastre, rescate en carretera y asistencia
             ligera en Guayaquil, Samborondón, Daule, Durán y todo el Ecuador.
@@ -141,7 +141,7 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.22, ease: EASE_LUXURY }}
-            className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+            className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center sm:gap-3.5"
           >
             <a
               href={emergencyWhatsAppUrl}
@@ -172,9 +172,9 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.46, delay: 0.3, ease: EASE_LUXURY }}
-            className="mt-8"
+            className="mt-6"
           >
-            <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A8BFE5]">
+            <p className="mb-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#CBD9F2] [text-shadow:_0_1px_10px_rgba(4,12,32,0.85)]">
               ¿Qué necesitas ahora? Respuesta directa:
             </p>
             <div className="flex flex-wrap gap-2">
@@ -184,7 +184,7 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
                   href={buildWhatsAppUrl(item.msg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-medium text-[#E6EEFC] backdrop-blur-md transition-all duration-200 hover:border-[#F5B82E]/70 hover:bg-[#F5B82E]/20 hover:text-[#FFE99E]"
+                  className="rounded-full border border-white/20 bg-[#041029]/60 px-3.5 py-1.5 text-[12px] font-medium text-[#EFF4FD] backdrop-blur-md transition-all duration-200 hover:border-[#F5B82E]/70 hover:bg-[#F5B82E]/22 hover:text-[#FFE99E]"
                 >
                   {item.label}
                 </a>
@@ -197,7 +197,7 @@ export function HeroSection({ onNavigateTarifas }: HeroSectionProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.38 }}
-            className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-white/14 pt-5 text-[12.5px] font-medium text-[#D7E3F8]"
+            className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/22 pt-4 text-[12.5px] font-medium text-[#E6EEFC]"
           >
             {TRUST_ITEMS.map(({ icon: Icon, text }) => (
               <span key={text} className="inline-flex items-center gap-2">

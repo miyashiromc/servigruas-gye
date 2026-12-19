@@ -20,7 +20,7 @@ export function HowItWorksSection() {
     <section
       ref={sectionRef}
       id="como-funciona"
-      className="relative scroll-mt-[74px] overflow-hidden bg-gradient-to-br from-[#040E22] via-[#071B42] to-[#0A2660] pb-24 pt-24 text-white sm:pb-32 sm:pt-32"
+      className="relative scroll-mt-[74px] overflow-hidden bg-gradient-to-br from-[#040E22] via-[#071B42] to-[#0A2660] pb-16 pt-20 text-white sm:pb-20 sm:pt-24"
     >
       {/* Top swept gold + cobalt wave from Alabaster Services section (matches reference!) */}
       <svg
@@ -51,7 +51,7 @@ export function HowItWorksSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: Signature dark night studio flatbed with parallax */}
+          {/* Left: Signature dark night studio flatbed with parallax + balanced spec pill */}
           <ScrollReveal direction="right" className="lg:col-span-6">
             <div className="relative">
               <div className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-[#0D4EDB]/25 via-transparent to-[#F5B82E]/15 blur-2xl" />
@@ -64,6 +64,20 @@ export function HowItWorksSection() {
                 loading="lazy"
                 className="relative w-full rounded-[2rem] border border-blue-200/15 shadow-[0_32px_80px_-24px_rgba(2,8,23,0.95)]"
               />
+              <div className="relative mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-blue-200/15 bg-[#041029]/65 px-5 py-3 text-[12px] font-medium text-[#DBE6FA] backdrop-blur-md">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F5B82E]" />
+                  Baliza ámbar y señalización
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+                  Winche controlado
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Seguimiento WhatsApp
+                </span>
+              </div>
             </div>
           </ScrollReveal>
 
@@ -124,7 +138,7 @@ export function HowItWorksSection() {
         </div>
 
         {/* Hairline 4-column Safety Standards row */}
-        <div className="mt-20 border-t border-blue-200/15 pt-12">
+        <div className="mt-14 border-t border-blue-200/15 pt-10">
           <ScrollReveal className="mb-8 flex items-center justify-center gap-2.5">
             <ShieldCheck className="h-5 w-5 text-[#FFD966]" aria-hidden="true" />
             <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DBE6FA]">

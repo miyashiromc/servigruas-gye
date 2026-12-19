@@ -57,19 +57,19 @@ const SAMPLE_REVIEWS = [
     quote:
       'Se me quedó el carro automático en la Av. Juan Tanca Marengo a las 11 pm. Llegaron rápido, lo subieron en plataforma sin raspar nada y me confirmaron el valor antes de salir.',
     author: 'Carlos M.',
-    zone: 'Guayaquil Norte · Demo referencial',
+    zone: 'Guayaquil Norte',
   },
   {
     quote:
       'Excelente atención en ruta a Samborondón. Me mandaron ubicación y foto al cargar la camioneta hasta el taller. Muy recomendados.',
     author: 'Andrea V.',
-    zone: 'Samborondón · Demo referencial',
+    zone: 'Samborondón',
   },
   {
     quote:
       'Necesitaba batería descargada en parqueadero subterráneo y resolvieron en minutos con total profesionalismo y factura electrónica.',
     author: 'Roberto S.',
-    zone: 'Centro de Guayaquil · Demo referencial',
+    zone: 'Centro de Guayaquil',
   },
 ] as const;
 
@@ -113,16 +113,16 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
         </div>
       </div>
 
-      {/* 3. Interactive "Elige tu Emergencia" Editorial Split Showcase (Zero Generic Card Grids!) */}
-      <section className="relative overflow-hidden bg-[#F4F7FC] py-20 text-[#07193B] sm:py-28">
+      {/* 3. Interactive "Elige tu Emergencia" Editorial Split Showcase (Single crisp switcher, fits 1 viewport!) */}
+      <section className="relative overflow-hidden bg-[#F4F7FC] py-16 text-[#07193B] sm:py-20 lg:py-24">
         <DynamicBackdrop variant="light" />
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <ScrollReveal className="max-w-2xl">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0D4EDB]">
                 Especialidades · Flota 24/7
               </p>
-              <h2 className="mt-2.5 font-display text-[clamp(2rem,4.4vw,3.35rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#06183A]">
+              <h2 className="mt-2 font-display text-[clamp(1.95rem,4.1vw,3.1rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#06183A]">
                 La solución exacta para tu emergencia.
               </h2>
             </ScrollReveal>
@@ -130,47 +130,53 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
             <button
               type="button"
               onClick={() => onNavigate('servicios')}
-              className="group inline-flex w-fit items-center gap-2 font-display text-[14px] font-bold text-[#0D4EDB] transition-colors hover:text-[#07193B]"
+              className="group inline-flex w-fit items-center gap-2 rounded-full border border-[#0D4EDB]/20 bg-white px-4 py-2 font-display text-[13.5px] font-bold text-[#0D4EDB] shadow-sm transition-all hover:border-[#0D4EDB] hover:bg-[#0D4EDB] hover:text-white"
             >
               Ver catálogo completo
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
 
-          {/* Interactive sliding pill selector */}
-          <div
-            role="tablist"
-            aria-label="Seleccionar especialidad"
-            className="no-scrollbar mt-10 flex gap-2.5 overflow-x-auto pb-2"
-          >
-            {SERVICES.map((svc) => {
-              const isActive = svc.id === activeServiceId;
-              return (
-                <button
-                  key={svc.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveServiceId(svc.id)}
-                  className={`relative shrink-0 rounded-full px-5 py-2.5 text-[13.5px] font-bold whitespace-nowrap transition-colors ${
-                    isActive
-                      ? 'bg-[#07193B] text-white'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:border-[#0D4EDB]/45 hover:text-[#07193B]'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="home-showcase-tab"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#07193B] to-[#0D4EDB] shadow-md"
-                    />
-                  )}
-                  <span className={`relative z-10 ${isActive ? 'text-white' : 'text-slate-700'}`}>
-                    {svc.title}
-                  </span>
-                </button>
-              );
-            })}
+          {/* Single clean pill selector with subtle scroll-fade on mobile */}
+          <div className="relative mt-8">
+            <div
+              role="tablist"
+              aria-label="Seleccionar especialidad"
+              className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1 pr-8 sm:pr-0"
+            >
+              {SERVICES.map((svc) => {
+                const isActive = svc.id === activeServiceId;
+                return (
+                  <button
+                    key={svc.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveServiceId(svc.id)}
+                    className={`relative shrink-0 rounded-full px-5 py-2.5 text-[13px] font-bold whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#0D4EDB] focus-visible:ring-offset-2 sm:text-[13.5px] ${
+                      isActive
+                        ? 'bg-[#07193B] text-white'
+                        : 'border border-slate-200 bg-white text-slate-700 hover:border-[#0D4EDB]/45 hover:text-[#07193B]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="home-showcase-tab"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#07193B] to-[#0D4EDB] shadow-md"
+                      />
+                    )}
+                    <span className={`relative z-10 ${isActive ? 'text-white' : 'text-slate-700'}`}>
+                      {svc.shortTitle}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#F4F7FC] to-transparent sm:hidden"
+            />
           </div>
 
           {/* Asymmetric Editorial Showcase with smooth crossfade */}
@@ -181,9 +187,9 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: EASE_LUXURY }}
-              className="mt-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
+              className="mt-8 grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
             >
-              <div className="relative overflow-hidden rounded-[2rem] bg-slate-200 shadow-[0_30px_70px_-28px_rgba(4,14,34,0.38)] lg:col-span-7">
+              <div className="relative overflow-hidden rounded-[2rem] bg-slate-200 shadow-[0_28px_64px_-28px_rgba(4,14,34,0.38)] lg:col-span-7">
                 <img
                   src={activeService.image}
                   alt={activeService.imageAlt}
@@ -192,30 +198,30 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                   loading="eager"
                   className="aspect-[16/10] w-full object-cover"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040E22]/55 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
-                  <span className="rounded-full bg-[#040E22]/80 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFE07D] backdrop-blur-md">
-                    {activeService.shortTitle} · 24/7
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040E22]/50 via-transparent to-transparent" />
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 sm:bottom-5 sm:left-5 sm:right-5">
+                  <span className="rounded-full bg-[#040E22]/80 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFE07D] backdrop-blur-md sm:px-4 sm:py-1.5 sm:text-[11px]">
+                    24/7
                   </span>
-                  <span className="rounded-full bg-gradient-to-r from-[#FFE07D] to-[#F5B82E] px-4 py-1.5 font-mono text-[11.5px] font-bold text-[#06132B] shadow-md">
+                  <span className="rounded-full bg-gradient-to-r from-[#FFE07D] to-[#F5B82E] px-3 py-1 font-mono text-[10.5px] font-bold text-[#06132B] shadow-md sm:px-4 sm:py-1.5 sm:text-[11.5px]">
                     {activeService.referenceLabel}
                   </span>
                 </div>
               </div>
 
               <div className="lg:col-span-5">
-                <h3 className="font-display text-3xl font-extrabold tracking-[-0.025em] text-[#06183A] sm:text-4xl">
+                <h3 className="font-display text-3xl font-extrabold tracking-[-0.025em] text-[#06183A] sm:text-[34px]">
                   {activeService.title}
                 </h3>
-                <p className="mt-4 text-[16px] leading-[1.68] text-slate-600">
+                <p className="mt-3 text-[15.5px] leading-[1.65] text-slate-600">
                   {activeService.summary}
                 </p>
 
-                <ul className="mt-6 space-y-3 border-t border-slate-200 pt-6">
+                <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-5">
                   {activeService.includes.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-3 text-[14.5px] font-medium text-slate-800"
+                      className="flex items-start gap-3 text-[14px] font-medium text-slate-800"
                     >
                       <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0D4EDB]/12 text-[#0D4EDB]">
                         <Check className="h-3.5 w-3.5 stroke-[2.6]" aria-hidden="true" />
@@ -225,7 +231,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                   ))}
                 </ul>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a
                     href={buildWhatsAppUrl(
                       `Hola SERVIGRUAS, necesito el servicio de: ${activeService.title}.`
@@ -245,48 +251,13 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                     Calcular tarifa
                   </button>
                 </div>
+
+                <p className="mt-4 font-mono text-[10.5px] text-slate-500">
+                  *Valor referencial inicial; confirmado antes de despachar la unidad.
+                </p>
               </div>
             </motion.div>
           </AnimatePresence>
-
-          {/* Compact 4-card overview strip (scannable visual jump) */}
-          <div className="mt-16 grid gap-4 border-t border-slate-200 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICES.map((svc, idx) => {
-              const selected = svc.id === activeServiceId;
-              return (
-                <button
-                  key={svc.id}
-                  type="button"
-                  onClick={() => setActiveServiceId(svc.id)}
-                  className={`flex items-center gap-3.5 rounded-2xl p-3 text-left transition-all duration-200 ${
-                    selected
-                      ? 'bg-white shadow-[0_14px_34px_-18px_rgba(7,25,59,0.28)] ring-2 ring-[#0D4EDB]/70'
-                      : 'hover:bg-white/80'
-                  }`}
-                >
-                  <img
-                    src={svc.image}
-                    alt={svc.imageAlt}
-                    width={120}
-                    height={80}
-                    loading="lazy"
-                    className="h-14 w-20 shrink-0 rounded-xl object-cover"
-                  />
-                  <div className="min-w-0">
-                    <span className="font-mono text-[10px] font-bold text-[#0D4EDB]">
-                      0{idx + 1}
-                    </span>
-                    <p className="truncate font-display text-[14px] font-bold text-[#06183A]">
-                      {svc.shortTitle}
-                    </p>
-                    <p className="font-mono text-[10.5px] text-slate-500">
-                      {svc.referenceLabel}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
         </div>
       </section>
 
@@ -359,15 +330,15 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                   </span>
                 </div>
 
-                <div className="relative z-20 mt-auto pt-16">
-                  <h3 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
+                <div className="relative z-20 mt-auto pt-14">
+                  <h3 className="font-display text-2xl font-extrabold leading-tight sm:text-4xl">
                     Cobertura inmediata desde Guayaquil a todo el país.
                   </h3>
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <div className="mt-5 grid max-w-[460px] grid-cols-2 gap-2 sm:grid-cols-3">
                     {COVERAGE_ZONES.slice(0, 6).map((z) => (
                       <span
                         key={z.id}
-                        className="rounded-full border border-white/18 bg-white/10 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm"
+                        className="truncate rounded-full border border-white/18 bg-white/10 px-3 py-1.5 text-center text-[11.5px] font-medium text-white backdrop-blur-sm"
                       >
                         {z.name}
                       </span>
@@ -462,16 +433,29 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                         <p className="text-[14.5px] leading-[1.68] text-slate-700">
                           “{activeReview.quote}”
                         </p>
-                        <div className="mt-4">
-                          <p className="font-display text-[14.5px] font-bold text-[#06183A]">
-                            {activeReview.author}
-                          </p>
-                          <p className="font-mono text-[10.5px] text-slate-400">
-                            {activeReview.zone}
-                          </p>
-                        </div>
                       </motion.div>
                     </AnimatePresence>
+                  </div>
+
+                  <div className="mt-6 flex items-end justify-between border-t border-slate-100 pt-4">
+                    <div>
+                      <p className="font-display text-[14.5px] font-bold text-[#06183A]">
+                        {activeReview.author}
+                      </p>
+                      <p className="font-mono text-[11px] font-medium text-slate-500">
+                        {activeReview.zone}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      {SAMPLE_REVIEWS.map((_, idx) => (
+                        <span
+                          key={idx}
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            idx === reviewIndex ? 'w-5 bg-[#0D4EDB]' : 'w-1.5 bg-slate-300'
+                          }`}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
               </ScrollReveal>
@@ -494,19 +478,19 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
             </h2>
           </ScrollReveal>
 
-          <ScrollReveal direction="left" className="flex flex-wrap gap-3.5">
+          <ScrollReveal direction="left" className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <a
               href={emergencyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-whatsapp-luxury inline-flex items-center gap-2 rounded-full px-7 py-4 text-[14.5px] font-extrabold whitespace-nowrap"
+              className="btn-whatsapp-luxury inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-4 text-[14.5px] font-extrabold whitespace-nowrap sm:w-auto"
             >
               <MessageCircle className="h-4.5 w-4.5 stroke-[2.3]" aria-hidden="true" />
               WhatsApp 24/7
             </a>
             <a
               href={`tel:${BUSINESS.phoneRaw}`}
-              className="btn-signal-gold inline-flex items-center gap-2 rounded-full px-7 py-4 text-[14.5px] font-extrabold whitespace-nowrap tabular-nums"
+              className="btn-signal-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-4 text-[14.5px] font-extrabold whitespace-nowrap tabular-nums sm:w-auto"
             >
               <Phone className="h-4.5 w-4.5 stroke-[2.4]" aria-hidden="true" />
               {BUSINESS.phoneDisplay}

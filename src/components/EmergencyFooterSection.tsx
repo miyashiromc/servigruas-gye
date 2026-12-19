@@ -30,7 +30,7 @@ export function EmergencyFooterSection({ onNavigate }: EmergencyFooterSectionPro
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         <div className="grid grid-cols-1 gap-8 border-b border-white/15 pb-8 md:grid-cols-12 md:gap-10 md:pb-10">
           {/* Col 1: Brand + Motto + Direct WhatsApp / Call circles */}
-          <div className="space-y-4 md:col-span-4">
+          <div className="space-y-4 md:col-span-5">
             <div className="flex items-center gap-3.5">
               <img
                 src={BUSINESS.logoUrl}
@@ -106,7 +106,7 @@ export function EmergencyFooterSection({ onNavigate }: EmergencyFooterSectionPro
           </div>
 
           {/* Col 3: Atención 24/7 + Sello Servicio Asegurado */}
-          <div className="space-y-3 md:col-span-5">
+          <div className="space-y-3 md:col-span-4">
             <h3 className="font-display text-sm font-bold text-white">
               Atención en Guayaquil · Auxilio 24/7
             </h3>
@@ -115,17 +115,18 @@ export function EmergencyFooterSection({ onNavigate }: EmergencyFooterSectionPro
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD966]" aria-hidden="true" />
                 <span>{BUSINESS.city} · Despacho urbano y rutas provinciales</span>
               </p>
-              <p className="flex flex-wrap items-center gap-2.5 tabular-nums">
-                <Phone className="h-4 w-4 shrink-0 text-[#FFD966]" aria-hidden="true" />
-                <a
-                  href={`tel:${BUSINESS.phoneRaw}`}
-                  className="font-semibold transition-colors hover:text-white"
-                >
-                  {BUSINESS.phoneDisplay}
-                </a>
-                <span className="text-blue-400" aria-hidden="true">/</span>
-                <span className="text-xs text-blue-200">Línea de emergencias</span>
-              </p>
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD966]" aria-hidden="true" />
+                <div className="flex flex-col leading-snug">
+                  <a
+                    href={`tel:${BUSINESS.phoneRaw}`}
+                    className="font-semibold tabular-nums transition-colors hover:text-white"
+                  >
+                    {BUSINESS.phoneDisplay}
+                  </a>
+                  <span className="text-[11.5px] text-blue-200/80">Línea de emergencias 24/7</span>
+                </div>
+              </div>
               <p className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
                 <a href={`mailto:${BUSINESS.email}`} className="transition-colors hover:text-white">
