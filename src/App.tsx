@@ -2904,33 +2904,81 @@ export default function App() {
 
       <main className="flex-1">{renderPage()}</main>
 
-      {/* Clean Standard Footer */}
-      <footer className="bg-[#06183A] pb-24 text-white md:pb-8">
-        <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
-          <div className="grid gap-8 border-b border-white/15 pb-8 md:grid-cols-12">
-              <div className="space-y-3 md:col-span-5">
-                <div className="flex items-center gap-3">
+      {/* Footer inspirado en estándar móvil MH Contabilidad / Megaceros */}
+      <footer className="relative border-t-2 border-[#F5B82E] bg-gradient-to-b from-[#081F4D] via-[#06183A] to-[#040E22] pb-24 text-white md:pb-8">
+        <div className="mx-auto max-w-7xl px-4 pt-7 sm:px-6 md:pt-12 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 border-b border-white/15 pb-6 md:grid-cols-12 md:gap-8 md:pb-8">
+            {/* Col 1: Marca, Slogan y Redes (en móvil redes en la misma fila del logo) */}
+            <div className="space-y-3 md:col-span-5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <img
                     src={asset('logo-servigruas.webp')}
                     alt={`Logo ${BUSINESS.brandName}`}
                     width={120}
                     height={68}
                     loading="lazy"
-                    className="h-12 w-auto object-contain"
+                    className="h-10 w-auto shrink-0 object-contain sm:h-12"
                   />
-                  <div>
-                    <p className="font-display text-lg font-extrabold">{BUSINESS.brandName}</p>
-                    <p className="text-xs text-blue-200">{BUSINESS.tagline}</p>
+                  <div className="min-w-0">
+                    <p className="font-display text-base font-extrabold leading-tight sm:text-lg">
+                      {BUSINESS.brandName}
+                    </p>
+                    <p className="truncate text-[11px] text-blue-200 sm:text-xs">
+                      {BUSINESS.tagline} · 24/7
+                    </p>
                   </div>
                 </div>
-                <p className="max-w-xs text-xs text-blue-100/85">{BUSINESS.slogan}</p>
-                <div className="flex items-center gap-2.5 pt-1">
+
+                {/* Redes compactas en móvil (fila superior) */}
+                <div className="flex shrink-0 items-center gap-1.5 md:hidden">
                   <a
                     href={waUrgent}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 hover:bg-[#25D366]"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#25D366] text-[#042411] shadow-sm transition-transform active:scale-95"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={BUSINESS.socials.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Instagram ${BUSINESS.socials.instagramHandle}`}
+                    className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-sm transition-transform active:scale-95"
+                  >
+                    <InstagramIcon className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={BUSINESS.socials.tiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`TikTok ${BUSINESS.socials.tiktokHandle}`}
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-black text-white shadow-sm transition-transform active:scale-95"
+                  >
+                    <TikTokIcon className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+
+              <p className="max-w-sm text-xs leading-relaxed text-blue-100/85">
+                {BUSINESS.slogan} Rescate inmediato, plataforma hidráulica hasta{' '}
+                {BUSINESS.maxCapacityTons} ton y traslados provinciales desde Guayaquil.
+              </p>
+
+              {/* Redes en escritorio / tablet */}
+              <div className="hidden pt-1 md:block">
+                <span className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-[#F5B82E]">
+                  Síguenos en Redes
+                </span>
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={waUrgent}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#25D366] text-[#042411] shadow-sm transition-transform hover:scale-105"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
                   </a>
@@ -2940,7 +2988,7 @@ export default function App() {
                     rel="noopener noreferrer"
                     aria-label={`Instagram ${BUSINESS.socials.instagramHandle}`}
                     title={BUSINESS.socials.instagramHandle}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 hover:bg-[#E1306C]"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-sm transition-transform hover:scale-105"
                   >
                     <InstagramIcon className="h-4 w-4" />
                   </a>
@@ -2950,7 +2998,7 @@ export default function App() {
                     rel="noopener noreferrer"
                     aria-label={`TikTok ${BUSINESS.socials.tiktokHandle}`}
                     title={BUSINESS.socials.tiktokHandle}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 hover:bg-black"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-black text-white shadow-sm transition-transform hover:scale-105"
                   >
                     <TikTokIcon className="h-4 w-4" />
                   </a>
@@ -2959,79 +3007,115 @@ export default function App() {
                   </span>
                 </div>
               </div>
+            </div>
 
-              <div className="space-y-2 md:col-span-3">
-                <h3 className="font-display text-sm font-bold">Navegación</h3>
-                <ul className="space-y-1.5 text-sm text-blue-100">
-                  {PAGE_ROUTES.map((item) => (
-                    <li key={item.id}>
-                      <a
-                        href={item.href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigate(item.id);
-                        }}
-                        className="hover:text-[#FFE07D]"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {/* Col 2: Navegación (solo tablet/PC; móvil ya tiene barra inferior) */}
+            <div className="hidden space-y-2.5 md:col-span-3 md:block">
+              <h3 className="border-b border-white/15 pb-1.5 font-display text-sm font-bold uppercase tracking-wider text-white">
+                Navegación
+              </h3>
+              <ul className="space-y-2 text-sm text-blue-100">
+                {PAGE_ROUTES.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(item.id);
+                      }}
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-[#FFE07D]"
+                    >
+                      <span className="text-[10px] text-[#F5B82E]">✦</span>
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              <div className="space-y-2 text-sm text-blue-100 md:col-span-4">
-                <h3 className="font-display text-sm font-bold text-white">Atención 24/7</h3>
-                <p className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 shrink-0 text-[#FFD966]" aria-hidden="true" />
+            {/* Col 3: Atención 24/7 (compacta con iconos en badge en móvil y PC) */}
+            <div className="space-y-2.5 text-xs text-blue-100 sm:text-sm md:col-span-4">
+              <h3 className="border-b border-white/15 pb-1.5 font-display text-xs font-bold uppercase tracking-wider text-white sm:text-sm">
+                Atención 24/7
+              </h3>
+
+              <div className="space-y-2.5">
+                <a
+                  href={BUSINESS.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 transition-colors hover:text-white"
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F5B82E] text-[#06183A]">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span>{BUSINESS.city}</span>
+                </a>
+
+                <div className="grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-2.5">
                   <a
-                    href={BUSINESS.mapsUrl}
+                    href={waUrgent}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white"
+                    className="flex items-center gap-2.5 transition-colors hover:text-white"
                   >
-                    {BUSINESS.city}
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-[#042411]">
+                      <WhatsAppIcon className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="font-semibold tabular-nums">{BUSINESS.phoneDisplay}</span>
                   </a>
-                </p>
-                <p className="flex items-center gap-2">
-                  <Phone className="h-4 w-4 shrink-0 text-[#FFD966]" aria-hidden="true" />
-                  <a href={`tel:${BUSINESS.phoneRaw}`} className="font-semibold hover:text-white">
-                    {BUSINESS.phoneDisplay}
+
+                  <a
+                    href={`https://wa.me/${BUSINESS.secondaryPhoneRaw.replace('+', '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2.5 transition-colors hover:text-white"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-[#042411]">
+                      <WhatsAppIcon className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="font-semibold tabular-nums">
+                      {BUSINESS.secondaryPhoneDisplay}
+                    </span>
                   </a>
-                  <span className="text-xs text-blue-200/75">/</span>
-                  <a href={`tel:${BUSINESS.secondaryPhoneRaw}`} className="text-xs hover:text-white">
-                    {BUSINESS.secondaryPhoneDisplay}
-                  </a>
-                </p>
-                <p className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
-                  <a href={`mailto:${BUSINESS.email}`} className="break-all hover:text-white">
-                    {BUSINESS.email}
-                  </a>
-                </p>
-                <p className="inline-flex items-center gap-1.5 pt-2 text-xs text-emerald-300">
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                </div>
+
+                <a
+                  href={`mailto:${BUSINESS.email}`}
+                  className="flex items-center gap-2.5 transition-colors hover:text-white"
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0D4EDB] text-white">
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span className="truncate">{BUSINESS.email}</span>
+                </a>
+
+                <p className="inline-flex items-center gap-1.5 pt-1 text-[11px] font-medium text-emerald-300 sm:text-xs">
+                  <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Factura electrónica · {BUSINESS.experienceYears} años de experiencia
                 </p>
               </div>
+            </div>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-2 pt-5 text-center text-[11px] text-blue-200 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-2.5 pt-4 text-center text-[11px] text-blue-200/90 sm:flex-row sm:pt-5 sm:text-left">
             <p>© {new Date().getFullYear()} {BUSINESS.brandName}. Todos los derechos reservados.</p>
             <a
               href={BUSINESS.developerCreditUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-white"
+              className="group inline-flex items-center gap-2 transition-colors hover:text-white"
             >
               <img
                 src={asset('kindev_icon.webp')}
                 alt="Kindev S.A.S."
-                width={16}
-                height={16}
-                className="h-4 w-4 object-contain"
+                width={20}
+                height={20}
+                className="h-5 w-5 object-contain transition-transform group-hover:scale-110"
               />
-              <span>Desarrollado por Kindev S.A.S.</span>
+              <span className="font-semibold">
+                Desarrollado por <span className="font-bold text-white">Kindev S.A.S.</span>
+              </span>
             </a>
           </div>
         </div>
