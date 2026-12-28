@@ -1956,17 +1956,19 @@ export default function App() {
                   </div>
                 </a>
                 <a
-                  href={`tel:${BUSINESS.secondaryPhoneRaw}`}
+                  href={`https://wa.me/${BUSINESS.secondaryPhoneRaw.replace('+', '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group flex items-center gap-3.5 rounded-2xl bg-white p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#06183A] text-[#FFE07D]">
-                    <Phone className="h-5 w-5" aria-hidden="true" />
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-[#042411]">
+                    <WhatsAppIcon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
                       Línea de respaldo
                     </p>
-                    <p className="font-display text-base font-extrabold text-[#06183A] group-hover:text-[#0D4EDB]">
+                    <p className="font-display text-base font-extrabold text-[#06183A] group-hover:text-[#16A34A]">
                       {BUSINESS.secondaryPhoneDisplay}
                     </p>
                   </div>
