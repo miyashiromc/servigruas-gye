@@ -2469,7 +2469,7 @@ export default function App() {
                         key={p.title}
                         type="button"
                         onClick={() => setActiveSpecIdx(idx)}
-                        className={`flex h-24 items-center gap-3 overflow-hidden rounded-2xl border p-2 text-left sm:h-[104px] ${
+                        className={`flex h-24 items-center gap-3 overflow-hidden rounded-2xl border text-left sm:h-[104px] ${
                           activeSpecIdx === idx
                             ? 'border-[#0D4EDB] bg-[#06183A] text-white'
                             : 'border-slate-200 bg-[#F4F7FC] text-[#06183A]'
@@ -2481,9 +2481,9 @@ export default function App() {
                           width={140}
                           height={100}
                           loading="lazy"
-                          className="h-full w-24 shrink-0 rounded-xl object-cover"
+                          className="h-full w-28 shrink-0 object-cover sm:w-32"
                         />
-                        <div className="min-w-0 pr-2">
+                        <div className="min-w-0 pr-3">
                           <p className="font-display text-sm font-extrabold sm:text-base">{p.title}</p>
                           <p
                             className={`text-xs ${
