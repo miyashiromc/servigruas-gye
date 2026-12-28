@@ -1920,23 +1920,7 @@ export default function App() {
 
             {/* BLOQUE 1 — Hub de Atención 24/7 + Formulario con fotografía en máscara */}
             <section className="bg-[#F4F7FC] py-10">
-              <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-10">
-                <a
-                  href={`tel:${BUSINESS.phoneRaw}`}
-                  className="group flex items-center gap-3.5 rounded-2xl bg-white p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5B82E] text-[#06183A]">
-                    <Phone className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                      Principal 24/7
-                    </p>
-                    <p className="font-display text-base font-extrabold text-[#06183A] group-hover:text-[#0D4EDB]">
-                      {BUSINESS.phoneDisplay}
-                    </p>
-                  </div>
-                </a>
+              <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-8 md:grid-cols-3 lg:px-10">
                 <a
                   href={waUrgent}
                   target="_blank"
