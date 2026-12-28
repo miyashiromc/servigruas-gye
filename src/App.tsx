@@ -1168,13 +1168,16 @@ export default function App() {
               </div>
             </section>
 
-            <section className="relative w-full bg-[#EEF3FA]">
+            <section className="relative h-[360px] w-full overflow-hidden bg-[#EEF3FA] sm:h-[420px]">
               <iframe
                 title="Mapa de base SERVIGRUAS — Alborada 3ra Etapa, Guayaquil"
                 src="https://maps.google.com/maps?q=Alborada%203ra%20Etapa%20Guayaquil%20Ecuador&t=&z=14&ie=UTF8&iwloc=&output=embed"
-                loading="lazy"
+                width="100%"
+                height="100%"
+                allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-[360px] w-full border-0 sm:h-[420px]"
+                style={{ border: 0 }}
+                className="absolute inset-0 block h-full w-full border-0"
               />
               <a
                 href={BUSINESS.mapsUrl}
@@ -2251,13 +2254,16 @@ export default function App() {
               </div>
             </section>
 
-            <section className="relative w-full bg-[#EEF3FA]">
+            <section className="relative h-[360px] w-full overflow-hidden bg-[#EEF3FA] sm:h-[420px]">
               <iframe
                 title="Mapa de base SERVIGRUAS — Alborada 3ra Etapa, Guayaquil"
                 src="https://maps.google.com/maps?q=Alborada%203ra%20Etapa%20Guayaquil%20Ecuador&t=&z=14&ie=UTF8&iwloc=&output=embed"
-                loading="lazy"
+                width="100%"
+                height="100%"
+                allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-[360px] w-full border-0 sm:h-[420px]"
+                style={{ border: 0 }}
+                className="absolute inset-0 block h-full w-full border-0"
               />
               <a
                 href={BUSINESS.mapsUrl}
