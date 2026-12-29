@@ -20,36 +20,38 @@ export const PAGE_ROUTES: readonly RouteDefinition[] = [
     id: 'servicios',
     label: 'Servicios',
     shortLabel: 'Servicios',
-    href: '#/servicios',
+    href: '/servicios',
     title: 'Servicios y Flota | SERVIGRUAS Guayaquil',
   },
   {
     id: 'cobertura',
     label: 'Cobertura',
     shortLabel: 'Cobertura',
-    href: '#/cobertura',
+    href: '/cobertura',
     title: 'Zonas de Cobertura y Rutas | SERVIGRUAS Guayaquil',
   },
   {
     id: 'cotizar',
     label: 'Cotizar',
     shortLabel: 'Cotizar',
-    href: '#/cotizar',
+    href: '/cotizar',
     title: 'Cotizar Grúa por WhatsApp | SERVIGRUAS',
   },
   {
     id: 'contacto',
     label: 'Contacto',
     shortLabel: 'Contacto',
-    href: '#/contacto',
+    href: '/contacto',
     title: 'Contacto y Ubicación 24/7 | SERVIGRUAS',
   },
 ] as const;
 
 const VALID_IDS = new Set<PageId>(PAGE_ROUTES.map((r) => r.id));
 
-export function parsePageFromHash(hash: string): PageId {
-  const cleaned = hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
+export function parsePageFromHash(hash: string, pathname = ''): PageId {
+  const fromHash = hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
+  const fromPath = pathname.replace(/^\/+|\/+$/g, '').split('/')[0].trim().toLowerCase();
+  const cleaned = fromHash || fromPath;
   if (VALID_IDS.has(cleaned as PageId)) {
     return cleaned as PageId;
   }
@@ -68,7 +70,7 @@ export function parsePageFromHash(hash: string): PageId {
 }
 
 export function buildPageHash(pageId: PageId): string {
-  return pageId === 'inicio' ? '/' : `#/${pageId}`;
+  return pageId === 'inicio' ? '/' : `/${pageId}`;
 }
 
 export function getPageTitle(pageId: PageId): string {

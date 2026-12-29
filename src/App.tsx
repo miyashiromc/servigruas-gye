@@ -466,7 +466,9 @@ function SplitHeroBanner({
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(() =>
-    typeof window === 'undefined' ? 'inicio' : parsePageFromHash(window.location.hash)
+    typeof window === 'undefined'
+      ? 'inicio'
+      : parsePageFromHash(window.location.hash, window.location.pathname)
   );
   const [scrolled, setScrolled] = useState(false);
 
@@ -574,10 +576,12 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (window.location.hash === '#/inicio' || window.location.hash === '#inicio') {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (window.location.hash.startsWith('#/')) {
+      const legacyPage = parsePageFromHash(window.location.hash, window.location.pathname);
+      const target = legacyPage === 'inicio' ? '/' : `/${legacyPage}`;
+      window.history.replaceState(null, '', target + window.location.search);
     }
-    const sync = () => setActivePage(parsePageFromHash(window.location.hash));
+    const sync = () => setActivePage(parsePageFromHash(window.location.hash, window.location.pathname));
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
     return () => {
@@ -600,12 +604,8 @@ export default function App() {
 
   const navigate = (pageId: PageId) => {
     const route = PAGE_ROUTES.find((r) => r.id === pageId) ?? PAGE_ROUTES[0];
-    if (pageId === 'inicio') {
-      if (window.location.hash || window.location.pathname !== '/') {
-        window.history.pushState(null, '', '/');
-      }
-    } else if (window.location.hash !== route.href) {
-      window.location.hash = route.href;
+    if (window.location.pathname !== route.href || window.location.hash) {
+      window.history.pushState(null, '', route.href);
     }
     setActivePage(pageId);
     window.scrollTo(0, 0);
