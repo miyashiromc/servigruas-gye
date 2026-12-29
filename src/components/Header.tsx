@@ -38,7 +38,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
         {/* Official transparent logo + brand wordmark */}
         <a
-          href="#/inicio"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('inicio');

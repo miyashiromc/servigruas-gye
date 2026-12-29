@@ -68,7 +68,7 @@ export function PageHeaderBanner({
         {/* Breadcrumb */}
         <nav aria-label="Ruta de navegación" className="mb-5 flex items-center gap-1.5 text-xs text-blue-200/85">
           <a
-            href="#/inicio"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('inicio');

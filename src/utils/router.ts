@@ -13,7 +13,7 @@ export const PAGE_ROUTES: readonly RouteDefinition[] = [
     id: 'inicio',
     label: 'Inicio',
     shortLabel: 'Inicio',
-    href: '#/inicio',
+    href: '/',
     title: 'SERVIGRUAS — Grúas y Auxilio Vial 24/7 en Guayaquil',
   },
   {
@@ -68,7 +68,7 @@ export function parsePageFromHash(hash: string): PageId {
 }
 
 export function buildPageHash(pageId: PageId): string {
-  return `#/${pageId}`;
+  return pageId === 'inicio' ? '/' : `#/${pageId}`;
 }
 
 export function getPageTitle(pageId: PageId): string {

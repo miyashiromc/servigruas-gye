@@ -574,9 +574,16 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (window.location.hash === '#/inicio' || window.location.hash === '#inicio') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     const sync = () => setActivePage(parsePageFromHash(window.location.hash));
     window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -593,7 +600,11 @@ export default function App() {
 
   const navigate = (pageId: PageId) => {
     const route = PAGE_ROUTES.find((r) => r.id === pageId) ?? PAGE_ROUTES[0];
-    if (window.location.hash !== route.href) {
+    if (pageId === 'inicio') {
+      if (window.location.hash || window.location.pathname !== '/') {
+        window.history.pushState(null, '', '/');
+      }
+    } else if (window.location.hash !== route.href) {
       window.location.hash = route.href;
     }
     setActivePage(pageId);
@@ -2851,7 +2862,7 @@ export default function App() {
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[74px] sm:px-6 lg:px-8">
           <a
-            href="#/inicio"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               navigate('inicio');
