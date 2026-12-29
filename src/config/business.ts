@@ -16,6 +16,7 @@ export type ZoneId =
   | 'gye-norte'
   | 'gye-centro-sur'
   | 'samborondon'
+  | 'salitre'
   | 'daule'
   | 'duran'
   | 'via-costa'
@@ -231,6 +232,13 @@ export const COVERAGE_ZONES: ZoneDefinition[] = [
     id: 'samborondon',
     name: 'Samborondón',
     areaHint: 'La Puntilla, Entre Ríos, Ciudad Celeste',
+    etaEstimate: 'Confirmación por WhatsApp según tráfico',
+    refAdjustmentUsd: 0,
+  },
+  {
+    id: 'salitre',
+    name: 'Salitre',
+    areaHint: 'Cabecera cantonal, vías rurales y sectores cercanos',
     etaEstimate: 'Confirmación por WhatsApp según tráfico',
     refAdjustmentUsd: 0,
   },
