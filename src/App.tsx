@@ -93,7 +93,7 @@ const MACRO_ZONES = [
   {
     id: 'urbano',
     title: 'Guayaquil Urbano',
-    eta: '40–60 min aprox.',
+    eta: '20–30 min aprox.',
     badge: 'Prioridad Local · 24/7',
     description:
       'Salida directa desde Alborada 3ra Etapa hacia Norte, Centro, Sur y Vía a la Costa con seguimiento GPS en vivo.',
@@ -300,7 +300,7 @@ const ROADMAP_STAGES = [
     icon: MapPin,
     title: 'Pin GPS y cotización directa',
     description:
-      'Con tu ubicación exacta asignamos una de nuestras unidades y te confirmamos el valor total y tiempo estimado (40–60 min en Guayaquil urbano, sujeto a tráfico) antes de salir.',
+      'Con tu ubicación exacta asignamos una de nuestras unidades y te confirmamos el valor total y tiempo estimado (20–30 min en Guayaquil urbano, sujeto a tráfico) antes de salir.',
     tip: 'Cero cobros sorpresa al llegar.',
   },
   {

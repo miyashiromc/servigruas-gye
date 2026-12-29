@@ -86,7 +86,7 @@ export const BUSINESS = {
   },
   hoursLabel: 'Emergencias 24/7 (incluye fines de semana y feriados)',
   etaDisclaimer:
-    'Tiempo estimado en Guayaquil urbano: 40 a 60 min (sujeto a tráfico). Confirmación exacta y tarifa directa por WhatsApp.',
+    'Tiempo estimado en Guayaquil urbano: 20 a 30 min (sujeto a tráfico). Confirmación exacta y tarifa directa por WhatsApp.',
   paymentMethods: ['Efectivo', 'Transferencia bancaria'],
   longRouteDepositNote: 'Traslados interprovinciales requieren anticipo coordinado por WhatsApp.',
   mission:
@@ -218,14 +218,14 @@ export const COVERAGE_ZONES: ZoneDefinition[] = [
     id: 'gye-norte',
     name: 'Guayaquil Norte',
     areaHint: 'Alborada, Sauces, Urdesa, Kennedy, Vía a Daule, Pascuales',
-    etaEstimate: '40 a 60 min aprox. (confirmar por WhatsApp)',
+    etaEstimate: '20 a 30 min aprox. (confirmar por WhatsApp)',
     refAdjustmentUsd: 0,
   },
   {
     id: 'gye-centro-sur',
     name: 'Guayaquil Centro / Sur',
     areaHint: 'Malecón, 9 de Octubre, Centenario, Guasmo',
-    etaEstimate: '40 a 60 min aprox. (confirmar por WhatsApp)',
+    etaEstimate: '20 a 30 min aprox. (confirmar por WhatsApp)',
     refAdjustmentUsd: 0,
   },
   {
