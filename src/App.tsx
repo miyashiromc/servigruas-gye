@@ -2164,12 +2164,12 @@ export default function App() {
               </div>
             </section>
 
-            {/* BLOQUE 3 — Comunidad y Maniobras en Vivo (@servigruas76 — TikTok & Instagram) */}
+            {/* BLOQUE 3 — Comunidad y Maniobras en Vivo (TikTok @servigruas76 & Instagram @servigruas2026) */}
             <section className="overflow-hidden bg-[#06183A] py-16 text-white sm:py-20">
               <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
                 <div className="lg:col-span-6">
                   <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE07D]">
-                    Redes oficiales · @servigruas76
+                    Redes oficiales · @servigruas76 · @servigruas2026
                   </p>
                   <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-4xl">
                     Mira nuestras maniobras reales

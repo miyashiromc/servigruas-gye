@@ -79,8 +79,8 @@ export const BUSINESS = {
   whatsapp: '593997485625',
   email: 'salazarfreire15@gmail.com',
   socials: {
-    instagram: 'https://www.instagram.com/servigruas76',
-    instagramHandle: '@servigruas76',
+    instagram: 'https://www.instagram.com/servigruas2026',
+    instagramHandle: '@servigruas2026',
     tiktok: 'https://www.tiktok.com/@servigruas76',
     tiktokHandle: '@servigruas76',
   },
