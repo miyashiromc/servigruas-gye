@@ -593,6 +593,15 @@ export default function App() {
   useEffect(() => {
     const route = PAGE_ROUTES.find((r) => r.id === activePage) ?? PAGE_ROUTES[0];
     document.title = route.title;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute('content', route.description);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute(
+        'href',
+        `https://servigruasec.com${route.href === '/' ? '/' : route.href}`
+      );
+    }
   }, [activePage]);
 
   useEffect(() => {

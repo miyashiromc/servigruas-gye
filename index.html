@@ -3,12 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>SERVIGRUAS — Grúas y Auxilio Vial 24/7 en Guayaquil</title>
+    <title>Grúas en Guayaquil 24/7 | SERVIGRUAS — Plataforma y Auxilio Vial</title>
     <meta
       name="description"
-      content="SERVIGRUAS — Conectamos destinos, movemos soluciones. 5 años de experiencia, 3 grúas de plataforma hasta 8 ton y auxilio vial 24/7 en Guayaquil y Ecuador."
+      content="SERVIGRUAS — Grúas en Guayaquil 24/7. Plataforma hidráulica hasta 8 ton, rescate subterráneo con patines y auxilio vial inmediato desde Alborada hacia todo Guayaquil, Samborondón, Durán, Daule y Ecuador."
     />
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="grúas en Guayaquil, grúa plataforma Guayaquil, servicio de grúas Guayaquil 24 horas, auxilio vial Guayaquil, grúas Alborada, grúas Samborondón, grúas Vía a la Costa, grúas Durán, grúas Daule, rescate vehicular Guayaquil, SERVIGRUAS"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="geo.region" content="EC-G" />
+    <meta name="geo.placename" content="Guayaquil, Guayas, Ecuador" />
+    <meta name="geo.position" content="-2.1389;-79.9032" />
+    <meta name="ICBM" content="-2.1389, -79.9032" />
     <link rel="canonical" href="https://servigruasec.com/" />
     <meta name="theme-color" content="#040E22" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -52,24 +60,34 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": ["EmergencyService", "AutoRepair"],
-            "name": "SERVIGRUAS — Rescate y Asistencia Vial",
+            "@type": ["EmergencyService", "AutoRepair", "LocalBusiness"],
+            "@id": "https://servigruasec.com/#organization",
+            "name": "SERVIGRUAS — Grúas y Auxilio Vial 24/7 en Guayaquil",
+            "alternateName": ["SERVIGRUAS", "ServiGrúas Guayaquil", "ServiGrúas EC"],
             "url": "https://servigruasec.com/",
+            "logo": "https://servigruasec.com/logo-servigruas.webp",
             "image": "https://servigruasec.com/og-image.jpg",
             "slogan": "Conectamos destinos, movemos soluciones.",
-            "description": "Servicio de grúas de plataforma hidráulica de hasta 8 toneladas, auxilio vial inmediato, rescate con patines y traslados provinciales 24/7 desde Guayaquil, Ecuador.",
+            "description": "Servicio de grúas de plataforma hidráulica de hasta 8 toneladas, auxilio vial inmediato, rescate subterráneo con patines y traslados provinciales 24/7 desde Alborada 3ra Etapa en Guayaquil, Ecuador.",
             "email": "salazarfreire15@gmail.com",
             "hasMap": "https://maps.app.goo.gl/wEq5fzYxmhqm5DXg7",
             "sameAs": [
               "https://www.instagram.com/servigruas2026",
-              "https://www.tiktok.com/@servigruas76"
+              "https://www.tiktok.com/@servigruas76",
+              "https://maps.app.goo.gl/wEq5fzYxmhqm5DXg7"
             ],
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -2.1389,
+              "longitude": -79.9032
+            },
             "areaServed": [
               { "@type": "City", "name": "Guayaquil" },
               { "@type": "City", "name": "Samborondón" },
               { "@type": "City", "name": "Daule" },
               { "@type": "City", "name": "Durán" },
               { "@type": "City", "name": "Santa Elena" },
+              { "@type": "AdministrativeArea", "name": "Guayas" },
               { "@type": "Country", "name": "Ecuador" }
             ],
             "address": {
@@ -78,6 +96,32 @@
               "addressLocality": "Guayaquil",
               "addressRegion": "Guayas",
               "addressCountry": "EC"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+593997485625",
+                "contactType": "emergency",
+                "areaServed": "EC",
+                "availableLanguage": "Spanish"
+              },
+              {
+                "@type": "ContactPoint",
+                "telephone": "+593992138340",
+                "contactType": "customer service",
+                "areaServed": "EC",
+                "availableLanguage": "Spanish"
+              }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Servicios de Grúas y Auxilio Vial en Guayaquil",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Grúa de Plataforma Hidráulica hasta 8 Ton en Guayaquil" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Auxilio Vial 24/7 en Guayaquil" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rescate Subterráneo y Maniobras con Patines" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Traslados Provinciales desde Guayaquil a todo Ecuador" } }
+              ]
             },
             "openingHoursSpecification": [
               {

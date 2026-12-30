@@ -6,6 +6,7 @@ export interface RouteDefinition {
   shortLabel: string;
   href: string;
   title: string;
+  description: string;
 }
 
 export const PAGE_ROUTES: readonly RouteDefinition[] = [
@@ -14,35 +15,45 @@ export const PAGE_ROUTES: readonly RouteDefinition[] = [
     label: 'Inicio',
     shortLabel: 'Inicio',
     href: '/',
-    title: 'SERVIGRUAS — Grúas y Auxilio Vial 24/7 en Guayaquil',
+    title: 'Grúas en Guayaquil 24/7 | SERVIGRUAS — Plataforma y Auxilio Vial',
+    description:
+      'SERVIGRUAS — Grúas en Guayaquil 24/7. Plataforma hidráulica hasta 8 ton, rescate subterráneo con patines y auxilio vial inmediato desde Alborada hacia todo Ecuador.',
   },
   {
     id: 'servicios',
     label: 'Servicios',
     shortLabel: 'Servicios',
     href: '/servicios',
-    title: 'Servicios y Flota | SERVIGRUAS Guayaquil',
+    title: 'Servicios de Grúas y Flota en Guayaquil | SERVIGRUAS 24/7',
+    description:
+      '3 grúas de plataforma hidráulica hasta 8 toneladas en Guayaquil: remolque sin arrastre, auxilio vial, rescate con patines y traslados interprovinciales.',
   },
   {
     id: 'cobertura',
     label: 'Cobertura',
     shortLabel: 'Cobertura',
     href: '/cobertura',
-    title: 'Zonas de Cobertura y Rutas | SERVIGRUAS Guayaquil',
+    title: 'Cobertura de Grúas en Guayaquil, Samborondón y Ecuador | SERVIGRUAS',
+    description:
+      'Despacho inmediato 24/7 en Guayaquil (Norte, Centro, Sur, Alborada, Vía a la Costa), Samborondón, Durán, Daule y rutas a todo el Ecuador.',
   },
   {
     id: 'cotizar',
     label: 'Cotizar',
     shortLabel: 'Cotizar',
     href: '/cotizar',
-    title: 'Cotizar Grúa por WhatsApp | SERVIGRUAS',
+    title: 'Cotizar Grúa en Guayaquil por WhatsApp 24/7 | SERVIGRUAS',
+    description:
+      'Cotiza tu grúa de plataforma o auxilio vial en Guayaquil en segundos por WhatsApp. Confirmación exacta de tarifa y tiempo de llegada antes de despachar.',
   },
   {
     id: 'contacto',
     label: 'Contacto',
     shortLabel: 'Contacto',
     href: '/contacto',
-    title: 'Contacto y Ubicación 24/7 | SERVIGRUAS',
+    title: 'Contacto y Despacho de Grúas 24/7 en Guayaquil | SERVIGRUAS',
+    description:
+      'Contáctanos 24/7 al +593 99 748 5625 o WhatsApp desde Alborada 3ra Etapa, Guayaquil. Síguenos en Instagram @servigruas2026 y TikTok @servigruas76.',
   },
 ] as const;
 
